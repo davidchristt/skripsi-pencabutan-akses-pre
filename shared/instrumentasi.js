@@ -23,17 +23,28 @@ export const KODE_ULANGAN_LATENSI = ["M4", "M5", "M6", "D6", "D7"];
 export function buatPencatat({ varian, alamatKontrak, jaringan }) {
   const baris = [];
   return {
-    catat({ kode, nomor, nilai, ukuranBerkas, jumlahPenerima, jumlahBerkasPasien, catatan = "" }) {
+    catat({ kode, nomor, nilai, ukuranBerkas, jumlahPenerima, jumlahBerkasPasien, catatan = {} }) {
       if (!(kode in SATUAN)) throw new Error(`Kode metrik tidak dikenal: ${kode}`);
+      // K19 kelima: M1 dan M8 bernilai keberhasilan serangan, bukan 1/0
+      if ((kode === "M1" || kode === "M8") && nilai !== "berhasil" && nilai !== "gagal")
+        throw new Error(`${kode} harus bernilai "berhasil" atau "gagal"`);
       baris.push([
         new Date().toISOString(), varian, kode, nomor, String(nilai), SATUAN[kode],
-        alamatKontrak, jaringan, ukuranBerkas, jumlahPenerima, jumlahBerkasPasien, catatan,
-      ]);
+        alamatKontrak, jaringan, ukuranBerkas, jumlahPenerima, jumlahBerkasPasien, keCatatan(catatan),
+    ]);
     },
     keCsv() {
       return [KOLOM, ...baris].map((b) => b.map(selCsv).join(",")).join("\n") + "\n";
     },
   };
+}
+
+// K19 kelima: catatan berupa pasangan kunci=nilai dipisah titik koma, misalnya skenario=S2
+function keCatatan(catatan) {
+  return Object.entries(catatan).map(([k, v]) => {
+    if (/[;=]/.test(`${k}${v}`)) throw new Error(`Catatan tidak boleh memuat ";" atau "=": ${k}`);
+    return `${k}=${v}`;
+  }).join(";");
 }
 
 // Sel yang memuat koma, tanda kutip, atau baris baru dibungkus tanda kutip (RFC 4180)

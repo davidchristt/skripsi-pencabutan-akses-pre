@@ -5,7 +5,7 @@ const ipfs = create({ url: "http://127.0.0.1:5001/api/v0" });
 
 /** Mengunggah objek dan menyematkannya. Mengembalikan CID sebagai untai. */
 export async function unggah(objek) {
-  const { cid } = await ipfs.add(objek, { pin: true });
+  const { cid } = await ipfs.add(objek, { pin: true, cidVersion: 0 }); // CIDv0 eksplisit (K22)
   return cid.toString();
 }
 

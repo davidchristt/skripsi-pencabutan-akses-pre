@@ -17,6 +17,7 @@ test("berkas -> enkripsi -> IPFS -> unduh -> dekripsi kembali identik", async ()
   const berkas = acak(1024 * 1024); // 1 MiB
   const k = buatKunci();
   const cid = await unggah(await enkripsi(k, berkas));
+  assert.match(cid, /^Qm[1-9A-HJ-NP-Za-km-z]{44}$/); // CIDv0: 46 karakter base58 (K22)
   const hasil = await dekripsi(k, await unduh(cid));
   assert.equal(await hashBerkas(hasil), await hashBerkas(berkas));
 });

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "eth-crypto": "4.1.0",
     "kubo-rpc-client": "7.1.0"
   }
 }

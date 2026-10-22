@@ -16,3 +16,11 @@ export function simpanBahan(alamat, jenis, butir) {
   localStorage.setItem(nama(alamat), JSON.stringify(b))
   return b
 }
+
+// Bahan dari rantai sebelumnya tidak berlaku lagi setelah simpul Hardhat dinyalakan ulang:
+// nomor berkas dan alamat kontrak berulang, tetapi isinya lain
+export function hapusBahan(alamat) {
+  const b = ambilBahan(alamat)
+  localStorage.removeItem(nama(alamat))
+  return b
+}

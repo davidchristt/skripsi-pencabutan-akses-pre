@@ -6,7 +6,7 @@ import { getBytes } from 'ethers'
 import { kontrakBaca, kontrakTulis } from './kontrak.js'
 import { ALAMAT_PERAN } from './peran.js'
 import { pesanGalat } from './rekam.js'
-import { ambilBahan } from './bahanPenerima.js'
+import { ambilBahan, hapusBahan } from './bahanPenerima.js'
 import { dekripsi } from '../../shared/enkripsi.js'
 import { hashBerkas } from '../../shared/integritas.js'
 import { unduh } from '../../shared/ipfs.js'
@@ -96,12 +96,19 @@ export default function PanelPengujian({ ambil }) {
     return baris.join('\n')
   })
 
+  // Dijalankan setelah simpul Hardhat dinyalakan ulang, sebelum bahan baru dikumpulkan
+  function hapus() {
+    const b = hapusBahan(ALAMAT_PERAN.dokter)
+    setPesan(`bahan Dokter dihapus: ${b.s1a.length} bahan S1a, ${b.s1b.length} bahan S1b`)
+  }
+
   return (
     <div>
       <p>Memerankan Dokter yang izinnya telah dicabut. Varian 1 saja; Varian 2 dan 3 menyusul pada Tahap 5.</p>
       <button id="uji-s1a" onClick={s1a}>S1a — berkas sudah didekripsi sebelum pencabutan</button>
       <button id="uji-s1b" onClick={s1b}>S1b — bahan disimpan, dibuka sesudah pencabutan</button>
       <button id="uji-s2" onClick={s2}>S2 — versi baru dari berkas lama</button>
+      <br /><button id="hapus-bahan" onClick={hapus}>Hapus bahan tersimpan (setelah simpul dinyalakan ulang)</button>
       <pre id="pesan-panel">{pesan}</pre>
     </div>
   )

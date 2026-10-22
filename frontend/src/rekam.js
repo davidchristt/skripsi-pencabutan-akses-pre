@@ -54,3 +54,6 @@ export async function bacaVersi(signer, id, versi, kunciAes) {
   const isi = await dekripsi(kunciAes, await unduh(v.cid))
   return { cid: v.cid, isi, utuh: await periksaIntegritas(isi, v.hashBerkas) }
 }
+
+/** Pesan galat yang terbaca: nama custom error kontrak bila ada (mis. AksesDitolak), selain itu pesan Ethers. */
+export const pesanGalat = (e) => (e.revert?.name ? `ditolak kontrak: ${e.revert.name}` : e.shortMessage ?? e.message)

@@ -6,6 +6,8 @@ import { ambilKunciEnkripsi, buatKunciEnkripsi } from './kunciEnkripsi.js'
 import { ALAMAT_PERAN, NAMA_PERAN } from './peran.js'
 import PanelPasien from './PanelPasien.jsx'
 import PanelRumahSakit from './PanelRumahSakit.jsx'
+import { pesanGalat } from './rekam.js'
+import PanelTenagaMedis from './PanelTenagaMedis.jsx'
 
 // Panel dan peran yang memakainya; panel Pengujian memerankan Dokter yang izinnya dicabut (K10)
 const PANEL = [
@@ -49,7 +51,7 @@ export default function App() {
       await (await kontrakTulis(signer).daftarkanKunciPublik(kunci.kunciPublik)).wait()
       setPesan(`${alamat}: kunci publik ${kunci.kunciPublik.slice(0, 12)}… didaftarkan`)
     } catch (e) {
-      setPesan('GAGAL: ' + (e.shortMessage ?? e.message))
+      setPesan('GAGAL: ' + pesanGalat(e))
     }
   }
 
@@ -79,6 +81,7 @@ export default function App() {
         <pre id="pesan">{pesan}</pre>
         {panel.id === 'pasien' && <PanelPasien key={mode} ambil={ambil} />}
         {panel.id === 'rumahSakit' && <PanelRumahSakit key={mode} ambil={ambil} />}
+        {panel.id === 'tenagaMedis' && <PanelTenagaMedis key={mode} ambil={ambil} />}
       </section>
     </main>
   )

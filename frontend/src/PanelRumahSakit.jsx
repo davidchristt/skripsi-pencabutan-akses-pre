@@ -19,7 +19,7 @@ export default function PanelRumahSakit({ ambil }) {
       const { signer, alamat, kunci } = await ambil()
       setPesan(await tindakan(signer, alamat, kunci))
     } catch (e) {
-      setPesan('GAGAL: ' + (e.shortMessage ?? e.message))
+      setPesan('GAGAL: ' + pesanGalat(e))
     }
   }
 

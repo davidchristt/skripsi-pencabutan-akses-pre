@@ -9,6 +9,7 @@ import PanelRumahSakit from './PanelRumahSakit.jsx'
 import { pesanGalat } from './rekam.js'
 import PanelTenagaMedis from './PanelTenagaMedis.jsx'
 import PanelPengujian from './PanelPengujian.jsx'
+import PanelHasil from './PanelHasil.jsx'
 
 // Panel dan peran yang memakainya; panel Pengujian memerankan Dokter yang izinnya dicabut (K10)
 const PANEL = [
@@ -84,6 +85,7 @@ export default function App() {
         {panel.id === 'rumahSakit' && <PanelRumahSakit key={mode} ambil={ambil} />}
         {panel.id === 'tenagaMedis' && <PanelTenagaMedis key={mode} ambil={ambil} />}
         {panel.id === 'pengujian' && <PanelPengujian key={mode} ambil={ambil} />}
+        {panel.id === 'hasil' && <PanelHasil />}
       </section>
     </main>
   )

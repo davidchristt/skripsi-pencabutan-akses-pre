@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { infoKontrak, kontrakBaca, kontrakTulis } from './kontrak.js'
 import { penandaTanganMetaMask, penandaTanganPengembangan } from './penandaTangan.js'
 import { ambilKunciEnkripsi, buatKunciEnkripsi } from './kunciEnkripsi.js'
+import { ALAMAT_PERAN, NAMA_PERAN } from './peran.js'
+import PanelPasien from './PanelPasien.jsx'
 
 // Panel dan peran yang memakainya; panel Pengujian memerankan Dokter yang izinnya dicabut (K10)
 const PANEL = [
@@ -21,11 +23,25 @@ export default function App() {
   const ambilPenandaTangan = () =>
     mode === 'metamask' ? penandaTanganMetaMask() : penandaTanganPengembangan(panel.peran)
 
+  // Penanda tangan, alamat, dan kunci enkripsi peran panel ini; menolak akun atau kunci yang tidak sesuai
+  async function ambil() {
+    const signer = await ambilPenandaTangan()
+    const alamat = await signer.getAddress()
+    if (alamat !== ALAMAT_PERAN[panel.peran])
+      throw new Error(`akun aktif ${alamat} bukan akun ${NAMA_PERAN[panel.peran]}; ganti akun di MetaMask`)
+    const kunci = ambilKunciEnkripsi(alamat)
+    if (!kunci || (await kontrakBaca.kunciPublik(alamat)) !== kunci.kunciPublik)
+      throw new Error('kunci enkripsi di peramban ini tidak sama dengan yang terdaftar di kontrak; klik Daftarkan kunci enkripsi saya')
+    return { signer, alamat, kunci }
+  }  
+  
   async function daftarkanKunci() {
     setPesan('memproses…')
     try {
       const signer = await ambilPenandaTangan()
       const alamat = await signer.getAddress()
+      if (alamat !== ALAMAT_PERAN[panel.peran])
+        throw new Error(`akun aktif ${alamat} bukan akun ${NAMA_PERAN[panel.peran]}; ganti akun di MetaMask`)
       const kunci = ambilKunciEnkripsi(alamat) ?? buatKunciEnkripsi(alamat)
       if ((await kontrakBaca.kunciPublik(alamat)) === kunci.kunciPublik)
         return setPesan(`${alamat}: kunci publik ${kunci.kunciPublik.slice(0, 12)}… sudah terdaftar`)
@@ -60,6 +76,7 @@ export default function App() {
         <h2>{panel.nama}</h2>
         {panel.peran && <button id="daftar-kunci" onClick={daftarkanKunci}>Daftarkan kunci enkripsi saya</button>}
         <pre id="pesan">{pesan}</pre>
+        {panel.id === 'pasien' && <PanelPasien key={mode} ambil={ambil} />}
       </section>
     </main>
   )

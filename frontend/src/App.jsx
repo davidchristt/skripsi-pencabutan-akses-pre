@@ -5,6 +5,7 @@ import { penandaTanganMetaMask, penandaTanganPengembangan } from './penandaTanga
 import { ambilKunciEnkripsi, buatKunciEnkripsi } from './kunciEnkripsi.js'
 import { ALAMAT_PERAN, NAMA_PERAN } from './peran.js'
 import PanelPasien from './PanelPasien.jsx'
+import PanelRumahSakit from './PanelRumahSakit.jsx'
 
 // Panel dan peran yang memakainya; panel Pengujian memerankan Dokter yang izinnya dicabut (K10)
 const PANEL = [
@@ -77,6 +78,7 @@ export default function App() {
         {panel.peran && <button id="daftar-kunci" onClick={daftarkanKunci}>Daftarkan kunci enkripsi saya</button>}
         <pre id="pesan">{pesan}</pre>
         {panel.id === 'pasien' && <PanelPasien key={mode} ambil={ambil} />}
+        {panel.id === 'rumahSakit' && <PanelRumahSakit key={mode} ambil={ambil} />}
       </section>
     </main>
   )

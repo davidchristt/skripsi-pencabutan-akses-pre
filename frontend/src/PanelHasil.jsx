@@ -47,6 +47,9 @@ export default function PanelHasil() {
     <div>
       <input id="berkas-hasil" type="file" accept=".csv" onChange={muat} />
       <pre id="pesan-panel">{pesan}</pre>
+      {data?.some((b) => b[11].split(';').includes('status=demonstrasi')) && (
+        <p><strong id="label-demonstrasi">data demonstrasi, bukan data penelitian</strong></p>
+      )}
       {data && (
         <table id="tabel-hasil">
           <thead><tr>{KOLOM.map((k) => <th key={k}>{k}</th>)}</tr></thead>

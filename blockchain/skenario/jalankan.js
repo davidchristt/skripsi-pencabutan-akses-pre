@@ -1,13 +1,13 @@
-// Titik masuk skrip skenario (Tahap 3). Persiapan alur, lalu S1a dan S1b (3.4) dan S2 (3.5); S3–S6 pada 3.6–3.8.
+// Titik masuk skrip skenario (Tahap 3). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6); S3, S5, S6 pada 3.7–3.8.
 // Jalankan dari folder blockchain, simpul IPFS menyala:  npx hardhat run skenario/jalankan.js
 // Tanpa --network: jaringan Hardhat dalam proses, rantai baru setiap kali; simpul demonstrasi tidak tersentuh.
 const fs = require("fs");
 const path = require("path");
 const { ethers, network } = require("hardhat");
 const { kenaliJaringan } = require("./jaringan");
-const { ambilPeran } = require("./peran");
+const { ambilPeran, ambilPihakLuar } = require("./peran");
 const { siapkanAlur, siapkanS2 } = require("./alur");
-const { s1a, s1b, s2, penerimaAktif } = require("./serangan");
+const { s1a, s1b, s2, s4, penerimaAktif } = require("./serangan");
 const adaptor = require("./varian1");
 
 // Keluaran jalan pengembangan Tahap 3 tidak di-commit (K26), sehingga disimpan di luar repositori
@@ -29,15 +29,17 @@ async function main() {
     return { jumlahPenerima: await penerimaAktif(k, pasien), jumlahBerkasPasien: (await k.daftarBerkasPasien(pasien)).length };
   }
 
-  // M1 dan M8 bernilai keberhasilan serangan (K19 kelima); satu baris M1 dan satu baris M8 per skenario dekripsi
+  // M1 dan M8 bernilai keberhasilan serangan (K19 kelima). Skenario dekripsi (S1a, S1b, S2): satu baris M1 dan
+  // satu baris M8. Skenario logika kontrak (S3–S5): hanya M8, satu baris per skenario.
   let jumlahBaris = 0;
-  function catatHasil(hasil, ktk) {
+  function catatHasil(hasil, ktk, kode = ["M1", "M8"]) {
     for (const h of hasil) {
       const nilai = h.berhasil ? "berhasil" : "gagal";
       console.log(`${h.skenario}: serangan ${h.berhasil ? "BERHASIL" : "GAGAL"} — ${h.rinci}`);
-      for (const kode of ["M1", "M8"]) {
-        pencatat.catat({ kode, nomor: NOMOR_JALAN, nilai, ukuranBerkas: h.ukuran, ...ktk,
-          catatan: { skenario: h.skenario, berkas: h.id, versi: h.versi + 1 } });
+      const catatan = h.id !== undefined ? { skenario: h.skenario, berkas: h.id, versi: h.versi + 1 }
+                                         : { skenario: h.skenario, percobaan: h.jumlahPercobaan };
+      for (const kd of kode) {
+        pencatat.catat({ kode: kd, nomor: NOMOR_JALAN, nilai, ukuranBerkas: h.ukuran, ...ktk, catatan });
         jumlahBaris++;
       }
     }
@@ -59,7 +61,13 @@ async function main() {
   console.log(`KESIMPULAN 3.5: S2 ${sesuai2 ? "sesuai" : "TIDAK sesuai"} matriks ekspektasi Varian ${adaptor.varian}; ` +
               `pembanding berkas baru ${tertutup ? "tertutup" : "TIDAK tertutup"}`);
 
-  // Skenario S3 sampai S6 ditambahkan di sini pada langkah 3.6–3.8
+  // S4 (langkah 3.6): hanya M8; ukuran_berkas dikosongkan karena S4 tidak memakai isi berkas apa pun
+  // (tafsiran sementara atas K19 kedelapan, dikonfirmasi chat utama sebelum Tahap 4)
+  const ktk4 = await konteks();
+  const sesuai4 = catatHasil(await s4({ k, adaptor, alur, luar: await ambilPihakLuar(), log: console.log }), ktk4, ["M8"]);
+  console.log(`KESIMPULAN 3.6: S4 ${sesuai4 ? "sesuai" : "TIDAK sesuai"} ekspektasi Varian ${adaptor.varian} (gagal)`);
+
+  // Skenario S3, S5, S6 ditambahkan di sini pada langkah 3.7–3.8
 
   fs.mkdirSync(FOLDER_PENGEMBANGAN, { recursive: true });
   const waktu = new Date().toISOString().replace(/[:.]/g, "-");

@@ -24,8 +24,11 @@ module.exports = {
   varian: "1",
   namaKontrak: "VarianStatis",
 
-  /** Matriks ekspektasi Varian 1 (Catatan Keputusan bagian 2): keberhasilan serangan yang diharapkan. */
-  ekspektasi: { S1a: "berhasil", S1b: "berhasil", S2: "berhasil" },
+  /**
+   * Keberhasilan serangan yang diharapkan pada Varian 1. S1a, S1b, S2: matriks ekspektasi Catatan Keputusan bagian 2.
+   * S4: analisis Sistem B (Catatan Pengerjaan Tahap 3–4 bagian 4), bukan matriks Catatan Keputusan.
+   */
+  ekspektasi: { S1a: "berhasil", S1b: "berhasil", S2: "berhasil", S4: "gagal" },
 
   /** Memasang kontrak baru dari akun penanda tangan yang diberikan. */
   async pasang(penandaTangan) {
@@ -112,6 +115,12 @@ module.exports = {
   /** Pembanding S2: apakah ada bahan kunci untuk alamat itu pada sebuah berkas (Varian 1: bungkusan). */
   async adaBahanUntuk(k, id, alamat) {
     return (await k.bungkusan(id, alamat)) !== "0x";
+  },
+
+  /** S4: pemanggilan berikanIzin oleh pihak mana pun, dengan bungkusan acak 129 bita per berkas yang disebut. */
+  async cobaBeriIzin(k, pemanggil, penerima, ids) {
+    const acak = ids.map(() => ethers.randomBytes(129));
+    return (await k.connect(pemanggil).berikanIzin(penerima, false, ids, acak)).wait();
   },
 
   /** Pencabutan Varian 1: hanya penanda, tanpa tindakan kriptografis (Romel Workflow 4). Mengembalikan nomor blok. */

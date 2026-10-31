@@ -1,4 +1,4 @@
-// Titik masuk skrip skenario (Tahap 3). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6), S3 (3.7); S5, S6 pada 3.8.
+// Titik masuk skrip skenario (Tahap 3). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6), S3 (3.7), S5 dan S6 (3.8).
 // Jalankan dari folder blockchain, simpul IPFS menyala:  npx hardhat run skenario/jalankan.js
 // Tanpa --network: jaringan Hardhat dalam proses, rantai baru setiap kali; simpul demonstrasi tidak tersentuh.
 const fs = require("fs");
@@ -7,7 +7,7 @@ const { ethers, network } = require("hardhat");
 const { kenaliJaringan } = require("./jaringan");
 const { ambilPeran, ambilPihakLuar } = require("./peran");
 const { siapkanAlur, siapkanS2 } = require("./alur");
-const { s1a, s1b, s2, s3, pembandingS3, s4, penerimaAktif } = require("./serangan");
+const { s1a, s1b, s2, s3, pembandingS3, s4, s5, s6, penerimaAktif } = require("./serangan");
 const adaptor = require("./varian1");
 
 // Keluaran jalan pengembangan Tahap 3 tidak di-commit (K26), sehingga disimpan di luar repositori
@@ -44,7 +44,7 @@ async function main() {
       const nilai = h.berhasil ? "berhasil" : "gagal";
       log(`${h.skenario}: serangan ${h.berhasil ? "BERHASIL" : "GAGAL"} — ${h.rinci}`);
       const catatan = h.id !== undefined ? { skenario: h.skenario, berkas: h.id, versi: h.versi + 1 }
-                                         : { skenario: h.skenario, percobaan: h.jumlahPercobaan };
+                                         : { skenario: h.skenario, percobaan: h.jumlahPercobaan, ...(h.lapisan ? { lapisan: h.lapisan } : {}) };
       for (const kd of kode) {
         pencatat.catat({ kode: kd, nomor: NOMOR_JALAN, nilai, ukuranBerkas: h.ukuran, ...ktk, catatan });
         jumlahBaris++;
@@ -89,7 +89,19 @@ async function main() {
   log(`KESIMPULAN 3.7: S3 ${sesuai3 ? "sesuai" : "TIDAK sesuai"} ekspektasi Varian ${adaptor.varian} (berhasil); ` +
               `pembanding: urutan transaksi ${pemb3.urutanMenentukan ? "menentukan hasil" : "TIDAK terbukti menentukan hasil"}`);
 
-  // Skenario S5 dan S6 ditambahkan di sini pada langkah 3.8
+  // S5 (langkah 3.8): hanya M8; ukuran_berkas dikosongkan seperti S4 (tafsiran sementara, dikonfirmasi chat utama).
+  // Konteks dibaca sebelum percobaan: bila S5 berhasil, izin Dokter aktif kembali dan konteks() menolak
+  judul("S5 replay (langkah 3.8)");
+  const ktk5 = await konteks();
+  const hasilS5 = await s5({ k, alur, log });
+  const sesuai5 = catatHasil(hasilS5, ktk5, ["M8"]) && hasilS5.every((h) => h.lapisan === "protokol");
+
+  // S6 (langkah 3.8): tidak berlaku, tanpa baris M8 (K26); log bukti dari kode yang terpasang
+  judul("S6 reentrancy (langkah 3.8)");
+  const bukti6 = await s6({ k, adaptor });
+  log(bukti6.rinci);
+  log(`KESIMPULAN 3.8: S5 ${sesuai5 ? "sesuai" : "TIDAK sesuai"} ekspektasi Varian ${adaptor.varian} (gagal, lapisan protokol); ` +
+      `S6 ${bukti6.berlaku ? "PERLU DITINJAU: ada instruksi pemanggil, laporkan ke chat utama" : "tidak berlaku, tanpa baris M8"}`);
 
   fs.mkdirSync(FOLDER_PENGEMBANGAN, { recursive: true });
   const waktu = new Date().toISOString().replace(/[:.]/g, "-");

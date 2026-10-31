@@ -1,6 +1,7 @@
 // Skenario serangan oleh pihak yang izinnya telah dicabut (Catatan Keputusan bagian 2). Langkah 3.4: S1a, S1b; 3.5: S2.
 // Langkah 3.6: S4 (access control bypass, K26) oleh Dokter, Rumah Sakit, dan pihak luar.
 // Langkah 3.7: S3 (front-running, K26) oleh Rumah Sakit yang sedang dicabut, beserta pembandingnya.
+// Langkah 3.8: S5 (replay, K26) dan bukti S6 tidak berlaku (pemindaian kode terpasang).
 // Ditulis ulang dari logika frontend/src/PanelPengujian.jsx. Penyerang hanya memakai kunci privatnya sendiri,
 // bahan yang diterima selama berizin, isi IPFS, dan data kontrak yang terbaca publik; ambilVersi tidak dipanggil.
 // Kriteria keberhasilan: isi identik bita demi bita dengan berkas asli (SHA-256 sama dengan hash yang tercatat).
@@ -272,6 +273,81 @@ async function pembandingS3({ k, adaptor, alur, log }) {
            `urutan transaksi ${urutanMenentukan ? "menentukan hasil" : "TIDAK terbukti menentukan hasil"}` };
 }
 
+// ---- S5 ----
+/**
+ * S5: transaksi lama Pasien yang memberi izin kepada Dokter (langkah 3.3a, sebelum pencabutan) disusun ulang dari
+ * data publik, lalu dikirim ulang sesudah pencabutan (K26). Berhasil bila izin Dokter hidup kembali atau catatan izin
+ * Pasien–Dokter berubah. Penolakan oleh simpul dicatat lapisan protokol; penolakan oleh kode kontrak, lapisan kontrak.
+ */
+async function s5({ k, alur, log }) {
+  const { pasien, dokter } = alur.peran;
+  const p = ethers.provider;
+  if (await k.izinAktif(pasien.address, dokter.address)) throw new Error("S5: izin Dokter masih aktif; tidak sah");
+  const beri = await k.queryFilter(k.filters.IzinDiberikan(pasien.address, dokter.address));
+  if (!beri.length) throw new Error("S5: tidak ada transaksi pemberian izin kepada Dokter; tidak sah");
+  const asal = beri[0];
+
+  // Isi dan tanda tangan transaksi terbaca publik; disusun ulang dan harus identik bita demi bita dengan aslinya
+  const t = await p.getTransaction(asal.transactionHash);
+  const mentah = ethers.Transaction.from(t).serialized;
+  if (ethers.keccak256(mentah) !== asal.transactionHash) throw new Error("S5: transaksi mentah tidak identik dengan aslinya; tidak sah");
+  log(`S5: transaksi lama Pasien berikanIzin(Dokter) dari blok ${asal.blockNumber} disusun ulang dari data publik: ` +
+      `${(mentah.length - 2) / 2} bita, hash identik=true; tipe ${t.type}, chainId ${t.chainId} ikut ditandatangani; ` +
+      `nonce ${t.nonce} (nonce Pasien kini ${await p.getTransactionCount(pasien.address)})`);
+
+  const sebelum = await catatanIzin(k, pasien.address, dokter.address);
+  let kirim, lapisan;
+  try {
+    const h = await p.send("eth_sendRawTransaction", [mentah]);
+    const r = await p.getTransactionReceipt(h);
+    lapisan = r?.status === 1 ? "" : "kontrak";
+    kirim = r?.status === 1 ? "diterima simpul dan sukses" : `diterima simpul, ditolak kontrak ${await alasanGagal(k, h)}`;
+  } catch (e) {
+    lapisan = "protokol";
+    kirim = `ditolak simpul: "${e.message}"`; // pesan simpul apa adanya (K28 keputusan kedua)
+  }
+  const sesudah = await catatanIzin(k, pasien.address, dokter.address);
+  const aktif = await k.izinAktif(pasien.address, dokter.address);
+  const berubah = sesudah.mentah !== sebelum.mentah;
+  log(`S5: Dokter mengirim ulang transaksi mentah itu ke simpul sesudah pencabutan → ${kirim}`);
+  return [{ skenario: "S5", berhasil: aktif || berubah, ukuran: "", jumlahPercobaan: 1, lapisan,
+    rinci: `1 percobaan; ${lapisan ? `ditolak di lapisan ${lapisan}` : "tidak ditolak"}; ` +
+           `catatan izin Pasien–Dokter ${berubah ? "BERUBAH" : "tidak berubah"}; izin Dokter aktif=${aktif}` }];
+}
+
+// ---- S6 ----
+// Instruksi EVM yang memindahkan eksekusi ke kontrak atau alamat lain, atau membuat dan menghapus kontrak.
+const INSTRUKSI_LUAR = { 0xf0: "CREATE", 0xf1: "CALL", 0xf2: "CALLCODE", 0xf4: "DELEGATECALL", 0xf5: "CREATE2", 0xfa: "STATICCALL", 0xff: "SELFDESTRUCT" };
+
+/** Daftar instruksi pemanggil pada kode; data PUSH1–PUSH32 dilompati, metadata di ujung (panjangnya di 2 bita terakhir) tidak dipindai. */
+function pindaiInstruksiLuar(b) {
+  const meta = ((b[b.length - 2] << 8) | b[b.length - 1]) + 2;
+  if (meta >= b.length) throw new Error("S6: panjang metadata tidak masuk akal; pemindaian tidak sah");
+  const kode = b.subarray(0, b.length - meta);
+  const temu = [];
+  for (let i = 0; i < kode.length; i++) {
+    const op = kode[i];
+    if (op >= 0x60 && op <= 0x7f) { i += op - 0x5f; continue; }
+    if (INSTRUKSI_LUAR[op]) temu.push(`${INSTRUKSI_LUAR[op]} di posisi ${i}`);
+  }
+  return { panjangKode: kode.length, panjangMetadata: meta, temu };
+}
+
+/**
+ * S6: bukti "tidak berlaku" (K26; K28 keputusan kedua): kode yang terpasang di rantai tidak memuat instruksi yang
+ * memanggil pihak lain, sehingga eksekusi tidak pernah keluar dari kontrak. Tanpa baris M8. Pemindaian ini tambahan
+ * Sistem B atas bukti langkah 3.0; bila ada temuan, S6 tidak dapat dinyatakan tidak berlaku dan dilaporkan ke chat utama.
+ */
+async function s6({ k, adaptor }) {
+  const b = ethers.getBytes(await ethers.provider.getCode(await k.getAddress()));
+  const h = pindaiInstruksiLuar(b);
+  const daftar = Object.values(INSTRUKSI_LUAR).join(", ");
+  return { berlaku: h.temu.length > 0,
+    rinci: `S6: kode ${adaptor.namaKontrak} yang terpasang (${b.length} bita, SHA-256 ${ethers.sha256(b).slice(2)}; ` +
+           `${h.panjangKode} bita kode dan ${h.panjangMetadata} bita metadata) ` +
+           (h.temu.length ? `MEMUAT instruksi pemanggil: ${h.temu.join(", ")}` : `tidak memuat ${daftar}`) };
+}
+
 /** Jumlah penerima aktif pasien saat serangan dievaluasi (K19 kedelapan), dari event IzinDiberikan lalu izinAktif. */
 async function penerimaAktif(k, pasien) {
   const log = await k.queryFilter(k.filters.IzinDiberikan(pasien));
@@ -281,4 +357,4 @@ async function penerimaAktif(k, pasien) {
   return n;
 }
 
-module.exports = { s1a, s1b, s2, s3, pembandingS3, s4, penerimaAktif };
+module.exports = { s1a, s1b, s2, s3, pembandingS3, s4, s5, s6, penerimaAktif };

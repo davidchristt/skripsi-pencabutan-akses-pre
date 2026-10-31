@@ -27,9 +27,9 @@ module.exports = {
   /**
    * Keberhasilan serangan yang diharapkan pada Varian 1. S1a, S1b, S2: matriks ekspektasi Catatan Keputusan bagian 2.
    * S3 dan S4: analisis Sistem B (Catatan Pengerjaan Tahap 3–4 bagian 4), bukan matriks Catatan Keputusan;
-   * K26 tidak menyebut ekspektasi S3.
+   * K26 tidak menyebut ekspektasi S3. S5: K26 (gagal, penolakan di lapisan protokol).
    */
-  ekspektasi: { S1a: "berhasil", S1b: "berhasil", S2: "berhasil", S3: "berhasil", S4: "gagal" },
+  ekspektasi: { S1a: "berhasil", S1b: "berhasil", S2: "berhasil", S3: "berhasil", S4: "gagal", S5: "gagal" },
 
   /** Memasang kontrak baru dari akun penanda tangan yang diberikan. */
   async pasang(penandaTangan) {

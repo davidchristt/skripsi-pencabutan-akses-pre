@@ -74,6 +74,18 @@ module.exports = {
     return (await modul()).buka(kunciPrivat, ethers.getBytes(b));
   },
 
+  /** Bahan S1b Varian 1 (K4): CID dan bungkusan disimpan selama berizin, tanpa dibuka. */
+  async simpanBahan(k, penerima, id, versi) {
+    const v = await k.connect(penerima).ambilVersi(id, versi);
+    return { id, versi, cid: v.cid, bungkusan: ethers.getBytes(await k.bungkusan(id, penerima.address)) };
+  },
+
+  /** Pencabutan Varian 1: hanya penanda, tanpa tindakan kriptografis (Romel Workflow 4). Mengembalikan nomor blok. */
+  async cabutIzin(k, pasien, penerima) {
+    const rc = await (await k.connect(pasien).cabutIzin(penerima)).wait();
+    return rc.blockNumber;
+  },
+
   /** Jalur resmi: ambilVersi (pemeriksaan izin Romel), unduh, dekripsi, periksa integritas. */
   async bacaVersi(k, pembaca, id, versi, kunciAes) {
     const { unduh, dekripsi, periksaIntegritas } = await modul();

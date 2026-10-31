@@ -1,17 +1,34 @@
 // Persiapan alur skenario (langkah 3.3): keadaan "Dokter sudah dicabut, tetapi masih memegang bahan".
 // Mengikuti alur demonstrasi Sistem A (Setup bagian 2, Fase B), tanpa antarmuka.
-// Langkah 3.3a: pasang kontrak, daftarkan kunci, Pasien mengunggah berkas 1, beri izin.
+// 3.3a: pasang kontrak, daftarkan kunci, Pasien mengunggah berkas 1, beri izin.
+// 3.3b: Rumah Sakit mengunggah berkas 2, Dokter menyimpan bahan S1a dan S1b, Pasien mencabut izin Dokter.
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
 // Rekam medis sintetis yang terbaca, buatan sendiri (K13, isi berkas skenario S1–S2)
 const ISI = {
   berkas1: "REKAM MEDIS SINTETIS | berkas 1 versi 1 | ditulis Pasien | keluhan: demam 3 hari, suhu 38,5 C",
+  berkas2: "REKAM MEDIS SINTETIS | berkas 2 versi 1 | ditulis Rumah Sakit | hasil lab: hemoglobin 13,2 g/dL",
 };
+
+// Nama custom error kontrak (mis. AksesDitolak), selain itu pesan galat. Ethers menaruhnya di e.revert;
+// jaringan Hardhat dalam proses melempar SolidityError dengan data galat mentah di e.data.
+function namaGalat(k, e) {
+  if (e.revert?.name) return e.revert.name;
+  const data = e.data ?? e.error?.data;
+  if (typeof data === "string" && /^0x[0-9a-fA-F]{8}/.test(data)) {
+    try {
+      const g = k.interface.parseError(data);
+      if (g) return g.name;
+    } catch {}
+  }
+  return e.shortMessage ?? e.message;
+}
 
 async function siapkanAlur({ adaptor, peran, log }) {
   const { pasien, rumahSakit, dokter } = peran;
 
+  // ---- 3.3a ----
   const k = await adaptor.pasang(pasien); // dipasang Pasien, sama dengan K27 di Sepolia
   log(`${adaptor.namaKontrak} dipasang Pasien di ${await k.getAddress()}`);
 
@@ -37,11 +54,38 @@ async function siapkanAlur({ adaptor, peran, log }) {
   const baca = await adaptor.bacaVersi(k, dokter, b1.id, 0, kunciDr);
   log(`pemeriksaan sela 3.3a: izin Rumah Sakit aktif=${rsAktif}; izin Dokter aktif=${drAktif}; ` +
       `Dokter membuka berkas ${b1.id} lewat ambilVersi, SHA-256 cocok=${baca.utuh}: "${dec.decode(baca.isi)}"`);
-  const lulus = rsAktif && drAktif && baca.utuh;
-  log(`KESIMPULAN 3.3a: ${lulus ? "LULUS" : "TIDAK LULUS"}`);
-  if (!lulus) throw new Error("pemeriksaan sela 3.3a tidak lulus");
+  const lulusA = rsAktif && drAktif && baca.utuh;
+  log(`KESIMPULAN 3.3a: ${lulusA ? "LULUS" : "TIDAK LULUS"}`);
+  if (!lulusA) throw new Error("pemeriksaan sela 3.3a tidak lulus");
 
-  return { kontrak: k, peran, kunci, berkas: [b1] };
+  // ---- 3.3b ----
+  // Rumah Sakit menulis berkas 2 untuk pasien, dibungkus untuk penerima yang aktif saat itu (termasuk dirinya)
+  const aktif = [];
+  for (const a of [rumahSakit.address, dokter.address]) if (await k.izinAktif(pasien.address, a)) aktif.push(a);
+  const isi2 = enc.encode(ISI.berkas2);
+  const b2 = await adaptor.unggahBerkas(k, rumahSakit, pasien.address, isi2, aktif);
+  log(`berkas ${b2.id} didaftarkan Rumah Sakit: ${isi2.length} bita, CID ${b2.cid}, dibungkus untuk pasien dan ${aktif.length} penerima aktif`);
+
+  // Bahan yang dipegang Dokter selama berizin (K4): S1a = isi yang sudah didekripsi, S1b = bahan belum dibuka
+  const bahanDokter = {
+    s1a: [{ id: b1.id, versi: 0, isi: baca.isi }],
+    s1b: [await adaptor.simpanBahan(k, dokter, b2.id, 0)],
+  };
+  log(`bahan Dokter: S1a berkas ${b1.id} versi 1 (isi sudah didekripsi); ` +
+      `S1b berkas ${b2.id} versi 1 (CID dan bungkusan ${bahanDokter.s1b[0].bungkusan.length} bita, belum dibuka)`);
+
+  const blokPencabutan = await adaptor.cabutIzin(k, pasien, dokter.address);
+  log(`izin Dokter dicabut pada blok ${blokPencabutan} (penanda saja, tanpa tindakan kriptografis)`);
+
+  // Pemeriksaan sela 3.3b: izin Dokter tidak aktif, dan jalur resmi menolak Dokter
+  const drAktifSesudah = await k.izinAktif(pasien.address, dokter.address);
+  const resmi = await k.connect(dokter).ambilVersi(b1.id, 0).then(() => "diterima", (e) => namaGalat(k, e));
+  log(`pemeriksaan sela 3.3b: izin Dokter aktif=${drAktifSesudah}; jalur resmi ambilVersi(${b1.id}, 0) oleh Dokter: ${resmi}`);
+  const lulusB = !drAktifSesudah && resmi === "AksesDitolak";
+  log(`KESIMPULAN 3.3b: ${lulusB ? "LULUS" : "TIDAK LULUS"}`);
+  if (!lulusB) throw new Error("pemeriksaan sela 3.3b tidak lulus");
+
+  return { kontrak: k, peran, kunci, berkas: [b1, b2], bahanDokter, blokPencabutan };
 }
 
 module.exports = { siapkanAlur };

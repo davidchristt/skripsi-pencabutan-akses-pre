@@ -2,6 +2,7 @@
 // Mengikuti alur demonstrasi Sistem A (Setup bagian 2, Fase B), tanpa antarmuka.
 // 3.3a: pasang kontrak, daftarkan kunci, Pasien mengunggah berkas 1, beri izin.
 // 3.3b: Rumah Sakit mengunggah berkas 2, Dokter menyimpan bahan S1a dan S1b, Pasien mencabut izin Dokter.
+// 3.5 (siapkanS2): sesudah pencabutan, Rumah Sakit memperbarui berkas 1 dan menulis berkas 3.
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
@@ -9,7 +10,16 @@ const dec = new TextDecoder();
 const ISI = {
   berkas1: "REKAM MEDIS SINTETIS | berkas 1 versi 1 | ditulis Pasien | keluhan: demam 3 hari, suhu 38,5 C",
   berkas2: "REKAM MEDIS SINTETIS | berkas 2 versi 1 | ditulis Rumah Sakit | hasil lab: hemoglobin 13,2 g/dL",
+  berkas1v2: "REKAM MEDIS SINTETIS | berkas 1 versi 2 | diperbarui Rumah Sakit sesudah pencabutan | diagnosis: demam berdarah dengue",
+  berkas3: "REKAM MEDIS SINTETIS | berkas 3 versi 1 | ditulis Rumah Sakit sesudah pencabutan | resep: paracetamol 3x500 mg",
 };
+
+// Penerima yang izinnya aktif saat itu, dari daftar kandidat; dipakai penulis saat membungkus berkas baru
+async function aktifDari(k, pasien, kandidat) {
+  const aktif = [];
+  for (const a of kandidat) if (await k.izinAktif(pasien, a)) aktif.push(a);
+  return aktif;
+}
 
 // Nama custom error kontrak (mis. AksesDitolak), selain itu pesan galat. Ethers menaruhnya di e.revert;
 // jaringan Hardhat dalam proses melempar SolidityError dengan data galat mentah di e.data.
@@ -60,8 +70,7 @@ async function siapkanAlur({ adaptor, peran, log }) {
 
   // ---- 3.3b ----
   // Rumah Sakit menulis berkas 2 untuk pasien, dibungkus untuk penerima yang aktif saat itu (termasuk dirinya)
-  const aktif = [];
-  for (const a of [rumahSakit.address, dokter.address]) if (await k.izinAktif(pasien.address, a)) aktif.push(a);
+  const aktif = await aktifDari(k, pasien.address, [rumahSakit.address, dokter.address]);
   const isi2 = enc.encode(ISI.berkas2);
   const b2 = await adaptor.unggahBerkas(k, rumahSakit, pasien.address, isi2, aktif);
   log(`berkas ${b2.id} didaftarkan Rumah Sakit: ${isi2.length} bita, CID ${b2.cid}, dibungkus untuk pasien dan ${aktif.length} penerima aktif`);
@@ -88,4 +97,22 @@ async function siapkanAlur({ adaptor, peran, log }) {
   return { kontrak: k, peran, kunci, berkas: [b1, b2], bahanDokter, blokPencabutan };
 }
 
-module.exports = { siapkanAlur };
+/** Persiapan S2 (langkah 3.5): sesudah pencabutan, Rumah Sakit memperbarui berkas 1 dan menulis berkas 3. */
+async function siapkanS2({ adaptor, alur, log }) {
+  const { kontrak: k, peran, kunci } = alur;
+  const { pasien, rumahSakit, dokter } = peran;
+  const b1 = alur.berkas[0];
+
+  const isiV2 = enc.encode(ISI.berkas1v2);
+  const v2 = await adaptor.tambahVersi(k, rumahSakit, kunci.rumahSakit, b1.id, isiV2);
+  log(`berkas ${b1.id} diperbarui Rumah Sakit menjadi versi ${v2.versi + 1} pada blok ${v2.blok}: ${isiV2.length} bita, CID ${v2.cid}`);
+
+  const aktif = await aktifDari(k, pasien.address, [rumahSakit.address, dokter.address]);
+  const isi3 = enc.encode(ISI.berkas3);
+  const b3 = await adaptor.unggahBerkas(k, rumahSakit, pasien.address, isi3, aktif);
+  log(`berkas ${b3.id} (BARU) didaftarkan Rumah Sakit: ${isi3.length} bita, dibungkus untuk pasien dan ${aktif.length} penerima aktif`);
+  alur.berkas.push(b3);
+  return { versiBaru: v2, berkasBaru: b3 };
+}
+
+module.exports = { siapkanAlur, siapkanS2, namaGalat };

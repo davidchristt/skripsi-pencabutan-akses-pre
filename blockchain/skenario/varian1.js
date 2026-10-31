@@ -90,6 +90,30 @@ module.exports = {
     return dekripsi(kunciAes, await unduh(bahan.cid));
   },
 
+  /** Versi baru berkas lama dengan kunci lama (K2); penulis memperoleh kunci dari bungkusannya sendiri (K17 kedua). */
+  async tambahVersi(k, penulis, kunciPenulis, id, isi) {
+    const { buka, enkripsi, unggah, hashBerkas } = await modul();
+    const kunciAes = await buka(kunciPenulis.kunciPrivat, ethers.getBytes(await k.bungkusan(id, penulis.address)));
+    const cid = await unggah(await enkripsi(kunciAes, isi)); // IV baru pada setiap enkripsi (K21)
+    const hash = await hashBerkas(isi);
+    const rc = await (await k.connect(penulis).tambahVersi(id, cid, hash)).wait();
+    const ev = rc.logs.map((l) => k.interface.parseLog(l)).find((e) => e?.name === "VersiDitambahkan");
+    return { id, versi: Number(ev.args.versiKe), cid, hash, blok: rc.blockNumber };
+  },
+
+  /** S2 Varian 1: versi baru dibuka penyerang dengan bungkusan lamanya, yang tidak dihapus saat pencabutan. */
+  async bukaVersiBaru(k, penyerang, kunciPrivat, versi) {
+    const { buka, unduh, dekripsi } = await modul();
+    const b = await k.bungkusan(versi.id, penyerang); // terbaca publik (K23 ketiga)
+    if (b === "0x") throw new Error(`tidak ada bungkusan berkas ${versi.id} untuk penyerang`);
+    return dekripsi(await buka(kunciPrivat, ethers.getBytes(b)), await unduh(versi.cid));
+  },
+
+  /** Pembanding S2: apakah ada bahan kunci untuk alamat itu pada sebuah berkas (Varian 1: bungkusan). */
+  async adaBahanUntuk(k, id, alamat) {
+    return (await k.bungkusan(id, alamat)) !== "0x";
+  },
+
   /** Pencabutan Varian 1: hanya penanda, tanpa tindakan kriptografis (Romel Workflow 4). Mengembalikan nomor blok. */
   async cabutIzin(k, pasien, penerima) {
     const rc = await (await k.connect(pasien).cabutIzin(penerima)).wait();

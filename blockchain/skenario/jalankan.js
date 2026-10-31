@@ -1,4 +1,4 @@
-// Titik masuk skrip skenario (Tahap 3). Langkah 3.4: persiapan alur, lalu S1a dan S1b; skenario lain pada 3.5–3.8.
+// Titik masuk skrip skenario (Tahap 3). Persiapan alur, lalu S1a dan S1b (3.4) dan S2 (3.5); S3–S6 pada 3.6–3.8.
 // Jalankan dari folder blockchain, simpul IPFS menyala:  npx hardhat run skenario/jalankan.js
 // Tanpa --network: jaringan Hardhat dalam proses, rantai baru setiap kali; simpul demonstrasi tidak tersentuh.
 const fs = require("fs");
@@ -6,8 +6,8 @@ const path = require("path");
 const { ethers, network } = require("hardhat");
 const { kenaliJaringan } = require("./jaringan");
 const { ambilPeran } = require("./peran");
-const { siapkanAlur } = require("./alur");
-const { s1a, s1b, penerimaAktif } = require("./serangan");
+const { siapkanAlur, siapkanS2 } = require("./alur");
+const { s1a, s1b, s2, penerimaAktif } = require("./serangan");
 const adaptor = require("./varian1");
 
 // Keluaran jalan pengembangan Tahap 3 tidak di-commit (K26), sehingga disimpan di luar repositori
@@ -21,31 +21,51 @@ async function main() {
   const alur = await siapkanAlur({ adaptor, peran, log: console.log });
   const k = alur.kontrak;
   const pencatat = buatPencatat({ varian: adaptor.varian, alamatKontrak: await k.getAddress(), jaringan });
+  const pasien = peran.pasien.address;
 
   // Keadaan saat serangan dievaluasi (K19 kedelapan); serangan hanya sah bila izin penyerang sudah dicabut
-  const pasien = peran.pasien.address;
-  if (await k.izinAktif(pasien, peran.dokter.address)) throw new Error("izin Dokter masih aktif; serangan tidak sah");
-  const konteks = { jumlahPenerima: await penerimaAktif(k, pasien), jumlahBerkasPasien: (await k.daftarBerkasPasien(pasien)).length };
-
-  // S1a dan S1b (langkah 3.4); M1 dan M8 bernilai keberhasilan serangan (K19 kelima)
-  const hasil = [...(await s1a({ k, alur })), ...(await s1b({ k, adaptor, alur }))];
-  for (const h of hasil) {
-    const nilai = h.berhasil ? "berhasil" : "gagal";
-    console.log(`${h.skenario}: serangan ${h.berhasil ? "BERHASIL" : "GAGAL"} — ${h.rinci}`);
-    for (const kode of ["M1", "M8"])
-      pencatat.catat({ kode, nomor: NOMOR_JALAN, nilai, ukuranBerkas: h.ukuran, ...konteks,
-        catatan: { skenario: h.skenario, berkas: h.id, versi: h.versi + 1 } });
+  async function konteks() {
+    if (await k.izinAktif(pasien, peran.dokter.address)) throw new Error("izin Dokter masih aktif; serangan tidak sah");
+    return { jumlahPenerima: await penerimaAktif(k, pasien), jumlahBerkasPasien: (await k.daftarBerkasPasien(pasien)).length };
   }
-  const sesuai = hasil.every((h) => (h.berhasil ? "berhasil" : "gagal") === adaptor.ekspektasi[h.skenario]);
-  console.log(`KESIMPULAN 3.4: S1a dan S1b ${sesuai ? "sesuai" : "TIDAK sesuai"} matriks ekspektasi Varian ${adaptor.varian}`);
 
-  // Skenario S2 sampai S6 ditambahkan di sini pada langkah 3.5–3.8
+  // M1 dan M8 bernilai keberhasilan serangan (K19 kelima); satu baris M1 dan satu baris M8 per skenario dekripsi
+  let jumlahBaris = 0;
+  function catatHasil(hasil, ktk) {
+    for (const h of hasil) {
+      const nilai = h.berhasil ? "berhasil" : "gagal";
+      console.log(`${h.skenario}: serangan ${h.berhasil ? "BERHASIL" : "GAGAL"} — ${h.rinci}`);
+      for (const kode of ["M1", "M8"]) {
+        pencatat.catat({ kode, nomor: NOMOR_JALAN, nilai, ukuranBerkas: h.ukuran, ...ktk,
+          catatan: { skenario: h.skenario, berkas: h.id, versi: h.versi + 1 } });
+        jumlahBaris++;
+      }
+    }
+    return hasil.every((h) => (h.berhasil ? "berhasil" : "gagal") === adaptor.ekspektasi[h.skenario]);
+  }
+
+  // S1a dan S1b (langkah 3.4)
+  const ktk1 = await konteks();
+  const sesuai1 = catatHasil([...(await s1a({ k, alur })), ...(await s1b({ k, adaptor, alur }))], ktk1);
+  console.log(`KESIMPULAN 3.4: S1a dan S1b ${sesuai1 ? "sesuai" : "TIDAK sesuai"} matriks ekspektasi Varian ${adaptor.varian}`);
+
+  // S2 (langkah 3.5): Rumah Sakit memperbarui berkas lama dan menulis berkas baru sesudah pencabutan
+  await siapkanS2({ adaptor, alur, log: console.log });
+  const ktk2 = await konteks();
+  const { hasil: hasilS2, pembanding } = await s2({ k, adaptor, alur, log: console.log });
+  const sesuai2 = catatHasil(hasilS2, ktk2);
+  for (const p of pembanding) console.log(p.rinci); // log saja, bukan baris CSV (klarifikasi S2)
+  const tertutup = pembanding.length > 0 && pembanding.every((p) => p.tertutup);
+  console.log(`KESIMPULAN 3.5: S2 ${sesuai2 ? "sesuai" : "TIDAK sesuai"} matriks ekspektasi Varian ${adaptor.varian}; ` +
+              `pembanding berkas baru ${tertutup ? "tertutup" : "TIDAK tertutup"}`);
+
+  // Skenario S3 sampai S6 ditambahkan di sini pada langkah 3.6–3.8
 
   fs.mkdirSync(FOLDER_PENGEMBANGAN, { recursive: true });
   const waktu = new Date().toISOString().replace(/[:.]/g, "-");
   const tujuan = path.join(FOLDER_PENGEMBANGAN, `skenario_varian${adaptor.varian}_${jaringan}_${waktu}.csv`);
   fs.writeFileSync(tujuan, pencatat.keCsv());
-  console.log(`CSV ditulis ke ${tujuan} (${hasil.length * 2} baris data)`);
+  console.log(`CSV ditulis ke ${tujuan} (${jumlahBaris} baris data)`);
 }
 
 main().catch((e) => { console.error(e); process.exitCode = 1; });

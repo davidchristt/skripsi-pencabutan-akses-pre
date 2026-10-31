@@ -1,4 +1,4 @@
-// Titik masuk skrip skenario (Tahap 3). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6); S3, S5, S6 pada 3.7–3.8.
+// Titik masuk skrip skenario (Tahap 3). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6), S3 (3.7); S5, S6 pada 3.8.
 // Jalankan dari folder blockchain, simpul IPFS menyala:  npx hardhat run skenario/jalankan.js
 // Tanpa --network: jaringan Hardhat dalam proses, rantai baru setiap kali; simpul demonstrasi tidak tersentuh.
 const fs = require("fs");
@@ -7,7 +7,7 @@ const { ethers, network } = require("hardhat");
 const { kenaliJaringan } = require("./jaringan");
 const { ambilPeran, ambilPihakLuar } = require("./peran");
 const { siapkanAlur, siapkanS2 } = require("./alur");
-const { s1a, s1b, s2, s4, penerimaAktif } = require("./serangan");
+const { s1a, s1b, s2, s3, pembandingS3, s4, penerimaAktif } = require("./serangan");
 const adaptor = require("./varian1");
 
 // Keluaran jalan pengembangan Tahap 3 tidak di-commit (K26), sehingga disimpan di luar repositori
@@ -67,7 +67,16 @@ async function main() {
   const sesuai4 = catatHasil(await s4({ k, adaptor, alur, luar: await ambilPihakLuar(), log: console.log }), ktk4, ["M8"]);
   console.log(`KESIMPULAN 3.6: S4 ${sesuai4 ? "sesuai" : "TIDAK sesuai"} ekspektasi Varian ${adaptor.varian} (gagal)`);
 
-  // Skenario S3, S5, S6 ditambahkan di sini pada langkah 3.7–3.8
+  // S3 (langkah 3.7): hanya M8. Dijalankan sesudah S4 karena mencabut hak tulis Rumah Sakit. Konteks dibaca
+  // sesudah blok balapan, yaitu saat serangan dievaluasi (K19 kedelapan)
+  const hasilS3 = await s3({ k, adaptor, alur, log: console.log });
+  const sesuai3 = catatHasil(hasilS3, await konteks(), ["M8"]);
+  const pemb3 = await pembandingS3({ k, adaptor, alur, log: console.log });
+  console.log(pemb3.rinci); // log saja, bukan baris CSV
+  console.log(`KESIMPULAN 3.7: S3 ${sesuai3 ? "sesuai" : "TIDAK sesuai"} ekspektasi Varian ${adaptor.varian} (berhasil); ` +
+              `pembanding: urutan transaksi ${pemb3.urutanMenentukan ? "menentukan hasil" : "TIDAK terbukti menentukan hasil"}`);
+
+  // Skenario S5 dan S6 ditambahkan di sini pada langkah 3.8
 
   fs.mkdirSync(FOLDER_PENGEMBANGAN, { recursive: true });
   const waktu = new Date().toISOString().replace(/[:.]/g, "-");

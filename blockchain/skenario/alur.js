@@ -3,6 +3,7 @@
 // 3.3a: pasang kontrak, daftarkan kunci, Pasien mengunggah berkas 1, beri izin.
 // 3.3b: Rumah Sakit mengunggah berkas 2, Dokter menyimpan bahan S1a dan S1b, Pasien mencabut izin Dokter.
 // 3.5 (siapkanS2): sesudah pencabutan, Rumah Sakit memperbarui berkas 1 dan menulis berkas 3.
+// ISI diekspor agar isi berkas skenario lain (S3, langkah 3.7) tetap terkumpul di satu tempat.
 const enc = new TextEncoder();
 const dec = new TextDecoder();
 
@@ -12,6 +13,9 @@ const ISI = {
   berkas2: "REKAM MEDIS SINTETIS | berkas 2 versi 1 | ditulis Rumah Sakit | hasil lab: hemoglobin 13,2 g/dL",
   berkas1v2: "REKAM MEDIS SINTETIS | berkas 1 versi 2 | diperbarui Rumah Sakit sesudah pencabutan | diagnosis: demam berdarah dengue",
   berkas3: "REKAM MEDIS SINTETIS | berkas 3 versi 1 | ditulis Rumah Sakit sesudah pencabutan | resep: paracetamol 3x500 mg",
+  // S3 (langkah 3.7): versi yang dikirim Rumah Sakit saat pencabutan izinnya sendiri menunggu di antrean
+  s3: "REKAM MEDIS SINTETIS | berkas 1 versi 3 | ditulis Rumah Sakit saat pencabutan izinnya menunggu di antrean | catatan: kontrol ulang 7 hari",
+  s3Pembanding: "REKAM MEDIS SINTETIS | berkas 1 versi 4 | pembanding S3, diharapkan ditolak | catatan: kontrol ulang 14 hari",
 };
 
 // Penerima yang izinnya aktif saat itu, dari daftar kandidat; dipakai penulis saat membungkus berkas baru
@@ -115,4 +119,4 @@ async function siapkanS2({ adaptor, alur, log }) {
   return { versiBaru: v2, berkasBaru: b3 };
 }
 
-module.exports = { siapkanAlur, siapkanS2, namaGalat };
+module.exports = { siapkanAlur, siapkanS2, namaGalat, ISI };

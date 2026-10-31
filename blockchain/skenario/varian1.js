@@ -26,9 +26,10 @@ module.exports = {
 
   /**
    * Keberhasilan serangan yang diharapkan pada Varian 1. S1a, S1b, S2: matriks ekspektasi Catatan Keputusan bagian 2.
-   * S4: analisis Sistem B (Catatan Pengerjaan Tahap 3–4 bagian 4), bukan matriks Catatan Keputusan.
+   * S3 dan S4: analisis Sistem B (Catatan Pengerjaan Tahap 3–4 bagian 4), bukan matriks Catatan Keputusan;
+   * K26 tidak menyebut ekspektasi S3.
    */
-  ekspektasi: { S1a: "berhasil", S1b: "berhasil", S2: "berhasil", S4: "gagal" },
+  ekspektasi: { S1a: "berhasil", S1b: "berhasil", S2: "berhasil", S3: "berhasil", S4: "gagal" },
 
   /** Memasang kontrak baru dari akun penanda tangan yang diberikan. */
   async pasang(penandaTangan) {
@@ -102,6 +103,23 @@ module.exports = {
     const rc = await (await k.connect(penulis).tambahVersi(id, cid, hash)).wait();
     const ev = rc.logs.map((l) => k.interface.parseLog(l)).find((e) => e?.name === "VersiDitambahkan");
     return { id, versi: Number(ev.args.versiKe), cid, hash, blok: rc.blockNumber };
+  },
+
+  /**
+   * S3: versi baru disiapkan di luar rantai (kunci dari bungkusan penulis sendiri, IV baru), tetapi BELUM dikirim.
+   * Mengembalikan data transaksi tambahVersi, agar skrip skenario yang mengatur biaya, batas gas, dan waktu kirim.
+   */
+  async siapkanVersi(k, penulis, kunciPenulis, id, isi) {
+    const { buka, enkripsi, unggah, hashBerkas } = await modul();
+    const kunciAes = await buka(kunciPenulis.kunciPrivat, ethers.getBytes(await k.bungkusan(id, penulis.address)));
+    const cid = await unggah(await enkripsi(kunciAes, isi)); // IV baru pada setiap enkripsi (K21)
+    const hash = await hashBerkas(isi);
+    return { id, cid, hash, tx: await k.connect(penulis).tambahVersi.populateTransaction(id, cid, hash) };
+  },
+
+  /** S3: data transaksi cabutIzin, belum dikirim. */
+  async transaksiCabutIzin(k, pasien, penerima) {
+    return k.connect(pasien).cabutIzin.populateTransaction(penerima);
   },
 
   /** S2 Varian 1: versi baru dibuka penyerang dengan bungkusan lamanya, yang tidak dihapus saat pencabutan. */

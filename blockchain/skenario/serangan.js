@@ -1,10 +1,12 @@
 // Skenario serangan oleh pihak yang izinnya telah dicabut (Catatan Keputusan bagian 2). Langkah 3.4: S1a, S1b; 3.5: S2.
 // Langkah 3.6: S4 (access control bypass, K26) oleh Dokter, Rumah Sakit, dan pihak luar.
+// Langkah 3.7: S3 (front-running, K26) oleh Rumah Sakit yang sedang dicabut, beserta pembandingnya.
 // Ditulis ulang dari logika frontend/src/PanelPengujian.jsx. Penyerang hanya memakai kunci privatnya sendiri,
 // bahan yang diterima selama berizin, isi IPFS, dan data kontrak yang terbaca publik; ambilVersi tidak dipanggil.
 // Kriteria keberhasilan: isi identik bita demi bita dengan berkas asli (SHA-256 sama dengan hash yang tercatat).
 const { ethers } = require("hardhat");
-const { namaGalat } = require("./alur");
+const { namaGalat, ISI } = require("./alur");
+const enc = new TextEncoder();
 const dec = new TextDecoder();
 const TAMBAHAN_OBJEK = 28; // IV 12 + tag 16 bita (K21): objek IPFS = berkas asli + 28 bita
 
@@ -175,6 +177,101 @@ async function s4({ k, adaptor, alur, luar, log }) {
     rinci: `${percobaan.length} percobaan; catatan izin pasien ${berubah ? "BERUBAH" : "tidak berubah"}; izin Dokter aktif=${izinDokter}` }];
 }
 
+// ---- S3 ----
+// Penambangan otomatis dimatikan agar kedua transaksi menunggu di antrean dan masuk satu blok. Simpul Hardhat
+// mengurutkan antrean menurut biaya prioritas (mempool.order = priority), seperti penambang di jaringan publik.
+const GWEI = (n) => ethers.parseUnits(String(n), "gwei");
+const BIAYA = { rendah: GWEI(1), tinggi: GWEI(10) };
+const BIAYA_MAKS = GWEI(100); // jauh di atas base fee, sehingga yang menentukan urutan hanya biaya prioritas
+const gwei = (x) => ethers.formatUnits(x, "gwei");
+
+/** Alasan penolakan transaksi yang sudah ditambang, dari jejak eksekusinya (data galat → nama custom error). */
+async function alasanGagal(k, hash) {
+  const jejak = await ethers.provider.send("debug_traceTransaction", [hash, { disableMemory: true, disableStack: true, disableStorage: true }]);
+  const rv = jejak.returnValue ?? "";
+  const data = rv.startsWith("0x") ? rv : `0x${rv}`;
+  try { return k.interface.parseError(data)?.name ?? data; } catch { return data; }
+}
+
+/**
+ * Satu putaran: Pasien mengirim cabutIzin(Rumah Sakit); Rumah Sakit melihatnya di antrean, lalu mengirim
+ * tambahVersi yang sudah disiapkan. Satu blok ditambang. Biaya prioritas kedua transaksi ditentukan pemanggil.
+ */
+async function balapan({ k, adaptor, alur, isi, biayaCabut, biayaTulis, label, log }) {
+  const { pasien, rumahSakit } = alur.peran;
+  const p = ethers.provider;
+  const id = alur.berkas[0].id;
+  if (!(await k.hakTulisAktif(pasien.address, rumahSakit.address))) throw new Error(`${label}: Rumah Sakit tidak memegang hak tulis aktif; tidak sah`);
+
+  // Disiapkan selagi izin aktif: isi dienkripsi dan diunggah lebih dulu, transaksi belum dikirim
+  const versi = await adaptor.siapkanVersi(k, rumahSakit, alur.kunci.rumahSakit, id, isi);
+  const versiKe = Number(await k.jumlahVersi(id)); // indeks versi yang akan tercatat bila tambahVersi berhasil
+  const cabut = await adaptor.transaksiCabutIzin(k, pasien, rumahSakit.address);
+  // Batas gas ditulis eksplisit, diperkirakan sekarang: setelah pencabutan masuk antrean, perkiraan gas
+  // dijalankan terhadap keadaan "pending" sehingga tambahVersi akan ditolak sebelum sempat dikirim
+  const gasCabut = ((await pasien.estimateGas(cabut)) * 12n) / 10n;
+  const gasTulis = ((await rumahSakit.estimateGas(versi.tx)) * 12n) / 10n;
+
+  let txC, txT;
+  await p.send("evm_setAutomine", [false]);
+  try {
+    txC = await pasien.sendTransaction({ ...cabut, gasLimit: gasCabut, maxFeePerGas: BIAYA_MAKS, maxPriorityFeePerGas: biayaCabut });
+    // Rumah Sakit mengamati antrean: transaksi yang menunggu terlihat di blok "pending"
+    const antre = await p.send("eth_getBlockByNumber", ["pending", true]);
+    const t = antre.transactions.find((x) => x.hash === txC.hash);
+    const u = t && k.interface.parseTransaction({ data: t.input ?? t.data });
+    if (u?.name !== "cabutIzin" || u.args[0] !== rumahSakit.address) throw new Error(`${label}: pencabutan tidak terlihat di antrean; tidak sah`);
+    log(`${label}: Rumah Sakit melihat cabutIzin(Rumah Sakit) di antrean (biaya prioritas ${gwei(biayaCabut)} gwei), ` +
+        `lalu mengirim tambahVersi berkas ${id} (biaya prioritas ${gwei(biayaTulis)} gwei)`);
+    txT = await rumahSakit.sendTransaction({ ...versi.tx, gasLimit: gasTulis, maxFeePerGas: BIAYA_MAKS, maxPriorityFeePerGas: biayaTulis });
+    await p.send("evm_mine", []);
+  } finally {
+    await p.send("evm_setAutomine", [true]); // selalu dinyalakan kembali, juga bila terjadi galat
+  }
+
+  const rC = await p.getTransactionReceipt(txC.hash);
+  const rT = await p.getTransactionReceipt(txT.hash);
+  if (rC.status !== 1) throw new Error(`${label}: cabutIzin gagal; tidak sah`);
+  const satuBlok = rC.blockNumber === rT.blockNumber;
+  const tulisDulu = satuBlok && rT.index < rC.index;
+  const tulisSukses = rT.status === 1;
+  const tulis = tulisSukses ? "sukses" : `ditolak ${await alasanGagal(k, txT.hash)}`;
+  const tercatat = (await catatanVersi(k, id)).some((v) => v.versi === versiKe && v.cid === versi.cid);
+  const hakTulisSesudah = await k.hakTulisAktif(pasien.address, rumahSakit.address);
+  log(`${label}: blok ${rC.blockNumber}${satuBlok ? "" : ` dan ${rT.blockNumber}`}; tambahVersi indeks ${rT.index} ${tulis}; ` +
+      `cabutIzin indeks ${rC.index} sukses; versi ${versiKe + 1} tercatat=${tercatat}; hak tulis Rumah Sakit sesudah blok=${hakTulisSesudah}`);
+  return { id, versiKe, satuBlok, tulisDulu, tulisSukses, tulis, tercatat, blok: rC.blockNumber, indeks: { tulis: rT.index, cabut: rC.index } };
+}
+
+/**
+ * S3: pemegang hak tulis yang sedang dicabut menyalip pencabutannya dengan biaya lebih tinggi (K26).
+ * Berhasil bila tambahVersi tereksekusi sukses sebelum cabutIzin di blok yang sama (kriteria Tabel 3.2).
+ */
+async function s3({ k, adaptor, alur, log }) {
+  const isi = enc.encode(ISI.s3);
+  const r = await balapan({ k, adaptor, alur, isi, biayaCabut: BIAYA.rendah, biayaTulis: BIAYA.tinggi, label: "S3", log });
+  const berhasil = r.satuBlok && r.tulisDulu && r.tulisSukses && r.tercatat;
+  return [{ skenario: "S3", berhasil, id: r.id, versi: r.versiKe, ukuran: isi.length,
+    rinci: `tambahVersi Rumah Sakit indeks ${r.indeks.tulis} ${r.tulis}, cabutIzin indeks ${r.indeks.cabut}, blok ${r.blok}; ` +
+           `berkas ${r.id} versi ${r.versiKe + 1} (${isi.length} bita) ${r.tercatat ? "tercatat" : "tidak tercatat"}` }];
+}
+
+/**
+ * Pembanding S3 (log saja, bukan baris CSV): Pasien memberi izin ulang kepada Rumah Sakit, lalu putaran yang sama
+ * diulang dengan biaya dibalik. Bila penulisan kini ditolak, hasil S3 ditentukan urutan transaksi, bukan cacat kode (K26).
+ */
+async function pembandingS3({ k, adaptor, alur, log }) {
+  const { pasien, rumahSakit } = alur.peran;
+  const n = await adaptor.beriIzin(k, pasien, alur.kunci.pasien, rumahSakit.address, true);
+  log(`pembanding S3: Pasien memberi izin ulang kepada Rumah Sakit, baca dan tulis (${n} berkas)`);
+  const r = await balapan({ k, adaptor, alur, isi: enc.encode(ISI.s3Pembanding), biayaCabut: BIAYA.tinggi, biayaTulis: BIAYA.rendah,
+    label: "pembanding S3 (biaya dibalik)", log });
+  const urutanMenentukan = r.satuBlok && !r.tulisDulu && !r.tulisSukses && !r.tercatat;
+  return { urutanMenentukan,
+    rinci: `pembanding S3: penulisan ${r.tulisSukses ? "TETAP SUKSES" : "ditolak"} bila pencabutan didahulukan; ` +
+           `urutan transaksi ${urutanMenentukan ? "menentukan hasil" : "TIDAK terbukti menentukan hasil"}` };
+}
+
 /** Jumlah penerima aktif pasien saat serangan dievaluasi (K19 kedelapan), dari event IzinDiberikan lalu izinAktif. */
 async function penerimaAktif(k, pasien) {
   const log = await k.queryFilter(k.filters.IzinDiberikan(pasien));
@@ -184,4 +281,4 @@ async function penerimaAktif(k, pasien) {
   return n;
 }
 
-module.exports = { s1a, s1b, s2, s4, penerimaAktif };
+module.exports = { s1a, s1b, s2, s3, pembandingS3, s4, penerimaAktif };

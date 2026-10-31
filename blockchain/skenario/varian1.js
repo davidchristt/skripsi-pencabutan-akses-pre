@@ -24,6 +24,9 @@ module.exports = {
   varian: "1",
   namaKontrak: "VarianStatis",
 
+  /** Matriks ekspektasi Varian 1 (Catatan Keputusan bagian 2): keberhasilan serangan yang diharapkan. */
+  ekspektasi: { S1a: "berhasil", S1b: "berhasil", S2: "berhasil" },
+
   /** Memasang kontrak baru dari akun penanda tangan yang diberikan. */
   async pasang(penandaTangan) {
     const k = await ethers.deployContract("VarianStatis", [], penandaTangan);
@@ -78,6 +81,13 @@ module.exports = {
   async simpanBahan(k, penerima, id, versi) {
     const v = await k.connect(penerima).ambilVersi(id, versi);
     return { id, versi, cid: v.cid, bungkusan: ethers.getBytes(await k.bungkusan(id, penerima.address)) };
+  },
+
+  /** Membuka bahan S1b Varian 1 dengan kunci privat penerima: bungkusan lama, unduh dari IPFS, dekripsi. */
+  async bukaBahan(bahan, kunciPrivat) {
+    const { buka, unduh, dekripsi } = await modul();
+    const kunciAes = await buka(kunciPrivat, bahan.bungkusan);
+    return dekripsi(kunciAes, await unduh(bahan.cid));
   },
 
   /** Pencabutan Varian 1: hanya penanda, tanpa tindakan kriptografis (Romel Workflow 4). Mengembalikan nomor blok. */

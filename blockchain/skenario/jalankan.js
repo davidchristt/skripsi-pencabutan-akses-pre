@@ -1,8 +1,11 @@
-// Titik masuk skrip skenario (Tahap 3). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6), S3 (3.7), S5 dan S6 (3.8).
+// Titik masuk skrip skenario (Tahap 3 dan 4). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6), S3 (3.7), S5 dan S6 (3.8).
 // Jalankan dari folder blockchain, simpul IPFS menyala:  npx hardhat run skenario/jalankan.js
 // Tanpa --network: jaringan Hardhat dalam proses, rantai baru setiap kali; simpul demonstrasi tidak tersentuh.
+// Dua mode. Tanpa JALAN_RESMI: mode pengembangan, CSV ke folder percobaan. Dengan JALAN_RESMI bernilai 1, 2, atau 3
+// (di cmd: set JALAN_RESMI=1): jalan pemeriksaan resmi ke-n (K26); CSV dan log terminal ke results/ (K28).
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const { ethers, network } = require("hardhat");
 const { kenaliJaringan } = require("./jaringan");
 const { ambilPeran, ambilPihakLuar } = require("./peran");
@@ -10,19 +13,70 @@ const { siapkanAlur, siapkanS2 } = require("./alur");
 const { s1a, s1b, s2, s3, pembandingS3, s4, s5, s6, penerimaAktif } = require("./serangan");
 const adaptor = require("./varian1");
 
-// Keluaran jalan pengembangan Tahap 3 tidak di-commit (K26), sehingga disimpan di luar repositori
+const AKAR_REPO = path.join(__dirname, "../..");
+// Keluaran jalan pengembangan tidak di-commit (K26), sehingga disimpan di luar repositori
 const FOLDER_PENGEMBANGAN = path.join(__dirname, "../../../percobaan/tahap3-skenario");
-const NOMOR_JALAN = 1; // nomor_pengulangan; jalan pemeriksaan ke-n (K26) diatur pada Tahap 4
+// Log kerja jalan resmi, ditulis selama jalan; disalin ke results/ hanya bila jalan selesai tanpa galat
+const FOLDER_KERJA_RESMI = path.join(__dirname, "../../../percobaan/tahap4-skenario");
+// Jalur yang menentukan hasil jalan; jalan resmi ditolak bila ada perubahan belum di-commit di sini
+const JALUR_DIPERIKSA = ["blockchain/skenario", "blockchain/contracts", "blockchain/hardhat.config.js",
+  "blockchain/package.json", "blockchain/package-lock.json", "shared", "testdata/skenario"];
+
+// nomor dipakai sebagai nomor_pengulangan: 1 pada mode pengembangan, n pada jalan resmi ke-n
+function bacaMode() {
+  const nilai = (process.env.JALAN_RESMI ?? "").trim();
+  if (nilai === "") return { resmi: false, nomor: 1 };
+  if (!/^[123]$/.test(nilai)) throw new Error(`JALAN_RESMI harus 1, 2, atau 3, bukan "${nilai}"`);
+  return { resmi: true, nomor: Number(nilai) };
+}
+
+const git = (...arg) => execFileSync("git", arg, { cwd: AKAR_REPO, encoding: "utf8" }).trim();
+const relatif = (b) => path.relative(AKAR_REPO, b).split(path.sep).join("/");
+const stempel = () => new Date().toISOString().replace(/[:.]/g, "-");
+
+// Syarat jalan resmi: jalur yang menentukan hasil sudah di-commit, sehingga commit mewakili kode yang dijalankan
+function periksaCommit() {
+  const perubahan = git("status", "--porcelain", "--untracked-files=all", "--", ...JALUR_DIPERIKSA);
+  if (perubahan) throw new Error(`jalan resmi ditolak: ada perubahan belum di-commit\n${perubahan}`);
+  return git("rev-parse", "HEAD");
+}
 
 // Tampilan log: judul per langkah, baris rinci menjorok, baris KESIMPULAN ditandai ">>".
-// Hanya tata letak; isi setiap baris tidak berubah.
-const judul = (t) => console.log(`\n=== ${t} ===`);
-const subjudul = (t) => console.log(`  --- ${t} ---`);
-const log = (s) => console.log(s.startsWith("KESIMPULAN") ? `  >> ${s}` : `     ${s}`);
+// Hanya tata letak; isi setiap baris tidak berubah. Pada jalan resmi setiap baris juga ditulis ke berkas log saat tercetak.
+let berkasLog = null;
+function cetak(teks) {
+  console.log(teks);
+  if (berkasLog) fs.appendFileSync(berkasLog, `${teks}\n`);
+}
+const judul = (t) => cetak(`\n=== ${t} ===`);
+const subjudul = (t) => cetak(`  --- ${t} ---`);
+const log = (s) => cetak(s.startsWith("KESIMPULAN") ? `  >> ${s}` : `     ${s}`);
 
 async function main() {
+  const mode = bacaMode();
+  const commit = mode.resmi ? periksaCommit() : null;
   const { buatPencatat } = await import("../../shared/instrumentasi.js"); // modul ES dari folder shared
   const jaringan = await kenaliJaringan(network, ethers.provider);
+
+  // Jalan resmi: berkas tujuan ditetapkan dan diperiksa sebelum transaksi pertama; hasil yang sudah ada tidak ditimpa
+  let tujuanCsv, tujuanLog;
+  if (mode.resmi) {
+    const folder = path.join(AKAR_REPO, "results", "skenario", `varian${adaptor.varian}`, jaringan);
+    const dasar = `skenario_varian${adaptor.varian}_${jaringan}_jalan${mode.nomor}`;
+    tujuanCsv = path.join(folder, `${dasar}.csv`);
+    tujuanLog = path.join(folder, `${dasar}_log.txt`);
+    for (const b of [tujuanCsv, tujuanLog]) {
+      if (fs.existsSync(b)) throw new Error(`jalan resmi ditolak: ${relatif(b)} sudah ada dan tidak ditimpa`);
+    }
+    fs.mkdirSync(FOLDER_KERJA_RESMI, { recursive: true });
+    berkasLog = path.join(FOLDER_KERJA_RESMI, `${dasar}_${stempel()}_log.txt`);
+    judul(`Jalan resmi ${mode.nomor} dari 3 (K26), Varian ${adaptor.varian}`);
+    log(`commit ${commit}`);
+    log(`tanpa perubahan belum di-commit di ${JALUR_DIPERIKSA.join(", ")}`);
+    log(`mulai ${new Date().toISOString()}; Node ${process.version}; Hardhat ${require("hardhat/package.json").version}; ` +
+        `jaringan ${jaringan} (chainId ${(await ethers.provider.getNetwork()).chainId})`);
+  }
+
   const peran = await ambilPeran();
   judul("Persiapan alur (langkah 3.3a dan 3.3b)");
   const alur = await siapkanAlur({ adaptor, peran, log });
@@ -46,7 +100,7 @@ async function main() {
       const catatan = h.id !== undefined ? { skenario: h.skenario, berkas: h.id, versi: h.versi + 1 }
                                          : { skenario: h.skenario, percobaan: h.jumlahPercobaan, ...(h.lapisan ? { lapisan: h.lapisan } : {}) };
       for (const kd of kode) {
-        pencatat.catat({ kode: kd, nomor: NOMOR_JALAN, nilai, ukuranBerkas: h.ukuran, ...ktk, catatan });
+        pencatat.catat({ kode: kd, nomor: mode.nomor, nilai, ukuranBerkas: h.ukuran, ...ktk, catatan });
         jumlahBaris++;
       }
     }
@@ -104,12 +158,27 @@ async function main() {
   log(`KESIMPULAN 3.8: S5 ${sesuai5 ? "sesuai" : "TIDAK sesuai"} ekspektasi Varian ${adaptor.varian} (gagal, lapisan protokol); ` +
       `S6 ${bukti6.berlaku ? "PERLU DITINJAU: ada instruksi pemanggil, laporkan ke chat utama" : "tidak berlaku, tanpa baris M8"}`);
 
+  if (mode.resmi) {
+    fs.mkdirSync(path.dirname(tujuanCsv), { recursive: true });
+    fs.writeFileSync(tujuanCsv, pencatat.keCsv(), { flag: "wx" }); // wx: gagal bila berkas sudah ada
+    judul("Keluaran");
+    log(`CSV ditulis ke ${relatif(tujuanCsv)} (${jumlahBaris} baris data)`);
+    log(`selesai ${new Date().toISOString()}; log terminal disalin ke ${relatif(tujuanLog)}`);
+    fs.copyFileSync(berkasLog, tujuanLog, fs.constants.COPYFILE_EXCL);
+    return;
+  }
   fs.mkdirSync(FOLDER_PENGEMBANGAN, { recursive: true });
-  const waktu = new Date().toISOString().replace(/[:.]/g, "-");
-  const tujuan = path.join(FOLDER_PENGEMBANGAN, `skenario_varian${adaptor.varian}_${jaringan}_${waktu}.csv`);
+  const tujuan = path.join(FOLDER_PENGEMBANGAN, `skenario_varian${adaptor.varian}_${jaringan}_${stempel()}.csv`);
   fs.writeFileSync(tujuan, pencatat.keCsv());
   judul("Keluaran");
   log(`CSV ditulis ke ${tujuan} (${jumlahBaris} baris data)`);
 }
 
-main().catch((e) => { console.error(e); process.exitCode = 1; });
+main().catch((e) => {
+  console.error(e);
+  if (berkasLog) {
+    fs.appendFileSync(berkasLog, `GALAT: ${require("util").inspect(e)}\n`); // sama dengan yang tercetak, termasuk penyebab
+    console.error(`jalan resmi terhenti karena galat; log kerja tersimpan di ${berkasLog}`);
+  }
+  process.exitCode = 1;
+});

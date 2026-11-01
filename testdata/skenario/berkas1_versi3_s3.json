@@ -1,0 +1,124 @@
+{
+  "resourceType": "Bundle",
+  "id": "berkas1-versi3",
+  "identifier": {
+    "system": "urn:example:skripsi-rekam-medis:berkas",
+    "value": "berkas1-versi3"
+  },
+  "type": "collection",
+  "timestamp": "2026-10-10T08:00:00+07:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:18645635-9051-5030-b03f-72e39e01ab07",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pasien-fiktif-0001",
+        "identifier": [
+          {
+            "system": "urn:example:skripsi-rekam-medis:pasien",
+            "value": "FIKTIF-0001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Fiktif",
+            "given": [
+              "Contoh"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1990-05-17"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a7bf118c-f0ee-56a5-8dae-ee407f6e4816",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "berkas1-versi3-suhu",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Suhu tubuh"
+        },
+        "subject": {
+          "reference": "urn:uuid:18645635-9051-5030-b03f-72e39e01ab07"
+        },
+        "effectiveDateTime": "2026-10-10T08:00:00+07:00",
+        "valueQuantity": {
+          "value": 37.4,
+          "unit": "Cel",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "note": [
+          {
+            "text": "DATA FIKTIF untuk pengujian skripsi. Berkas 1 versi 3, ditulis Rumah Sakit saat pencabutan izinnya menunggu di antrean (S3). Kontrol ulang 7 hari."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d2b3ae22-9633-5c87-a0a0-f4b01fb1e097",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "berkas1-versi3-trombosit",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "777-3",
+              "display": "Platelets [#/volume] in Blood by Automated count"
+            }
+          ],
+          "text": "Trombosit"
+        },
+        "subject": {
+          "reference": "urn:uuid:18645635-9051-5030-b03f-72e39e01ab07"
+        },
+        "effectiveDateTime": "2026-10-10T08:00:00+07:00",
+        "valueQuantity": {
+          "value": 141,
+          "unit": "10^3/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*3/uL"
+        },
+        "note": [
+          {
+            "text": "DATA FIKTIF untuk pengujian skripsi. Berkas 1 versi 3, ditulis Rumah Sakit saat pencabutan izinnya menunggu di antrean (S3). Kontrol ulang 7 hari."
+          }
+        ]
+      }
+    }
+  ]
+}

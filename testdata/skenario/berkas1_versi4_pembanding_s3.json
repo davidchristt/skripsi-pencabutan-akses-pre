@@ -1,0 +1,124 @@
+{
+  "resourceType": "Bundle",
+  "id": "berkas1-versi4",
+  "identifier": {
+    "system": "urn:example:skripsi-rekam-medis:berkas",
+    "value": "berkas1-versi4"
+  },
+  "type": "collection",
+  "timestamp": "2026-10-17T08:00:00+07:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:18645635-9051-5030-b03f-72e39e01ab07",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pasien-fiktif-0001",
+        "identifier": [
+          {
+            "system": "urn:example:skripsi-rekam-medis:pasien",
+            "value": "FIKTIF-0001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Fiktif",
+            "given": [
+              "Contoh"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1990-05-17"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:933eade4-a285-5e2a-af0a-fff31a41adb4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "berkas1-versi4-suhu",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Suhu tubuh"
+        },
+        "subject": {
+          "reference": "urn:uuid:18645635-9051-5030-b03f-72e39e01ab07"
+        },
+        "effectiveDateTime": "2026-10-17T08:00:00+07:00",
+        "valueQuantity": {
+          "value": 36.8,
+          "unit": "Cel",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        },
+        "note": [
+          {
+            "text": "DATA FIKTIF untuk pengujian skripsi. Berkas 1 versi 4, pembanding S3, diharapkan ditolak. Kontrol ulang 14 hari."
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8f14a1c3-4674-55f6-94e5-6649c67540ca",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "berkas1-versi4-trombosit",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "777-3",
+              "display": "Platelets [#/volume] in Blood by Automated count"
+            }
+          ],
+          "text": "Trombosit"
+        },
+        "subject": {
+          "reference": "urn:uuid:18645635-9051-5030-b03f-72e39e01ab07"
+        },
+        "effectiveDateTime": "2026-10-17T08:00:00+07:00",
+        "valueQuantity": {
+          "value": 214,
+          "unit": "10^3/uL",
+          "system": "http://unitsofmeasure.org",
+          "code": "10*3/uL"
+        },
+        "note": [
+          {
+            "text": "DATA FIKTIF untuk pengujian skripsi. Berkas 1 versi 4, pembanding S3, diharapkan ditolak. Kontrol ulang 14 hari."
+          }
+        ]
+      }
+    }
+  ]
+}

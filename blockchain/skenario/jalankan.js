@@ -30,7 +30,7 @@ async function main() {
   const pencatat = buatPencatat({ varian: adaptor.varian, alamatKontrak: await k.getAddress(), jaringan });
   const pasien = peran.pasien.address;
 
-  // Keadaan saat serangan dievaluasi (K19 kedelapan); serangan hanya sah bila izin penyerang sudah dicabut
+  // Keadaan sesaat sebelum tindakan penyerang (K19 kedelapan dan kesepuluh); serangan hanya sah bila izin penyerang sudah dicabut
   async function konteks() {
     if (await k.izinAktif(pasien, peran.dokter.address)) throw new Error("izin Dokter masih aktif; serangan tidak sah");
     return { jumlahPenerima: await penerimaAktif(k, pasien), jumlahBerkasPasien: (await k.daftarBerkasPasien(pasien)).length };
@@ -79,10 +79,11 @@ async function main() {
   log(`KESIMPULAN 3.6: S4 ${sesuai4 ? "sesuai" : "TIDAK sesuai"} ekspektasi Varian ${adaptor.varian} (gagal)`);
 
   // S3 (langkah 3.7): hanya M8. Dijalankan sesudah S4 karena mencabut hak tulis Rumah Sakit. Konteks dibaca
-  // sesudah blok balapan, yaitu saat serangan dievaluasi (K19 kedelapan)
+  // sebelum balapan, saat Rumah Sakit masih penerima aktif (K19 keputusan kesepuluh)
   judul("S3 front-running (langkah 3.7)");
+  const ktk3 = await konteks();
   const hasilS3 = await s3({ k, adaptor, alur, log });
-  const sesuai3 = catatHasil(hasilS3, await konteks(), ["M8"]);
+  const sesuai3 = catatHasil(hasilS3, ktk3, ["M8"]);
   subjudul("pembanding S3: biaya dibalik (log saja, bukan baris CSV)");
   const pemb3 = await pembandingS3({ k, adaptor, alur, log });
   log(pemb3.rinci); // log saja, bukan baris CSV

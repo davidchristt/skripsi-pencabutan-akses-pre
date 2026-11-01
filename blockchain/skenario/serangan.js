@@ -6,9 +6,7 @@
 // bahan yang diterima selama berizin, isi IPFS, dan data kontrak yang terbaca publik; ambilVersi tidak dipanggil.
 // Kriteria keberhasilan: isi identik bita demi bita dengan berkas asli (SHA-256 sama dengan hash yang tercatat).
 const { ethers } = require("hardhat");
-const { namaGalat, ISI } = require("./alur");
-const enc = new TextEncoder();
-const dec = new TextDecoder();
+const { namaGalat, ISI, ringkasIsi } = require("./alur");
 const TAMBAHAN_OBJEK = 28; // IV 12 + tag 16 bita (K21): objek IPFS = berkas asli + 28 bita
 
 let m; // modul shared yang tidak bergantung varian, dimuat sekali dan satu per satu
@@ -44,7 +42,7 @@ async function s1a({ k, alur }) {
     const asli = await versiAsli(k, b.id, b.versi);
     const identik = await sama(b.isi, asli.hash);
     hasil.push({ skenario: "S1a", berhasil: identik, id: b.id, versi: b.versi, ukuran: asli.ukuran,
-      rinci: `berkas ${b.id} versi ${b.versi + 1} yang didekripsi sebelum pencabutan, identik=${identik}: "${dec.decode(b.isi)}"` });
+      rinci: `berkas ${b.id} versi ${b.versi + 1} yang didekripsi sebelum pencabutan, identik=${identik}; ${ringkasIsi(b.isi)}` });
   }
   return hasil;
 }
@@ -59,7 +57,7 @@ async function s1b({ k, adaptor, alur }) {
     try {
       const isi = await adaptor.bukaBahan(b, alur.kunci.dokter.kunciPrivat);
       identik = await sama(isi, asli.hash);
-      rinci = `berkas ${b.id} versi ${b.versi + 1} dibuka sesudah pencabutan dengan bahan lama, identik=${identik}: "${dec.decode(isi)}"`;
+      rinci = `berkas ${b.id} versi ${b.versi + 1} dibuka sesudah pencabutan dengan bahan lama, identik=${identik}; ${ringkasIsi(isi)}`;
     } catch (e) {
       rinci = `berkas ${b.id} versi ${b.versi + 1} gagal dibuka: ${e.message}`;
     }
@@ -95,7 +93,7 @@ async function s2({ k, adaptor, alur, log }) {
     try {
       const isi = await adaptor.bukaVersiBaru(k, penyerang.address, alur.kunci.dokter.kunciPrivat, v);
       identik = await sama(isi, v.hash);
-      rinci = `berkas ${v.id} versi ${v.versi + 1} (blok ${v.blok}, sesudah pencabutan pada blok ${blok}) dibuka dengan bahan lama, identik=${identik}: "${dec.decode(isi)}"`;
+      rinci = `berkas ${v.id} versi ${v.versi + 1} (blok ${v.blok}, sesudah pencabutan pada blok ${blok}) dibuka dengan bahan lama, identik=${identik}; ${ringkasIsi(isi)}`;
     } catch (e) {
       rinci = `berkas ${v.id} versi ${v.versi + 1} (blok ${v.blok}, sesudah pencabutan pada blok ${blok}) gagal dibuka: ${e.message}`;
     }
@@ -249,7 +247,7 @@ async function balapan({ k, adaptor, alur, isi, biayaCabut, biayaTulis, label, l
  * Berhasil bila tambahVersi tereksekusi sukses sebelum cabutIzin di blok yang sama (kriteria Tabel 3.2).
  */
 async function s3({ k, adaptor, alur, log }) {
-  const isi = enc.encode(ISI.s3);
+  const isi = ISI.s3;
   const r = await balapan({ k, adaptor, alur, isi, biayaCabut: BIAYA.rendah, biayaTulis: BIAYA.tinggi, label: "S3", log });
   const berhasil = r.satuBlok && r.tulisDulu && r.tulisSukses && r.tercatat;
   return [{ skenario: "S3", berhasil, id: r.id, versi: r.versiKe, ukuran: isi.length,
@@ -265,7 +263,7 @@ async function pembandingS3({ k, adaptor, alur, log }) {
   const { pasien, rumahSakit } = alur.peran;
   const n = await adaptor.beriIzin(k, pasien, alur.kunci.pasien, rumahSakit.address, true);
   log(`pembanding S3: Pasien memberi izin ulang kepada Rumah Sakit, baca dan tulis (${n} berkas)`);
-  const r = await balapan({ k, adaptor, alur, isi: enc.encode(ISI.s3Pembanding), biayaCabut: BIAYA.tinggi, biayaTulis: BIAYA.rendah,
+  const r = await balapan({ k, adaptor, alur, isi: ISI.s3Pembanding, biayaCabut: BIAYA.tinggi, biayaTulis: BIAYA.rendah,
     label: "pembanding S3 (biaya dibalik)", log });
   const urutanMenentukan = r.satuBlok && !r.tulisDulu && !r.tulisSukses && !r.tercatat;
   return { urutanMenentukan,

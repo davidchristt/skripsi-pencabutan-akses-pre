@@ -1,0 +1,457 @@
+C:/Users/David/skripsi/sistem/blockchain/contracts/RekamMedisBase.sol
+   1 |     | // SPDX-License-Identifier: MIT
+   2 |     | pragma solidity 0.8.24;
+   3 |     | 
+   4 |     | /// @title Kontrak induk abstrak bagi ketiga varian (K14, K17)
+   5 |     | /// @notice Tidak diterapkan sendiri. Turunan menambahkan penyimpanan bahan kunci.
+   6 |     | abstract contract RekamMedisBase {
+   7 |     |     /// Izin berlaku per pasangan pasien dan pemegang (K17 kelima)
+   8 |     |     struct Izin {
+   9 |     |         bool diberikan;
+  10 |     |         bool hakTulis; // K17 kesatu
+  11 |     |         bool dicabut;
+  12 |     |     }
+  13 |     | 
+  14 |     |     /// Satu versi berkas (K17 ketiga)
+  15 |     |     struct Versi {
+  16 |     |         string cid;
+  17 |     |         bytes32 hashBerkas; // SHA-256 berkas asli
+  18 |     |         uint64 waktu;
+  19 |     |     }
+  20 |     | 
+  21 |     |     struct Berkas {
+  22 |     |         address pasien;
+  23 |     |         Versi[] versi; // riwayat versi, tidak ditimpa
+  24 |     |     }
+  25 |     | 
+  26 |     |     mapping(address => mapping(address => Izin)) internal izin; // pasien => pemegang
+  27 |     |     mapping(address => bytes) public kunciPublik; // K17 keempat, 33 bita
+  28 |     |     mapping(uint256 => Berkas) internal berkas; // id mulai dari 1
+  29 |     |     mapping(address => uint256[]) internal berkasPasien;
+  30 | *   |     uint256 public jumlahBerkas;
+  31 |     | 
+  32 |     |     event KunciPublikDidaftarkan(address indexed peserta, bytes kunciPublik);
+  33 |     |     event IzinDiberikan(address indexed pasien, address indexed penerima, bool hakTulis);
+  34 |     |     event IzinDicabut(address indexed pasien, address indexed penerima);
+  35 |     |     event BerkasDidaftarkan(uint256 indexed idBerkas, address indexed pasien, address indexed penulis);
+  36 |     |     event VersiDitambahkan(uint256 indexed idBerkas, uint256 versiKe, string cid, bytes32 hashBerkas, address indexed penulis);
+  37 |     | 
+  38 |     |     error KunciPublikTidakSah();
+  39 |     |     error KunciPublikBelumTerdaftar(address penerima);
+  40 |     |     error PenerimaTidakSah();
+  41 |     |     error IzinTidakAktif();
+  42 |     |     error BukanPenulis();
+  43 |     |     error BerkasTidakAda();
+  44 |     |     error VersiTidakAda();
+  45 |     |     error AksesDitolak();
+  46 |     | 
+  47 |     |     
+  48 |     |     /// Peserta mendaftarkan kunci publik enkripsinya sendiri (K17 keempat, K18)
+  49 | *   |     function daftarkanKunciPublik(bytes calldata kunci) external {
+  50 | *   |         if (kunci.length != 33) revert KunciPublikTidakSah();
+  51 | *   |         kunciPublik[msg.sender] = kunci;
+  52 | *   |         emit KunciPublikDidaftarkan(msg.sender, kunci);
+  53 |     |     }
+  54 |     | 
+  55 |     |     /// Pasien mencabut izin. Hanya menyetel penanda, tanpa tindakan kriptografis
+  56 | *   |     function cabutIzin(address penerima) external virtual {
+  57 | *   |         Izin storage i = izin[msg.sender][penerima];
+  58 | *   |         if (!i.diberikan || i.dicabut) revert IzinTidakAktif();
+  59 | *   |         i.dicabut = true;
+  60 | *   |         emit IzinDicabut(msg.sender, penerima);
+  61 |     |     }
+  62 |     | 
+  63 | *   |     function izinAktif(address pasien, address pemegang) public view returns (bool) {
+  64 | *   |         Izin storage i = izin[pasien][pemegang];
+  65 | *   |         return i.diberikan && !i.dicabut;
+  66 |     |     }
+  67 |     | 
+  68 | *   |     function hakTulisAktif(address pasien, address pemegang) public view returns (bool) {
+  69 | *   |         Izin storage i = izin[pasien][pemegang];
+  70 | *   |         return i.diberikan && !i.dicabut && i.hakTulis;
+  71 |     |     }
+  72 |     | 
+  73 |     |     /// Replikasi pemeriksaan izin getRecordMetadata pada Romel (Workflow 4)
+  74 | *   |     function ambilVersi(uint256 idBerkas, uint256 versiKe)
+  75 |     |         external
+  76 |     |         view
+  77 | *   |         returns (string memory cid, bytes32 hashBerkas, uint64 waktu)
+  78 |     |     {
+  79 | *   |         Berkas storage b = _berkasAda(idBerkas);
+  80 | *   |         if (msg.sender != b.pasien && !izinAktif(b.pasien, msg.sender)) revert AksesDitolak();
+  81 | *   |         if (versiKe >= b.versi.length) revert VersiTidakAda();
+  82 | *   |         Versi storage v = b.versi[versiKe];
+  83 | *   |         return (v.cid, v.hashBerkas, v.waktu);
+  84 |     |     }
+  85 |     | 
+  86 | *   |     function jumlahVersi(uint256 idBerkas) external view returns (uint256) {
+  87 | *   |         return _berkasAda(idBerkas).versi.length;
+  88 |     |     }
+  89 |     | 
+  90 | *   |     function pasienBerkas(uint256 idBerkas) external view returns (address) {
+  91 | *   |         return _berkasAda(idBerkas).pasien;
+  92 |     |     }
+  93 |     | 
+  94 | *   |     function daftarBerkasPasien(address pasien) external view returns (uint256[] memory) {
+  95 | *   |         return berkasPasien[pasien];
+  96 |     |     }
+  97 |     | 
+  98 |     |     /// Penulis = pasien sendiri, atau pemegang izin aktif dengan hak tulis (K17 kesatu)
+  99 | *   |     function _wajibPenulis(address pasien) internal view {
+ 100 | *   |         if (msg.sender != pasien && !hakTulisAktif(pasien, msg.sender)) revert BukanPenulis();
+ 101 |     |     }
+ 102 |     | 
+ 103 | *   |     function _berkasAda(uint256 idBerkas) internal view returns (Berkas storage b) {
+ 104 | *   |         b = berkas[idBerkas];
+ 105 | *   |         if (b.pasien == address(0)) revert BerkasTidakAda();
+ 106 |     |     }
+ 107 |     | 
+ 108 |     |     
+ 109 |     |     /// Pemberian izin dan pemberian ulang setelah dicabut (K17 kelima, konsekuensi 6)
+ 110 | *   |     function _berikanIzin(address penerima, bool hakTulis) internal {
+ 111 | *   |         if (penerima == msg.sender || penerima == address(0)) revert PenerimaTidakSah();
+ 112 | *   |         if (kunciPublik[penerima].length == 0) revert KunciPublikBelumTerdaftar(penerima);
+ 113 | *   |         izin[msg.sender][penerima] = Izin({diberikan: true, hakTulis: hakTulis, dicabut: false});
+ 114 | *   |         emit IzinDiberikan(msg.sender, penerima, hakTulis);
+ 115 |     |     }
+ 116 |     | 
+ 117 | *   |     function _daftarBerkas(address pasien, string calldata cid, bytes32 hashBerkas)
+ 118 |     |         internal
+ 119 | *   |         returns (uint256 idBerkas)
+ 120 |     |     {
+ 121 | *   |         _wajibPenulis(pasien);
+ 122 | *   |         idBerkas = ++jumlahBerkas;
+ 123 | *   |         Berkas storage b = berkas[idBerkas];
+ 124 | *   |         b.pasien = pasien;
+ 125 | *   |         b.versi.push(Versi(cid, hashBerkas, uint64(block.timestamp)));
+ 126 | *   |         berkasPasien[pasien].push(idBerkas);
+ 127 | *   |         emit BerkasDidaftarkan(idBerkas, pasien, msg.sender);
+ 128 | *   |         emit VersiDitambahkan(idBerkas, 0, cid, hashBerkas, msg.sender);
+ 129 |     |     }
+ 130 |     | 
+ 131 | *   |     function _tambahVersi(uint256 idBerkas, string calldata cid, bytes32 hashBerkas)
+ 132 |     |         internal
+ 133 | *   |         returns (uint256 versiKe)
+ 134 | *   |     {
+ 135 | *   |         Berkas storage b = _berkasAda(idBerkas);
+ 136 | *   |         _wajibPenulis(b.pasien);
+ 137 | *   |         versiKe = b.versi.length;
+ 138 | *   |         b.versi.push(Versi(cid, hashBerkas, uint64(block.timestamp)));
+ 139 | *   |         emit VersiDitambahkan(idBerkas, versiKe, cid, hashBerkas, msg.sender);
+ 140 |     |     }
+ 141 |     | }
+
+C:/Users/David/skripsi/sistem/blockchain/contracts/VarianStatis.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity 0.8.24;
+  3 |     | 
+  4 |     | import "./RekamMedisBase.sol";
+  5 |     | 
+  6 |     | /// @title Varian 1 — ECIES kunci statis (K2, K11, K14)
+  7 |     | /// @notice Kunci AES dibungkus sekali per berkas dan dipakai ulang di semua versinya.
+  8 |     | /// Pencabutan hanya penanda, diwarisi dari induk (Romel Workflow 4). Sengaja tidak diperkuat.
+  9 | *   | contract VarianStatis is RekamMedisBase {
+ 10 |     |     /// idBerkas => pemegang => bungkusan ECIES 129 bita (K9, K15, K18).
+ 11 |     |     /// Terbaca publik, seperti `permissions` Romel yang memuat `wrappedKey`.
+ 12 |     |     mapping(uint256 => mapping(address => bytes)) public bungkusan;
+ 13 |     | 
+ 14 |     |     error PanjangTidakSama();
+ 15 |     |     error BukanPasien();
+ 16 |     | 
+ 17 |     |     /// Berkas baru: bungkusan untuk pasien dan untuk setiap penerima berizin (K9, K17 kelima)
+ 18 | *   |     function daftarBerkas(
+ 19 |     |         address pasien,
+ 20 |     |         string calldata cid,
+ 21 |     |         bytes32 hashBerkas,
+ 22 |     |         bytes calldata bungkusanPasien,
+ 23 |     |         address[] calldata penerima,
+ 24 |     |         bytes[] calldata bungkusanPenerima
+ 25 | *   |     ) external returns (uint256 idBerkas) {
+ 26 | *   |         if (penerima.length != bungkusanPenerima.length) revert PanjangTidakSama();
+ 27 | *   |         idBerkas = _daftarBerkas(pasien, cid, hashBerkas);
+ 28 | *   |         bungkusan[idBerkas][pasien] = bungkusanPasien;
+ 29 | *   |         for (uint256 i; i < penerima.length; ++i) {
+ 30 | *   |             bungkusan[idBerkas][penerima[i]] = bungkusanPenerima[i];
+ 31 |     |         }
+ 32 |     |     }
+ 33 |     | 
+ 34 |     |     /// Versi baru memakai kunci lama (K2), sehingga tidak ada bungkusan baru
+ 35 | *   |     function tambahVersi(uint256 idBerkas, string calldata cid, bytes32 hashBerkas)
+ 36 |     |         external
+ 37 | *   |         returns (uint256)
+ 38 |     |     {
+ 39 | *   |         return _tambahVersi(idBerkas, cid, hashBerkas);
+ 40 |     |     }
+ 41 |     | 
+ 42 |     |     /// Izin per pasien dalam satu transaksi: satu bungkusan per berkas pasien (K17 kelima, konsekuensi 1)
+ 43 | *   |     function berikanIzin(
+ 44 |     |         address penerima,
+ 45 |     |         bool hakTulis,
+ 46 |     |         uint256[] calldata idBerkas,
+ 47 |     |         bytes[] calldata bungkusanPenerima
+ 48 |     |     ) external {
+ 49 | *   |         if (idBerkas.length != bungkusanPenerima.length) revert PanjangTidakSama();
+ 50 | *   |         _berikanIzin(penerima, hakTulis);
+ 51 | *   |         for (uint256 i; i < idBerkas.length; ++i) {
+ 52 | *   |             if (_berkasAda(idBerkas[i]).pasien != msg.sender) revert BukanPasien();
+ 53 | *   |             bungkusan[idBerkas[i]][penerima] = bungkusanPenerima[i];
+ 54 |     |         }
+ 55 |     |     }
+ 56 |     | }
+
+C:/Users/David/skripsi/sistem/blockchain/contracts/uji/RekamMedisBaseUji.sol
+  1 |     | // SPDX-License-Identifier: MIT
+  2 |     | pragma solidity 0.8.24;
+  3 |     | 
+  4 |     | import "../RekamMedisBase.sol";
+  5 |     | 
+  6 |     | /// @notice Kontrak bantu KHUSUS PENGUJIAN. Membuka fungsi internal kontrak induk
+  7 |     | /// agar dapat diuji. Bukan varian penelitian; tidak diaudit dan tidak diukur.
+  8 |     | contract RekamMedisBaseUji is RekamMedisBase {
+  9 |     |     function berikanIzin(address penerima, bool hakTulis) external {
+ 10 |     |         _berikanIzin(penerima, hakTulis);
+ 11 |     |     }
+ 12 |     | 
+ 13 |     |     function daftarBerkas(address pasien, string calldata cid, bytes32 hashBerkas)
+ 14 |     |         external
+ 15 |     |         returns (uint256)
+ 16 |     |     {
+ 17 |     |         return _daftarBerkas(pasien, cid, hashBerkas);
+ 18 |     |     }
+ 19 |     | 
+ 20 |     |     function tambahVersi(uint256 idBerkas, string calldata cid, bytes32 hashBerkas)
+ 21 |     |         external
+ 22 |     |         returns (uint256)
+ 23 |     |     {
+ 24 |     |         return _tambahVersi(idBerkas, cid, hashBerkas);
+ 25 |     |     }
+ 26 |     | }
+
+C:/Users/David/skripsi/sistem/blockchain/contracts/uji/echidna/UjiInvarianVarianStatis.sol
+   1 |     | // SPDX-License-Identifier: MIT
+   2 |     | pragma solidity 0.8.24;
+   3 |     | 
+   4 |     | import "../../VarianStatis.sol";
+   5 |     | 
+   6 |     | /// @notice KHUSUS PENGUJIAN (langkah 3.9, K26). Aktor memanggil VarianStatis atas namanya sendiri, sehingga
+   7 |     | /// msg.sender di kontrak adalah alamat aktor. Bukan varian penelitian; dikecualikan dari Slither dan Mythril.
+   8 | *   | contract Aktor {
+   9 |     |     VarianStatis public immutable k;
+  10 |     | 
+  11 | *   |     constructor(VarianStatis k_) {
+  12 | *   |         k = k_;
+  13 |     |     }
+  14 |     | 
+  15 | *   |     function daftarkanKunci(bytes calldata kunci) external {
+  16 | *   |         k.daftarkanKunciPublik(kunci);
+  17 |     |     }
+  18 |     | 
+  19 | *   |     function daftarBerkas(address pasien, bytes32 hashBerkas, address[] calldata penerima, bytes[] calldata bungkusan)
+  20 |     |         external
+  21 | *   |         returns (uint256)
+  22 |     |     {
+  23 | *   |         return k.daftarBerkas(pasien, "cid", hashBerkas, hex"01", penerima, bungkusan);
+  24 |     |     }
+  25 |     | 
+  26 | *   |     function tambahVersi(uint256 idBerkas, bytes32 hashBerkas) external {
+  27 | *   |         k.tambahVersi(idBerkas, "cid", hashBerkas);
+  28 |     |     }
+  29 |     | 
+  30 | *   |     function berikanIzin(address penerima, bool hakTulis, uint256[] calldata idBerkas, bytes[] calldata bungkusan)
+  31 |     |         external
+  32 |     |     {
+  33 | *   |         k.berikanIzin(penerima, hakTulis, idBerkas, bungkusan);
+  34 |     |     }
+  35 |     | 
+  36 | *   |     function cabutIzin(address penerima) external {
+  37 | *   |         k.cabutIzin(penerima);
+  38 |     |     }
+  39 |     | 
+  40 |     |     /// Sidik satu versi (CID, hash, waktu), dibaca lewat jalur resmi atas nama aktor ini
+  41 | *   |     function sidikVersi(uint256 idBerkas, uint256 versiKe) external view returns (bytes32) {
+  42 | *   |         (string memory cid, bytes32 h, uint64 waktu) = k.ambilVersi(idBerkas, versiKe);
+  43 | *   |         return keccak256(abi.encode(cid, h, waktu));
+  44 |     |     }
+  45 |     | 
+  46 |     |     /// Apakah ambilVersi menerima aktor ini sebagai pemanggil
+  47 | *   |     function bisaAmbil(uint256 idBerkas) external view returns (bool) {
+  48 | *   |         try k.ambilVersi(idBerkas, 0) returns (string memory, bytes32, uint64) {
+  49 |     |             return true;
+  50 |     |         } catch {
+  51 |     |             return false;
+  52 |     |         }
+  53 |     |     }
+  54 |     | }
+  55 |     | 
+  56 |     | /// @notice Harness Echidna untuk invarian I1–I5 (K26) atas VarianStatis. Tiga aktor dapat berperan sebagai pasien,
+  57 |     | /// penerima, atau pihak luar; Echidna memilih aktor dan urutan aksinya secara acak. Model izin bayangan hanya
+  58 |     | /// diperbarui ketika pemilik catatan sendiri berhasil memberi atau mencabut izin.
+  59 |     | /// Setiap properti yang dilanggar dicatat sebagai temuan Tinggi (K19 keputusan kedelapan).
+  60 | *r  | contract UjiInvarianVarianStatis {
+  61 | *   |     uint256 internal constant N = 3;
+  62 |     | 
+  63 |     |     struct Model {
+  64 |     |         bool diberikan;
+  65 |     |         bool hakTulis;
+  66 |     |         bool dicabut;
+  67 |     |     }
+  68 |     | 
+  69 | *   |     VarianStatis public immutable k;
+  70 |     |     Aktor[N] internal aktor;
+  71 |     |     mapping(address => uint256) internal indeks; // alamat aktor => indeks + 1
+  72 |     | 
+  73 |     |     mapping(address => mapping(address => Model)) internal model; // pasien => pemegang
+  74 |     |     bool internal pelanggaranI2;
+  75 |     |     bool internal pelanggaranI3;
+  76 |     | 
+  77 |     |     uint256[] internal idTercatat;
+  78 |     |     mapping(uint256 => bytes32[]) internal sidik; // idBerkas => sidik setiap versi saat tercatat
+  79 |     | 
+  80 | *   |     constructor() {
+  81 | *   |         k = new VarianStatis();
+  82 | *   |         for (uint256 i; i < N; ++i) {
+  83 | *   |             aktor[i] = new Aktor(k);
+  84 | *   |             indeks[address(aktor[i])] = i + 1;
+  85 | *   |             aktor[i].daftarkanKunci(abi.encodePacked(bytes1(0x02), bytes32(i + 1))); // 33 bita
+  86 |     |         }
+  87 |     |     }
+  88 |     | 
+  89 |     |     // ---------------- Aksi yang dipanggil Echidna ----------------
+  90 |     | 
+  91 | *   |     function daftarBerkas(uint8 penulis, uint8 pasien, uint8 penerima, bool sertakanPenerima, bytes32 h) public {
+  92 | *   |         Aktor w = _aktor(penulis);
+  93 | *   |         address p = address(_aktor(pasien));
+  94 | *   |         bool boleh = address(w) == p || k.hakTulisAktif(p, address(w));
+  95 | *   |         address[] memory pen = new address[](sertakanPenerima ? 1 : 0);
+  96 | *   |         bytes[] memory bun = new bytes[](pen.length);
+  97 | *   |         if (sertakanPenerima) {
+  98 | *   |             pen[0] = address(_aktor(penerima));
+  99 | *   |             bun[0] = hex"02";
+ 100 |     |         }
+ 101 | *   |         try w.daftarBerkas(p, h, pen, bun) returns (uint256 id) {
+ 102 | *   |             if (!boleh) pelanggaranI3 = true;
+ 103 | *   |             idTercatat.push(id);
+ 104 | *   |             _catatSidik(id);
+ 105 |     |         } catch {}
+ 106 |     |     }
+ 107 |     | 
+ 108 | *   |     function tambahVersi(uint8 penulis, uint256 pilih, bytes32 h) public {
+ 109 | *   |         if (idTercatat.length == 0) return;
+ 110 | *   |         uint256 id = idTercatat[pilih % idTercatat.length];
+ 111 | *   |         Aktor w = _aktor(penulis);
+ 112 | *   |         address p = k.pasienBerkas(id);
+ 113 | *   |         bool boleh = address(w) == p || k.hakTulisAktif(p, address(w));
+ 114 | *   |         uint256 sebelum = k.jumlahVersi(id);
+ 115 | *   |         try w.tambahVersi(id, h) {} catch {}
+ 116 | *   |         if (k.jumlahVersi(id) != sebelum) {
+ 117 | *   |             if (!boleh) pelanggaranI3 = true;
+ 118 | *   |             _catatSidik(id);
+ 119 |     |         }
+ 120 |     |     }
+ 121 |     | 
+ 122 |     |     /// mode 0: seluruh berkas milik pemanggil (jalur sah); 1: satu berkas tercatat mana pun; 2: daftar kosong
+ 123 | *   |     function berikanIzin(uint8 pemanggil, uint8 penerima, bool hakTulis, uint8 mode, uint256 pilih) public {
+ 124 | *   |         Aktor c = _aktor(pemanggil);
+ 125 | *   |         address r = address(_aktor(penerima));
+ 126 | *   |         uint256[] memory ids;
+ 127 | *   |         if (mode % 3 == 0) {
+ 128 | *   |             ids = k.daftarBerkasPasien(address(c));
+ 129 | *   |         } else if (mode % 3 == 1 && idTercatat.length > 0) {
+ 130 | *   |             ids = new uint256[](1);
+ 131 | *   |             ids[0] = idTercatat[pilih % idTercatat.length];
+ 132 |     |         }
+ 133 | *   |         bytes[] memory bun = new bytes[](ids.length);
+ 134 | *   |         for (uint256 i; i < ids.length; ++i) bun[i] = hex"03";
+ 135 | *   |         try c.berikanIzin(r, hakTulis, ids, bun) {
+ 136 | *   |             model[address(c)][r] = Model(true, hakTulis, false);
+ 137 | *   |             if (!k.izinAktif(address(c), r) || k.hakTulisAktif(address(c), r) != hakTulis) pelanggaranI2 = true;
+ 138 |     |         } catch {}
+ 139 |     |     }
+ 140 |     | 
+ 141 | *   |     function cabutIzin(uint8 pemanggil, uint8 penerima) public {
+ 142 | *   |         Aktor c = _aktor(pemanggil);
+ 143 | *   |         address r = address(_aktor(penerima));
+ 144 | *   |         bool aktifSebelum = k.izinAktif(address(c), r);
+ 145 | *   |         try c.cabutIzin(r) {
+ 146 | *   |             if (!aktifSebelum) pelanggaranI2 = true; // izin yang tidak aktif seharusnya tidak dapat dicabut
+ 147 | *   |             model[address(c)][r].dicabut = true;
+ 148 | *   |             if (k.izinAktif(address(c), r) || k.hakTulisAktif(address(c), r)) pelanggaranI2 = true;
+ 149 |     |         } catch {
+ 150 | *   |             if (aktifSebelum) pelanggaranI2 = true; // pasien selalu dapat mencabut izin aktif miliknya
+ 151 |     |         }
+ 152 |     |     }
+ 153 |     | 
+ 154 |     |     // ---------------- Invarian I1–I5 (K26) ----------------
+ 155 |     | 
+ 156 |     |     /// I1: hanya pasien yang dapat memberi dan mencabut izin. Catatan izin setiap pasangan sama dengan model,
+ 157 |     |     /// yang hanya berubah bila pemilik catatan itu sendiri berhasil memberi atau mencabut.
+ 158 |     |     function echidna_I1_izin_hanya_diubah_pasien() public view returns (bool) {
+ 159 |     |         for (uint256 i; i < N; ++i) {
+ 160 |     |             for (uint256 j; j < N; ++j) {
+ 161 |     |                 address a = address(aktor[i]);
+ 162 |     |                 address b = address(aktor[j]);
+ 163 |     |                 Model memory m = model[a][b];
+ 164 |     |                 bool aktif = m.diberikan && !m.dicabut;
+ 165 |     |                 if (k.izinAktif(a, b) != aktif || k.hakTulisAktif(a, b) != (aktif && m.hakTulis)) return false;
+ 166 |     |             }
+ 167 |     |         }
+ 168 |     |         return true;
+ 169 |     |     }
+ 170 |     | 
+ 171 |     |     /// I2: peralihan diberi → dicabut → diberi kembali konsisten (diperiksa di setiap aksi izin)
+ 172 |     |     function echidna_I2_peralihan_izin_konsisten() public view returns (bool) {
+ 173 |     |         return !pelanggaranI2;
+ 174 |     |     }
+ 175 |     | 
+ 176 |     |     /// I3: hanya pasien atau pemegang hak tulis aktif yang dapat menulis berkas (diperiksa di setiap aksi tulis)
+ 177 |     |     function echidna_I3_hanya_penulis_sah() public view returns (bool) {
+ 178 |     |         return !pelanggaranI3;
+ 179 |     |     }
+ 180 |     | 
+ 181 |     |     /// I4: riwayat versi tidak pernah berubah: jumlahnya tidak berkurang dan setiap versi tetap sama
+ 182 | *   |     function echidna_I4_riwayat_versi_tetap() public view returns (bool) {
+ 183 |     |         for (uint256 i; i < idTercatat.length; ++i) {
+ 184 |     |             uint256 id = idTercatat[i];
+ 185 |     |             bytes32[] storage s = sidik[id];
+ 186 |     |             if (k.jumlahVersi(id) < s.length) return false;
+ 187 | *   |             Aktor p = _aktorAlamat(k.pasienBerkas(id));
+ 188 |     |             for (uint256 v; v < s.length; ++v) {
+ 189 |     |                 if (p.sidikVersi(id, v) != s[v]) return false;
+ 190 |     |             }
+ 191 |     |         }
+ 192 |     |         return true;
+ 193 |     |     }
+ 194 |     | 
+ 195 |     |     /// I5: ambilVersi menolak pihak tanpa izin aktif (logika kontrak atas msg.sender, bukan jaminan kerahasiaan; K28)
+ 196 |     |     function echidna_I5_ambilVersi_menolak_tanpa_izin() public view returns (bool) {
+ 197 |     |         for (uint256 i; i < idTercatat.length; ++i) {
+ 198 |     |             uint256 id = idTercatat[i];
+ 199 |     |             address p = k.pasienBerkas(id);
+ 200 |     |             for (uint256 j; j < N; ++j) {
+ 201 |     |                 address x = address(aktor[j]);
+ 202 |     |                 if (x != p && !k.izinAktif(p, x) && aktor[j].bisaAmbil(id)) return false;
+ 203 |     |             }
+ 204 |     |         }
+ 205 |     |         return true;
+ 206 |     |     }
+ 207 |     | 
+ 208 |     |     // ---------------- Bantuan ----------------
+ 209 |     | 
+ 210 | *   |     function _aktor(uint8 i) internal view returns (Aktor) {
+ 211 | *   |         return aktor[i % N];
+ 212 |     |     }
+ 213 |     | 
+ 214 | *   |     function _aktorAlamat(address a) internal view returns (Aktor) {
+ 215 | *   |         return aktor[indeks[a] - 1];
+ 216 |     |     }
+ 217 |     | 
+ 218 | *   |     function _catatSidik(uint256 id) internal {
+ 219 | *   |         Aktor p = _aktorAlamat(k.pasienBerkas(id));
+ 220 | *   |         uint256 n = k.jumlahVersi(id);
+ 221 | *   |         for (uint256 v = sidik[id].length; v < n; ++v) {
+ 222 | *   |             sidik[id].push(p.sidikVersi(id, v));
+ 223 |     |         }
+ 224 |     |     }
+ 225 |     | }
+ 226 |     | 
+

@@ -45,9 +45,11 @@ Saldo dalam wei sebelum dan sesudah jalan resmi juga dicatat skrip di `skenario_
 
 | Akun | Saldo (SepoliaETH) | Sumber |
 |---|---|---|
-| Account 1 (Pasien) | | |
-| Sepolia Rumah Sakit | | |
-| Sepolia Dokter | | |
+| Account 1 (Pasien) | 0,117471409295627599 | `skenario_varian1_sepolia_jalan1_log.txt` (percobaan ke-2, bagian ringkasan), 3 November 2026 ± 11.30 WIB |
+| Sepolia Rumah Sakit | 0,004935225100932179 | Idem |
+| Sepolia Dokter | 0,000993004509157006 | Idem |
+
+Disalin Sistem B dari log (nilai wei dikonversi tanpa pembulatan). Cek silang Pasien: 0,117679050052596619 (sebelum percobaan ke-1, log percobaan ke-1) − 0,000086732491425318 (percobaan ke-1) − 0,000120908265543702 (percobaan ke-2) = 0,117471409295627599; Rumah Sakit dan Dokter dengan cara yang sama juga cocok. Biaya 4.6 terhadap batas keras: transfer 2 0,0003069000028644 + percobaan ke-1 (tidak dipakai) 0,00009372798121899 + percobaan ke-2 0,000185683165660845 = **0,000586311149744235 SepoliaETH** dari batas 0,01; transfer 1 (0,0003069000034782) di luar batas keras (K31 versi 37).
 
 ## 6. Catatan kejadian
 

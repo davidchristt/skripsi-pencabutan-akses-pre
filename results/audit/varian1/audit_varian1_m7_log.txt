@@ -1,0 +1,30 @@
+=== Pembaca laporan audit, Varian 1 (M7 K19 kedelapan; tabel penelaahan K28 kelima) ===
+waktu baca      : 2026-11-03T07:50:25.536Z
+commit skrip    : 63d5dd35d6cc996b841bef76c49c4f52f159007b (blockchain/audit dan shared/instrumentasi.js bersih)
+commit diaudit  : 13a33f3 (ditulis ke kolom catatan M7)
+Node            : v22.18.0
+masukan (SHA-256 berkas di disk; blob di HEAD):
+  slither_varian1.json     58221e443233e71b0b8e76df489b483221faff4c83fb0d5e8e4b6b1631c484da  blob f8c07c1d83f6763e9bfad3a79d6f665df5fbedd9
+  mythril_varian1.json     7ce21bba50e03d44212dec2bd3bce9c92929826fec9dc91fd5cc307f5250448b  blob 81bd749cb2b59d854e7d1d3cb9acd2aaa6640524
+  echidna_jalan1.txt       a6bb97091860188cd6ebfd296e2b981f752a829b73fd80987c22b5b4c14e51a6  blob a0d8af09ac901cc7c6b1c3da41b54dd3baf1b02b
+
+Slither : success=true, 0 temuan mentah
+Mythril : 0 temuan mentah (sourceList: #utility.yul, /src/contracts/RekamMedisBase.sol, /src/contracts/VarianStatis.sol)
+Echidna : jalan 1, contracts/uji/echidna/UjiInvarianVarianStatis.sol:UjiInvarianVarianStatis, seed 1, total calls 100178
+  echidna_I1_izin_hanya_diubah_pasien          lulus (passing)
+  echidna_I2_peralihan_izin_konsisten          lulus (passing)
+  echidna_I3_hanya_penulis_sah                 lulus (passing)
+  echidna_I4_riwayat_versi_tetap               lulus (passing)
+  echidna_I5_ambilVersi_menolak_tanpa_izin     lulus (passing)
+
+tabel penelaahan ditulis: results/audit/varian1/audit_varian1_penelaahan.csv (0 temuan)
+
+Ringkasan M7 (terkonfirmasi, mentah dalam kurung; '-' = perangkat tidak punya tingkat itu):
+                 tinggi        sedang        rendah informasional
+Slither           0 (0)         0 (0)         0 (0)         0 (0)
+Mythril           0 (0)         0 (0)         0 (0)             -
+Echidna           0 (0)             -             -             -
+Jumlah            0 (0)         0 (0)         0 (0)         0 (0)
+
+M7 ditulis: results/audit/varian1/audit_varian1_m7.csv (18 baris)
+>> KESIMPULAN: M7 Varian 1 ditulis, 18 baris; temuan mentah 0, terkonfirmasi 0

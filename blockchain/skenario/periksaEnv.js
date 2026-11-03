@@ -1,4 +1,4 @@
-// Pemeriksa .env untuk jalan Sepolia (K31 versi 37). Hanya membaca: tidak mengirim transaksi apa pun.
+// Pemeriksa .env untuk jalan Sepolia (K31 versi 37 dan 38). Hanya membaca: tidak mengirim transaksi apa pun.
 // Tidak pernah mencetak nilai variabel. Yang dicetak hanya nama variabel, status, format, alamat sebatas 0x + 5
 // karakter, chainId, saldo, dan harga gas. Setiap baris keluaran disaring lebih dahulu (URL RPC dan kunci -> [RAHASIA]).
 // Jalankan dari folder blockchain:  node skenario/periksaEnv.js
@@ -68,14 +68,22 @@ async function periksaJaringan(url, akun) {
     tambah(chainOk, `chainId ${chainId}${chainOk ? " (Sepolia)" : " BUKAN Sepolia (11155111)"}`);
     const alamat = Object.fromEntries(akun.map((a) => [a.kunci, a.alamat]));
 
-    // Jalan pertama atau jalan ulang: dari jumlah log jalan tidak dipakai di results/ (K31 versi 37)
-    const tidakDipakai = s46.daftarTidakDipakai(AKAR_REPO);
-    const status = ["pertama", "ulang"][tidakDipakai.length] ?? null;
-    tambah(status !== null, status === null
-      ? `SUDAH ADA ${tidakDipakai.length} JALAN TIDAK DIPAKAI: jalan ulang hanya sekali (K31 versi 37), laporkan ke chat utama`
-      : `jalan berikut: ${status} (log jalan tidak dipakai: ${tidakDipakai.length}); tip ${gwei(s46.BIAYA[status].tip)} gwei, ` +
-        `maxFeePerGas ${gwei(s46.BIAYA[status].maks)} gwei`);
-    const biaya = s46.BIAYA[status ?? "ulang"];
+    // Biaya jalan berikut dari jenis jalan tidak dipakai di results/ (K31 versi 37 dan 38); sama dengan jalankan.js
+    const kd = s46.keadaanJalan(AKAR_REPO);
+    const tidakDipakai = kd.berkas.map((x) => x.berkas);
+    tambah(!kd.tolak, kd.tolak
+      ? `JALAN DITOLAK: ${kd.tolak.toUpperCase()}`
+      : `jalan berikut: percobaan ke-${kd.percobaan}, ${s46.uraianBiaya(kd.status)}; log jalan tidak dipakai: ` +
+        `${kd.berkas.length} (lokal ${kd.lokal}, tertunda ${kd.tertunda})`);
+    const biaya = s46.BIAYA[kd.status];
+
+    // IPFS (K31 versi 38): sama dengan pemeriksaan awal jalankan.js
+    try {
+      const ipfs = await s46.periksaIpfs();
+      tambah(true, `IPFS: objek uji ${ipfs.bita} bita diunggah dan diunduh utuh (CID ${ipfs.cid})`);
+    } catch (e) {
+      tambah(false, e.message.toUpperCase());
+    }
 
     for (const [k, x] of Object.entries(await s46.nonceTertunda(p, alamat))) {
       const ok = x.pending === x.latest;
@@ -132,7 +140,7 @@ async function periksaJaringan(url, akun) {
 }
 
 async function main() {
-  cetak("\n=== Pemeriksaan .env (K31 versi 37): nilai tidak pernah dicetak ===");
+  cetak("\n=== Pemeriksaan .env (K31 versi 37 dan 38): nilai tidak pernah dicetak ===");
   try {
     process.loadEnvFile(BERKAS_ENV);
   } catch (e) {

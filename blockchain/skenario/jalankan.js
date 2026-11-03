@@ -61,24 +61,27 @@ const log = (s) => cetak(s.startsWith("KESIMPULAN") ? `  >> ${s}` : `     ${s}`)
 const awal = (a) => `${a.slice(0, 7)}…`;
 
 /**
- * Pemeriksaan awal jalan resmi Sepolia (K31 versi 37), sebelum transaksi pertama: jalan pertama atau jalan ulang,
- * bukti pendanaan di rantai, batas keras 0,01, harga gas, riwayat tip, dan saldo. Mengembalikan peran yang dibungkus
- * PintuSepolia, sehingga setiap transaksi alur lewat satu pintu.
+ * Pemeriksaan awal jalan resmi Sepolia (K31 versi 37 dan 38), sebelum transaksi pertama: biaya dari jenis jalan tidak
+ * dipakai sebelumnya, IPFS, nonce tertunda, bukti pendanaan di rantai, batas keras 0,01, harga gas, riwayat tip, dan
+ * saldo. Mengembalikan peran yang dibungkus PintuSepolia, sehingga setiap transaksi alur lewat satu pintu.
  */
 async function persiapanSepolia(peran) {
-  judul("Pemeriksaan awal Sepolia (K31 versi 37)");
+  judul("Pemeriksaan awal Sepolia (K31 versi 37 dan 38)");
   const p = ethers.provider;
-  const tidakDipakai = s46.daftarTidakDipakai(AKAR_REPO);
-  if (tidakDipakai.length >= 2) {
-    throw new Error(`jalan ditolak: sudah ada ${tidakDipakai.length} jalan tidak dipakai; jalan ulang hanya sekali (K31 versi 37), laporkan ke chat utama`);
-  }
-  const status = tidakDipakai.length === 0 ? "pertama" : "ulang";
+  const kd = s46.keadaanJalan(AKAR_REPO);
+  for (const x of kd.berkas) log(`jalan tidak dipakai sebelumnya: ${relatif(x.berkas)} (jenis penghentian: ${x.jenis})`);
+  log(`percobaan ke-${kd.percobaan}; jalan tidak dipakai sebelumnya: ${kd.berkas.length} (lokal ${kd.lokal}, tertunda ${kd.tertunda})`);
+  if (kd.tolak) throw new Error(`jalan ditolak: ${kd.tolak}`);
+  const status = kd.status;
   const biaya = s46.BIAYA[status];
-  log(`jalan ${status === "pertama" ? "pertama" : "ULANG (satu-satunya yang diizinkan, K31 versi 37)"}; jalan tidak dipakai ` +
-      `sebelumnya: ${tidakDipakai.length ? tidakDipakai.map(relatif).join(", ") : "tidak ada"}`);
+  log(`jalan ini: ${s46.uraianBiaya(status)}`);
   log(`penyedia RPC: ${new URL(network.config.url).host}; biaya setiap transaksi: tip ${s46.gw(biaya.tip)} gwei, ` +
       `maxFeePerGas ${s46.gw(biaya.maks)} gwei`);
   log(`akun: Pasien ${awal(peran.pasien.address)}, Rumah Sakit ${awal(peran.rumahSakit.address)}, Dokter ${awal(peran.dokter.address)}`);
+
+  // IPFS dipakai sejak unggahan berkas 1; diperiksa sebelum transaksi pertama (K31 versi 38)
+  const ipfs = await s46.periksaIpfs();
+  log(`IPFS: objek uji ${ipfs.bita} bita diunggah dan diunduh utuh (CID ${ipfs.cid})`);
 
   const alamat = { pasien: peran.pasien.address, rumahSakit: peran.rumahSakit.address, dokter: peran.dokter.address };
 
@@ -98,7 +101,7 @@ async function persiapanSepolia(peran) {
   }
 
   // Batas keras 0,01 untuk seluruh 4.6: transfer 2, jalan yang tidak dipakai beserta pembatalannya, dan jalan ini
-  const { terpakai, rincian } = await s46.hitungTerpakai(p, pendanaan, tidakDipakai);
+  const { terpakai, rincian } = await s46.hitungTerpakai(p, pendanaan, kd.berkas.map((x) => x.berkas));
   const terburuk = s46.GAS_SIMULASI_TOTAL * biaya.maks;
   log(`batas keras: terpakai ${s46.eth(terpakai)} (${rincian.join("; ")}); jalan ini paling banyak ± ${s46.eth(terburuk)} ` +
       `(${s46.GAS_SIMULASI_TOTAL} gas simulasi × ${s46.gw(biaya.maks)} gwei); batas ${s46.eth(s46.BATAS_KERAS)} SepoliaETH`);
@@ -127,7 +130,7 @@ async function persiapanSepolia(peran) {
   const antarmuka = new ethers.Interface((await artifacts.readArtifact(adaptor.namaKontrak)).abi);
   const bersama = { anggaran: { batas: s46.BATAS_KERAS, terpakai }, catatan: [], antarmuka, catat: log, terkirim: 0 };
   const bungkus = (n) => new s46.PintuSepolia({ dasar: peran[n], nama: s46.NAMA_PERAN[n], biaya, bersama });
-  return { status, biaya, bersama, saldoAwal,
+  return { status, biaya, bersama, saldoAwal, kd,
     peran: { pasien: bungkus("pasien"), rumahSakit: bungkus("rumahSakit"), dokter: bungkus("dokter") } };
 }
 
@@ -138,6 +141,16 @@ async function persiapanSepolia(peran) {
 async function tutupJalanSepolia(e, s, dasar) {
   judul("Jalan dihentikan");
   log(`penyebab: ${e.message}`);
+  // K31 versi 38: hanya transaksi tertunda yang memakai jatah jalan ulang; penyebab lain dihitung kegagalan lokal
+  const jenis = e instanceof s46.GalatTertunda ? "tertunda" : "lokal";
+  log(`jenis penghentian: ${jenis} (K31 versi 38)`);
+  if (jenis === "lokal") {
+    const ke = s.kd.lokal + 1;
+    log(`kegagalan lokal ke-${ke} (paling banyak ${s46.BATAS_GAGAL_LOKAL})`);
+    log(ke > s46.BATAS_GAGAL_LOKAL
+      ? "BERHENTI: kegagalan lokal ketiga; laporkan ke chat utama sebelum mencoba lagi (K31 versi 38)"
+      : `jalan berikutnya, sesudah penyebab diperbaiki: tetap ${s46.uraianBiaya(s.status)}`);
+  }
   if (e instanceof s46.GalatTertunda) {
     if (s.status === "pertama") {
       try {
@@ -185,8 +198,8 @@ async function selesaiSepolia({ s, pencatat, jumlahBaris, tujuanCsv, tujuanLog, 
     log(`saldo ${nama} sesudah: ${saldo} wei; turun ${s.saldoAwal[n] - saldo} wei; biaya ${milik.length} transaksinya ${biayaAkun} wei: ` +
         `${cocok ? "cocok" : "TIDAK COCOK, perlu ditinjau"}`);
   }
-  log(`KESIMPULAN 4.6: jalan ${s.status === "pertama" ? "pertama" : "ulang"} tuntas tanpa transaksi tertunda; ` +
-      `tip ${s46.gw(s.biaya.tip)} gwei, maxFeePerGas ${s46.gw(s.biaya.maks)} gwei`);
+  log(`KESIMPULAN 4.6: percobaan ke-${s.kd.percobaan} (${s.status === "pertama" ? "biaya biasa" : "jalan ulang"}) tuntas ` +
+      `tanpa transaksi tertunda; tip ${s46.gw(s.biaya.tip)} gwei, maxFeePerGas ${s46.gw(s.biaya.maks)} gwei`);
 
   fs.mkdirSync(path.dirname(tujuanCsv), { recursive: true });
   fs.writeFileSync(tujuanCsv, pencatat.keCsv(), { flag: "wx" });

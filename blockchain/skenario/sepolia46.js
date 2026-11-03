@@ -15,6 +15,7 @@ const BIAYA = {
 const BATAS_KERAS = ethers.parseEther("0.01"); // seluruh 4.6: transfer 2, semua jalan, pembatalan
 const BATAS_TUNDA_MS = 10 * 60 * 1000; // 10 menit, ± 50 blok
 const GAS_BATAL = 21000n; // kiriman 0 ETH ke alamat sendiri (akun sudah ada)
+const BATAS_GAGAL_LOKAL = 2; // K31 versi 38: paling banyak dua jalan terhenti karena sebab lokal
 const SELANG_TANYA_MS = 3000;
 
 // Akun Sepolia per peran (K27); dicocokkan lima karakter awal alamat
@@ -85,11 +86,64 @@ function bacaHashPendanaan(akarRepo) {
   return hasil;
 }
 
-/** Log jalan yang ditandai tidak dipakai (K31): jumlahnya menentukan jalan pertama atau jalan ulang. */
+/** Log jalan yang ditandai tidak dipakai (K31). Semuanya dihitung ke batas keras, apa pun jenisnya. */
 function daftarTidakDipakai(akarRepo) {
   const f = folderHasil(akarRepo);
   if (!fs.existsSync(f)) return [];
   return fs.readdirSync(f).filter((n) => POLA_TIDAK_DIPAKAI.test(n)).sort().map((n) => path.join(f, n));
+}
+
+/**
+ * Jenis penghentian satu log tidak dipakai (K31 versi 38): "tertunda" bila jalan berhenti karena transaksi tertunda
+ * lebih dari 10 menit, "lokal" untuk penyebab lain. Log sejak versi 38 memuat baris "jenis penghentian: …"; log
+ * sebelumnya (tanpa baris itu) dikenali dari pesan GalatTertunda di baris penyebab.
+ */
+function jenisPenghentian(berkas) {
+  const teks = fs.readFileSync(berkas, "utf8");
+  const m = teks.match(/^\s*jenis penghentian: (tertunda|lokal)\b/m);
+  if (m) return m[1];
+  return /penyebab: transaksi tertunda lebih dari/.test(teks) ? "tertunda" : "lokal";
+}
+
+/**
+ * Keadaan 4.6 dari log tidak dipakai (K31 versi 37 dan 38). Biaya ditentukan oleh jumlah log tertunda saja:
+ * 0 → biaya biasa, 1 → jalan ulang (sekali), 2 atau lebih → ditolak. Log lokal hanya dibatasi jumlahnya:
+ * sesudah kegagalan lokal ketiga, jalan ditolak sampai chat utama memutuskan.
+ */
+function keadaanJalan(akarRepo) {
+  const berkas = daftarTidakDipakai(akarRepo).map((b) => ({ berkas: b, jenis: jenisPenghentian(b) }));
+  const tertunda = berkas.filter((x) => x.jenis === "tertunda").length;
+  const lokal = berkas.filter((x) => x.jenis === "lokal").length;
+  let tolak = null;
+  if (tertunda >= 2) tolak = `sudah ada ${tertunda} jalan tertunda; jalan ulang hanya sekali (K31 versi 37), laporkan ke chat utama`;
+  else if (lokal > BATAS_GAGAL_LOKAL) tolak = `sudah ada ${lokal} jalan terhenti karena sebab lokal (paling banyak ${BATAS_GAGAL_LOKAL}, K31 versi 38), laporkan ke chat utama`;
+  return { berkas, tertunda, lokal, tolak, status: tertunda === 0 ? "pertama" : "ulang", percobaan: berkas.length + 1 };
+}
+
+/** Uraian biaya satu status untuk log. */
+const uraianBiaya = (status) => status === "pertama"
+  ? `biaya biasa (tip ${gw(BIAYA.pertama.tip)} gwei, maxFeePerGas ${gw(BIAYA.pertama.maks)} gwei)`
+  : `JALAN ULANG, satu-satunya (tip ${gw(BIAYA.ulang.tip)} gwei, maxFeePerGas ${gw(BIAYA.ulang.maks)} gwei, K31 versi 37)`;
+
+// Isi tetap, sehingga CID-nya selalu sama dan pemeriksaan berulang tidak menumpuk objek baru di simpul IPFS
+const ISI_UJI_IPFS = "pemeriksaan awal IPFS, langkah 4.6 (K31 versi 38)";
+
+/**
+ * Pemeriksaan IPFS sebelum transaksi pertama (K31 versi 38): unggah dan unduh objek uji kecil lewat modul shared
+ * yang sama dengan skenario. Melempar galat bila simpul tidak terjangkau atau isinya tidak kembali utuh.
+ */
+async function periksaIpfs() {
+  const { unggah, unduh } = await import("../../shared/ipfs.js");
+  const isi = new TextEncoder().encode(ISI_UJI_IPFS);
+  try {
+    const cid = await unggah(isi);
+    const kembali = await unduh(cid);
+    if (Buffer.compare(Buffer.from(kembali), Buffer.from(isi)) !== 0) throw new Error(`isi objek uji ${cid} tidak kembali utuh`);
+    return { cid, bita: isi.length };
+  } catch (e) {
+    const sebab = e.cause ? ` (${e.cause.code ?? e.cause.message})` : "";
+    throw new Error(`IPFS tidak dapat dipakai: ${e.message}${sebab}; nyalakan ipfs daemon dan tunggu "Daemon is ready"`);
+  }
 }
 
 /** Semua hash transaksi yang tercatat di log (baris transaksi dan pembatalan memuat "hash=0x…"). */
@@ -313,8 +367,8 @@ function transaksiKeCsv(catatan) {
 }
 
 module.exports = {
-  BIAYA, BATAS_KERAS, BATAS_TUNDA_MS, GAS_BATAL, AWALAN, NAMA_PERAN, GAS_SIMULASI, GAS_SIMULASI_TOTAL, gasSimulasiAkun,
+  BIAYA, BATAS_KERAS, BATAS_TUNDA_MS, GAS_BATAL, BATAS_GAGAL_LOKAL, AWALAN, NAMA_PERAN, GAS_SIMULASI, GAS_SIMULASI_TOTAL, gasSimulasiAkun,
   buatSensor, folderHasil, bacaHashPendanaan, daftarTidakDipakai, hashDiLog, biayaTransaksi, ringkasRiwayatTip,
-  PENDANAAN, periksaPendanaan, hitungTerpakai, nonceTertunda,
+  PENDANAAN, periksaPendanaan, hitungTerpakai, nonceTertunda, jenisPenghentian, keadaanJalan, uraianBiaya, periksaIpfs,
   PintuSepolia, GalatTertunda, GalatBatasKeras, transaksiKeCsv, eth, gw,
 };

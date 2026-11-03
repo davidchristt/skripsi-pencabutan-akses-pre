@@ -1,0 +1,41 @@
+
+=== Jalan resmi Sepolia, Varian 1 (K25, K26, K31 versi 37) ===
+     commit 8edae413660c23434cf32d3c5e4a85920921ff17
+     tanpa perubahan belum di-commit di blockchain/skenario, blockchain/contracts, blockchain/hardhat.config.js, blockchain/package.json, blockchain/package-lock.json, shared, testdata/skenario
+     mulai 2026-11-03T01:48:15.717Z; Node v22.18.0; Hardhat 2.29.1; jaringan sepolia (chainId 11155111)
+
+=== Pemeriksaan awal Sepolia (K31 versi 37) ===
+     jalan pertama; jalan tidak dipakai sebelumnya: tidak ada
+     penyedia RPC: eth-sepolia.g.alchemy.com; biaya setiap transaksi: tip 0.01 gwei, maxFeePerGas 0.1 gwei
+     akun: Pasien 0xE949b…, Rumah Sakit 0x4F485…, Dokter 0x5ac42…
+     nonce Pasien: latest 35, pending 35
+     nonce Rumah Sakit: latest 0, pending 0
+     nonce Dokter: latest 0, pending 0
+     transfer pendanaan 1: hash 0x645535a99330667dcad8af197c211c42b07ab5ac35a6735aba3288b234f13a2b blok 12047002, 0.005 SepoliaETH ke 0x4F485…, gas 204600, biaya 0.0003069000034782 (di luar batas keras, K31 versi 37)
+     transfer pendanaan 2: hash 0x6b06adc2e4b6f29c65c862f8773511b961891cc6f50af2756ceb039f26a81e25 blok 12049287, 0.001 SepoliaETH ke 0x5ac42…, gas 204600, biaya 0.0003069000028644
+     batas keras: terpakai 0.0003069000028644 (transfer 2 0.0003069000028644); jalan ini paling banyak ± 0.0018660825 (18660825 gas simulasi × 0.1 gwei); batas 0.01 SepoliaETH
+     harga gas blok 12052121: base fee 0.000000014 + tip 0.01 = 0.010000014 gwei; batas 0.1 gwei: di bawah batas
+     riwayat 20 blok (12052102–12052121), 0 blok kosong tidak dihitung: tip persentil 10/50/90 (median antar-blok) = 0.001 / 0.999999986 / 1.0 gwei; tip persentil 50 per blok berkisar 0.999999986–0.999999986 gwei; base fee berkisar 0.000000014–0.000000014 gwei
+     saldo Pasien 0xE949b… sebelum: 117679050052596619 wei (0.117679050052596619); kebutuhan terburuk 0.0012123994
+     saldo Rumah Sakit 0x4F485… sebelum: 5000000000000000 wei (0.005); kebutuhan terburuk 0.0006184357
+     saldo Dokter 0x5ac42… sebelum: 1000000000000000 wei (0.001); kebutuhan terburuk 0.0000352474
+
+=== Persiapan alur (langkah 3.3a dan 3.3b) ===
+     transaksi 1 dikirim: Pasien pasang hash=0x46e221b584eae7e1a785aba824bcdd51989dd45f2ccc4c10b760e1933cfefb1a nonce 35 blok kirim 12052121 tip 0.01 gwei batas 0.1 gwei batas gas 8390689
+     transaksi 1 masuk: Pasien pasang hash=0x46e221b584eae7e1a785aba824bcdd51989dd45f2ccc4c10b760e1933cfefb1a blok 12052122 (1 blok sesudah dikirim); base fee 0.000000014 gwei; harga efektif 0.010000014 gwei; gas 8323463 (simulasi Amsterdam 8322463; selisih +1000); biaya 0.000083234746528482; terpakai 4.6 0.000390134749392882 dari 0.01 SepoliaETH
+     VarianStatis dipasang Pasien di 0x45DEA09845c31c99618E4ED2AA9c3C4692F3fdEd
+     transaksi 2 dikirim: Pasien daftarkanKunciPublik hash=0xcc8479e367053cb067469eebb4e40126b3399feee20764f65c1fb400e47107d7 nonce 36 blok kirim 12052122 tip 0.01 gwei batas 0.1 gwei batas gas 353717
+     transaksi 2 masuk: Pasien daftarkanKunciPublik hash=0xcc8479e367053cb067469eebb4e40126b3399feee20764f65c1fb400e47107d7 blok 12052123 (1 blok sesudah dikirim); base fee 0.000000014 gwei; harga efektif 0.010000014 gwei; gas 349774 (simulasi Amsterdam 352462; selisih -2688); biaya 0.000003497744896836; terpakai 4.6 0.000393632494289718 dari 0.01 SepoliaETH
+     transaksi 3 dikirim: Rumah Sakit daftarkanKunciPublik hash=0x8e04e3e4a9935ceb4bfc2bc250aac3dc365f43987f117e475641ffa9bb804874 nonce 0 blok kirim 12052123 tip 0.01 gwei batas 0.1 gwei batas gas 353717
+     transaksi 3 masuk: Rumah Sakit daftarkanKunciPublik hash=0x8e04e3e4a9935ceb4bfc2bc250aac3dc365f43987f117e475641ffa9bb804874 blok 12052124 (1 blok sesudah dikirim); base fee 0.000000014 gwei; harga efektif 0.010000014 gwei; gas 349774 (simulasi Amsterdam 352474; selisih -2700); biaya 0.000003497744896836; terpakai 4.6 0.000397130239186554 dari 0.01 SepoliaETH
+     transaksi 4 dikirim: Dokter daftarkanKunciPublik hash=0xac13b635a430e26a8cf57ddcc23520f473e173dd4ce51dd8392e7432962cddae nonce 0 blok kirim 12052124 tip 0.01 gwei batas 0.1 gwei batas gas 353717
+     transaksi 4 masuk: Dokter daftarkanKunciPublik hash=0xac13b635a430e26a8cf57ddcc23520f473e173dd4ce51dd8392e7432962cddae blok 12052125 (1 blok sesudah dikirim); base fee 0.000000014 gwei; harga efektif 0.010000014 gwei; gas 349774 (simulasi Amsterdam 352474; selisih -2700); biaya 0.000003497744896836; terpakai 4.6 0.00040062798408339 dari 0.01 SepoliaETH
+     kunci publik terdaftar: Pasien, Rumah Sakit, Dokter
+
+=== Jalan dihentikan ===
+     penyebab: fetch failed
+     saldo Pasien sesudah: 117592317561171301 wei
+     saldo Rumah Sakit sesudah: 4996502255103164 wei
+     saldo Dokter sesudah: 996502255103164 wei
+     terpakai 4.6 sampai saat ini: 0.00040062798408339 dari 0.01 SepoliaETH
+     jalan ini DITANDAI TIDAK DIPAKAI; log disalin ke results/skenario/varian1/sepolia/skenario_varian1_sepolia_jalan1_tidak_dipakai_2026-11-03T01-49-03-708Z_log.txt

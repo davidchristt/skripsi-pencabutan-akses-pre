@@ -2,7 +2,7 @@
 // `localhost` sengaja tidak dikenali: itu simpul demonstrasi Sistem A (Setup bagian 2), bukan tempat skenario.
 const DIKENALI = {
   hardhat: { label: "hardhat-lokal", chainId: 31337n }, // jaringan Hardhat dalam proses
-  // sepolia ditambahkan pada langkah 4.5
+  sepolia: { label: "sepolia", chainId: 11155111n }, // jalan resmi 4.6 (K25, K31); hanya bila .env ada
 };
 
 /** Label jaringan untuk CSV. Menolak jaringan yang tidak dikenali atau chainId yang tidak cocok. */

@@ -21,7 +21,7 @@ async function modul() {
 
 /** Catatan versi dari event publik VersiDitambahkan: CID, hash, nomor blok. Terbaca tanpa izin. */
 async function catatanVersi(k, id) {
-  const log = await k.queryFilter(k.filters.VersiDitambahkan(id));
+  const log = await cariEvent(k, k.filters.VersiDitambahkan(id));
   return log.map((l) => ({ id: l.args.idBerkas, versi: Number(l.args.versiKe), cid: l.args.cid, hash: l.args.hashBerkas, blok: l.blockNumber }));
 }
 
@@ -31,6 +31,20 @@ async function versiAsli(k, id, versi) {
   if (!v) throw new Error(`berkas ${id} versi ${versi + 1} tidak ditemukan di event VersiDitambahkan`);
   const { unduh } = await modul();
   return { ...v, ukuran: (await unduh(v.cid)).length - TAMBAHAN_OBJEK };
+}
+
+// Pencarian event. Di Hardhat lokal: satu permintaan, seperti 4.4. Di Sepolia, Alchemy paket Free membatasi
+// eth_getLogs 10 blok per permintaan, sehingga pencarian dimulai dari blok pemasangan kontrak dan dipotong per 10 blok.
+let pencarian = null;
+function aturPencarian(p) { pencarian = p; }
+async function cariEvent(k, filter) {
+  if (!pencarian) return k.queryFilter(filter);
+  const akhir = await ethers.provider.getBlockNumber();
+  const semua = [];
+  for (let a = pencarian.dariBlok; a <= akhir; a += pencarian.langkah) {
+    semua.push(...(await k.queryFilter(filter, a, Math.min(a + pencarian.langkah - 1, akhir))));
+  }
+  return semua;
 }
 
 const sama = async (isi, hash) => (await (await modul()).hashBerkas(isi)) === hash.toLowerCase();
@@ -75,7 +89,7 @@ async function s2({ k, adaptor, alur, log }) {
   const pasien = alur.peran.pasien.address;
   const penyerang = alur.peran.dokter;
 
-  const cabut = await k.queryFilter(k.filters.IzinDicabut(pasien, penyerang.address));
+  const cabut = await cariEvent(k, k.filters.IzinDicabut(pasien, penyerang.address));
   if (!cabut.length) throw new Error("penyerang belum pernah dicabut izinnya; S2 tidak sah");
   const blok = cabut[cabut.length - 1].blockNumber; // pencabutan terakhir
 
@@ -281,7 +295,7 @@ async function s5({ k, alur, log }) {
   const { pasien, dokter } = alur.peran;
   const p = ethers.provider;
   if (await k.izinAktif(pasien.address, dokter.address)) throw new Error("S5: izin Dokter masih aktif; tidak sah");
-  const beri = await k.queryFilter(k.filters.IzinDiberikan(pasien.address, dokter.address));
+  const beri = await cariEvent(k, k.filters.IzinDiberikan(pasien.address, dokter.address));
   if (!beri.length) throw new Error("S5: tidak ada transaksi pemberian izin kepada Dokter; tidak sah");
   const asal = beri[0];
 
@@ -348,11 +362,11 @@ async function s6({ k, adaptor }) {
 
 /** Jumlah penerima aktif pasien saat serangan dievaluasi (K19 kedelapan), dari event IzinDiberikan lalu izinAktif. */
 async function penerimaAktif(k, pasien) {
-  const log = await k.queryFilter(k.filters.IzinDiberikan(pasien));
+  const log = await cariEvent(k, k.filters.IzinDiberikan(pasien));
   const unik = [...new Set(log.map((l) => l.args.penerima))];
   let n = 0;
   for (const p of unik) if (await k.izinAktif(pasien, p)) n++;
   return n;
 }
 
-module.exports = { s1a, s1b, s2, s3, pembandingS3, s4, s5, s6, penerimaAktif };
+module.exports = { s1a, s1b, s2, s3, pembandingS3, s4, s5, s6, penerimaAktif, aturPencarian };

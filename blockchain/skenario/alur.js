@@ -42,8 +42,12 @@ async function aktifDari(k, pasien, kandidat) {
 // jaringan Hardhat dalam proses melempar SolidityError dengan data galat mentah di e.data.
 function namaGalat(k, e) {
   if (e.revert?.name) return e.revert.name;
-  const data = e.data ?? e.error?.data;
-  if (typeof data === "string" && /^0x[0-9a-fA-F]{8}/.test(data)) {
+  // Data galat ada di lapisan yang berbeda menurut jalurnya: Hardhat dalam proses (e.data), simpul JSON-RPC lewat
+  // Hardhat (bersarang, e.data.data atau e.error.data.data), atau RPC bergaya geth (e.info.error.data). Temuan 4.5.
+  const kandidat = [e.data, e.error?.data, e.data?.data, e.error?.data?.data, e.info?.error?.data,
+    e.info?.error?.data?.data, e.error?.error?.data];
+  for (const data of kandidat) {
+    if (typeof data !== "string" || !/^0x[0-9a-fA-F]{8}/.test(data)) continue;
     try {
       const g = k.interface.parseError(data);
       if (g) return g.name;

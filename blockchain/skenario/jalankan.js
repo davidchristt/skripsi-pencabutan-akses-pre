@@ -5,6 +5,8 @@
 // (di cmd: set JALAN_RESMI=1): jalan pemeriksaan resmi ke-n (K26); CSV dan log terminal ke results/ (K28).
 // Sepolia (4.6): npx hardhat run --network sepolia skenario/jalankan.js dengan JALAN_RESMI=1 saja. Hanya persiapan
 // alur, S1a, S1b, S2, dan pembanding S2 (K25); biaya, pembatalan, jalan ulang, dan batas keras menurut K31 versi 37.
+// Varian dipilih dengan VARIAN (di cmd: set VARIAN=2; kosongkan dengan set VARIAN=); tanpa VARIAN: Varian 1.
+// Varian 2 sementara hanya jalan pengembangan tanpa --network (langkah 5.8); jalan resmi dan Sepolia hanya Varian 1.
 const fs = require("fs");
 const path = require("path");
 const util = require("util");
@@ -14,8 +16,13 @@ const { kenaliJaringan } = require("./jaringan");
 const { ambilPeran, ambilPihakLuar } = require("./peran");
 const { siapkanAlur, siapkanS2 } = require("./alur");
 const { s1a, s1b, s2, s3, pembandingS3, s4, s5, s6, penerimaAktif, aturPencarian } = require("./serangan");
-const adaptor = require("./varian1");
 const s46 = require("./sepolia46");
+
+// Adaptor dipilih dari VARIAN; nilai kosong berarti Varian 1, sehingga perintah Tahap 3–4 tetap berlaku apa adanya
+const ADAPTOR = { 1: "./varian1", 2: "./varian2" };
+const pilihanVarian = (process.env.VARIAN ?? "").trim() || "1";
+if (!ADAPTOR[pilihanVarian]) throw new Error(`VARIAN harus 1 atau 2, bukan "${pilihanVarian}"`);
+const adaptor = require(ADAPTOR[pilihanVarian]);
 
 const AKAR_REPO = path.join(__dirname, "../..");
 // Keluaran jalan pengembangan tidak di-commit (K26), sehingga disimpan di luar repositori
@@ -219,6 +226,10 @@ async function main() {
     // Satu jalan resmi di Sepolia (K26); tidak ada jalan pengembangan karena setiap transaksi berbiaya
     if (!(mode.resmi && mode.nomor === 1)) throw new Error("di Sepolia hanya jalan resmi 1 yang diizinkan (set JALAN_RESMI=1)");
   }
+  // Jalan resmi dan Sepolia selain Varian 1 belum dijadwalkan; ditolak sebelum transaksi atau berkas apa pun
+  if (adaptor.varian !== "1" && (mode.resmi || sepolia)) {
+    throw new Error(`Varian ${adaptor.varian}: saat ini hanya jalan pengembangan tanpa --network dan tanpa JALAN_RESMI`);
+  }
   const commit = mode.resmi ? periksaCommit() : null;
   const { buatPencatat } = await import("../../shared/instrumentasi.js"); // modul ES dari folder shared
   const jaringan = await kenaliJaringan(network, ethers.provider);
@@ -242,6 +253,8 @@ async function main() {
     log(`tanpa perubahan belum di-commit di ${JALUR_DIPERIKSA.join(", ")}`);
     log(`mulai ${new Date().toISOString()}; Node ${process.version}; Hardhat ${require("hardhat/package.json").version}; ` +
         `jaringan ${jaringan} (chainId ${(await ethers.provider.getNetwork()).chainId})`);
+  } else {
+    judul(`Jalan pengembangan, Varian ${adaptor.varian} (${adaptor.namaKontrak})`);
   }
 
   let peran = await ambilPeran();

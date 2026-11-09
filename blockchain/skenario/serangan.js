@@ -6,7 +6,7 @@
 // bahan yang diterima selama berizin, isi IPFS, dan data kontrak yang terbaca publik; ambilVersi tidak dipanggil.
 // Kriteria keberhasilan: isi identik bita demi bita dengan berkas asli (SHA-256 sama dengan hash yang tercatat).
 const { ethers } = require("hardhat");
-const { namaGalat, ISI, ringkasIsi } = require("./alur");
+const { aktifDari, namaGalat, ISI, ringkasIsi } = require("./alur");
 const TAMBAHAN_OBJEK = 28; // IV 12 + tag 16 bita (K21): objek IPFS = berkas asli + 28 bita
 
 let m; // modul shared yang tidak bergantung varian, dimuat sekali dan satu per satu
@@ -216,8 +216,10 @@ async function balapan({ k, adaptor, alur, isi, biayaCabut, biayaTulis, label, l
   const id = alur.berkas[0].id;
   if (!(await k.hakTulisAktif(pasien.address, rumahSakit.address))) throw new Error(`${label}: Rumah Sakit tidak memegang hak tulis aktif; tidak sah`);
 
-  // Disiapkan selagi izin aktif: isi dienkripsi dan diunggah lebih dulu, transaksi belum dikirim
-  const versi = await adaptor.siapkanVersi(k, rumahSakit, alur.kunci.rumahSakit, id, isi);
+  // Disiapkan selagi izin aktif: isi dienkripsi dan diunggah lebih dulu, transaksi belum dikirim. Penerima aktif
+  // menurut Rumah Sakit saat itu: Varian 2 membungkus kunci versi baru untuk mereka, Varian 1 mengabaikannya
+  const penerima = await aktifDari(k, pasien.address, [rumahSakit.address, alur.peran.dokter.address]);
+  const versi = await adaptor.siapkanVersi(k, rumahSakit, alur.kunci.rumahSakit, id, isi, penerima);
   const versiKe = Number(await k.jumlahVersi(id)); // indeks versi yang akan tercatat bila tambahVersi berhasil
   const cabut = await adaptor.transaksiCabutIzin(k, pasien, rumahSakit.address);
   // Batas gas ditulis eksplisit, diperkirakan sekarang: setelah pencabutan masuk antrean, perkiraan gas

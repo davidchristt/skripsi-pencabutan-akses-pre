@@ -81,7 +81,8 @@ async function siapkanAlur({ adaptor, peran, log }) {
   // Pemeriksaan sela 3.3a: kedua izin aktif, dan Dokter membuka berkas 1 lewat jalur resmi
   const rsAktif = await k.izinAktif(pasien.address, rumahSakit.address);
   const drAktif = await k.izinAktif(pasien.address, dokter.address);
-  const kunciDr = await adaptor.bukaKunciBerkas(k, b1.id, dokter.address, kunci.dokter.kunciPrivat);
+  // Versi 0 disebut: Varian 2 memakai kunci per versi; Varian 1 mengabaikan argumen ini (kunci per berkas)
+  const kunciDr = await adaptor.bukaKunciBerkas(k, b1.id, dokter.address, kunci.dokter.kunciPrivat, 0);
   const baca = await adaptor.bacaVersi(k, dokter, b1.id, 0, kunciDr);
   log(`pemeriksaan sela 3.3a: izin Rumah Sakit aktif=${rsAktif}; izin Dokter aktif=${drAktif}; ` +
       `Dokter membuka berkas ${b1.id} lewat ambilVersi, SHA-256 cocok=${baca.utuh}; ${ringkasIsi(baca.isi)}`);
@@ -124,11 +125,13 @@ async function siapkanS2({ adaptor, alur, log }) {
   const { pasien, rumahSakit, dokter } = peran;
   const b1 = alur.berkas[0];
 
+  // Penerima aktif dibaca sebelum versi ditulis: Varian 2 membungkus kunci versi baru untuk mereka, Varian 1
+  // mengabaikannya (kunci lama). Pembacaan ini tidak mengubah keadaan, sehingga hasil Varian 1 tetap sama.
+  const aktif = await aktifDari(k, pasien.address, [rumahSakit.address, dokter.address]);
   const isiV2 = ISI.berkas1v2;
-  const v2 = await adaptor.tambahVersi(k, rumahSakit, kunci.rumahSakit, b1.id, isiV2);
+  const v2 = await adaptor.tambahVersi(k, rumahSakit, kunci.rumahSakit, b1.id, isiV2, aktif);
   log(`berkas ${b1.id} diperbarui Rumah Sakit menjadi versi ${v2.versi + 1} pada blok ${v2.blok}: ${isiV2.length} bita, CID ${v2.cid}`);
 
-  const aktif = await aktifDari(k, pasien.address, [rumahSakit.address, dokter.address]);
   const isi3 = ISI.berkas3;
   const b3 = await adaptor.unggahBerkas(k, rumahSakit, pasien.address, isi3, aktif);
   log(`berkas ${b3.id} (BARU) didaftarkan Rumah Sakit: ${isi3.length} bita, dibungkus untuk pasien dan ${aktif.length} penerima aktif`);
@@ -136,4 +139,4 @@ async function siapkanS2({ adaptor, alur, log }) {
   return { versiBaru: v2, berkasBaru: b3 };
 }
 
-module.exports = { siapkanAlur, siapkanS2, namaGalat, ISI, BERKAS_ISI, ringkasIsi };
+module.exports = { siapkanAlur, siapkanS2, aktifDari, namaGalat, ISI, BERKAS_ISI, ringkasIsi };

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { kontrakBaca } from './kontrak.js'
 import { ALAMAT_PERAN } from './peran.js'
-import { daftarkanBerkasBaru, bukaKunciBerkas, tambahVersiBerkas } from './rekam.js'
+import { daftarkanBerkasBaru, bukaKunciBerkas, tambahVersiBerkas, pesanGalat } from './rekam.js'
 
 export default function PanelRumahSakit({ ambil }) {
   const pasien = ALAMAT_PERAN.pasien

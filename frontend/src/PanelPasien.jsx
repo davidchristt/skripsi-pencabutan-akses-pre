@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { kontrakBaca, kontrakTulis } from './kontrak.js'
 import { ALAMAT_PERAN, namaDariAlamat } from './peran.js'
-import { daftarkanBerkasBaru, bukaKunciBerkas, bacaVersi } from './rekam.js'
+import { daftarkanBerkasBaru, bukaKunciBerkas, bacaVersi, pesanGalat } from './rekam.js'
 import { bungkus } from '../../shared/ecies.js'
 
 export default function PanelPasien({ ambil }) {

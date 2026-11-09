@@ -74,8 +74,9 @@ async function siapkanAlur({ adaptor, peran, log }) {
   const b1 = await adaptor.unggahBerkas(k, pasien, pasien.address, isi1, []);
   log(`berkas ${b1.id} didaftarkan Pasien: ${isi1.length} bita, CID ${b1.cid}`);
 
-  const nRs = await adaptor.beriIzin(k, pasien, kunci.pasien, rumahSakit.address, true);
-  const nDr = await adaptor.beriIzin(k, pasien, kunci.pasien, dokter.address, false);
+  // Argumen terakhir untuk pemeriksaan pemberian izin Varian 2 (jebakan ketiga); Varian 1 mengabaikannya
+  const nRs = await adaptor.beriIzin(k, pasien, kunci.pasien, rumahSakit.address, true, { kunciPenerima: kunci.rumahSakit, log, nama: "Rumah Sakit" });
+  const nDr = await adaptor.beriIzin(k, pasien, kunci.pasien, dokter.address, false, { kunciPenerima: kunci.dokter, log, nama: "Dokter" });
   log(`izin diberikan: Rumah Sakit baca dan tulis (${nRs} berkas), Dokter baca (${nDr} berkas)`);
 
   // Pemeriksaan sela 3.3a: kedua izin aktif, dan Dokter membuka berkas 1 lewat jalur resmi

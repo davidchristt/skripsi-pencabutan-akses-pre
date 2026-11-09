@@ -277,7 +277,9 @@ async function s3({ k, adaptor, alur, log }) {
  */
 async function pembandingS3({ k, adaptor, alur, log }) {
   const { pasien, rumahSakit } = alur.peran;
-  const n = await adaptor.beriIzin(k, pasien, alur.kunci.pasien, rumahSakit.address, true);
+  // Argumen terakhir untuk pemeriksaan pemberian izin Varian 2 (jebakan ketiga); Varian 1 mengabaikannya
+  const n = await adaptor.beriIzin(k, pasien, alur.kunci.pasien, rumahSakit.address, true,
+    { kunciPenerima: alur.kunci.rumahSakit, log, nama: "Rumah Sakit" });
   log(`pembanding S3: Pasien memberi izin ulang kepada Rumah Sakit, baca dan tulis (${n} berkas)`);
   const r = await balapan({ k, adaptor, alur, isi: ISI.s3Pembanding, biayaCabut: BIAYA.tinggi, biayaTulis: BIAYA.rendah,
     label: "pembanding S3 (biaya dibalik)", log });

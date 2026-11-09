@@ -79,23 +79,60 @@ module.exports = {
   /**
    * Izin per pasien (K17 kelima): pasien membuka bungkusannya untuk SETIAP VERSI setiap berkas, lalu membungkus ulang
    * untuk penerima (K17 keenam), dalam satu transaksi. Mengembalikan jumlah berkas, seperti Varian 1.
+   * Jebakan ketiga (Rencana Tahap 5): kontrak tidak memeriksa kelengkapan bungkusan (Catatan Pengerjaan Tahap 5
+   * bagian 8.3 pilihan 1), sehingga skrip yang memeriksa. Sebelum transaksi: setiap versi setiap berkas tepat satu
+   * bungkusan. Sesudah transaksi: setiap bungkusan tersimpan di kontrak dan dibuka penerima menjadi kunci yang sama
+   * dengan milik pasien. opsi.kunciPenerima wajib; opsi.log dan opsi.nama untuk baris log. Varian 1 mengabaikan opsi.
    */
-  async beriIzin(k, pasien, kunciPasien, penerima, hakTulis) {
+  async beriIzin(k, pasien, kunciPasien, penerima, hakTulis, opsi = {}) {
+    if (!opsi.kunciPenerima) throw new Error("Varian 2: kunci penerima wajib untuk pemeriksaan sesudah pemberian izin (jebakan ketiga)");
     const { buka } = await modul();
     const ids = [...(await k.daftarBerkasPasien(pasien.address))];
     const daftarId = [];
     const daftarVersi = [];
     const bd = [];
+    const kunciPasienPerVersi = [];
+    let jumlahVersi = 0;
     for (const id of ids) {
       const n = Number(await k.jumlahVersi(id));
+      jumlahVersi += n;
       for (let v = 0; v < n; v++) {
         const kunciAes = await buka(kunciPasien.kunciPrivat, ethers.getBytes(await k.bungkusan(id, v, pasien.address)));
         daftarId.push(id);
         daftarVersi.push(v);
+        kunciPasienPerVersi.push(kunciAes);
         bd.push(await bungkusUntuk(k, penerima, kunciAes));
       }
     }
+
+    // Sebelum transaksi: jumlah bungkusan = jumlah seluruh versi, dan tidak ada pasangan (berkas, versi) yang ganda
+    const pasangan = new Set(daftarId.map((id, i) => `${id}:${daftarVersi[i]}`));
+    if (bd.length !== jumlahVersi || pasangan.size !== jumlahVersi) {
+      throw new Error(`Varian 2: ${bd.length} bungkusan untuk ${pasangan.size} pasangan berkas–versi, padahal ada ${jumlahVersi} versi; transaksi tidak dikirim`);
+    }
+
     await (await k.connect(pasien).berikanIzin(penerima, hakTulis, daftarId, daftarVersi, bd)).wait();
+
+    // Sesudah transaksi: tersimpan apa adanya, lalu dibuka dengan kunci privat penerima
+    let tersimpan = 0;
+    let terbuka = 0;
+    for (let i = 0; i < bd.length; i++) {
+      const b = ethers.getBytes(await k.bungkusan(daftarId[i], daftarVersi[i], penerima));
+      if (ethers.hexlify(b) !== ethers.hexlify(bd[i])) continue;
+      tersimpan++;
+      let kunciAes;
+      try {
+        kunciAes = await buka(opsi.kunciPenerima.kunciPrivat, b);
+      } catch {
+        continue; // gagal dibuka dengan kunci privat penerima: dihitung tidak terbuka
+      }
+      if (ethers.hexlify(kunciAes) === ethers.hexlify(kunciPasienPerVersi[i])) terbuka++;
+    }
+    const ringkas = `pemeriksaan pemberian izin Varian 2 untuk ${opsi.nama ?? penerima}: ${bd.length} bungkusan untuk ` +
+      `${jumlahVersi} versi dari ${ids.length} berkas; tersimpan di kontrak ${tersimpan}/${bd.length}; ` +
+      `dibuka penerima menjadi kunci yang sama dengan milik pasien ${terbuka}/${bd.length}`;
+    if (tersimpan !== bd.length || terbuka !== bd.length) throw new Error(`${ringkas}; TIDAK LENGKAP`);
+    if (opsi.log) opsi.log(ringkas);
     return ids.length;
   },
 

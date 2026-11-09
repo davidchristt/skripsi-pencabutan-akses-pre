@@ -4,3 +4,7 @@ node_modules/
 artifacts/
 cache/
 crytic-export/
+proxy/data/
+proxy/konfigurasi/localhost.json
+klien-umbral/kunci/
+__pycache__/

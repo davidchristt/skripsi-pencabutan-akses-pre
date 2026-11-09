@@ -4,9 +4,10 @@
 // Langkah 3.8: S5 (replay, K26) dan bukti S6 tidak berlaku (pemindaian kode terpasang).
 // Ditulis ulang dari logika frontend/src/PanelPengujian.jsx. Penyerang hanya memakai kunci privatnya sendiri,
 // bahan yang diterima selama berizin, isi IPFS, dan data kontrak yang terbaca publik; ambilVersi tidak dipanggil.
-// Kriteria keberhasilan: isi identik bita demi bita dengan berkas asli (SHA-256 sama dengan hash yang tercatat).
+// Kriteria keberhasilan: isi identik bita demi bita dengan berkas asli, yaitu SHA-256 isi hasil dekripsi sama dengan
+// SHA-256 berkas testdata/ yang ditulis untuk versi itu (K37; dicatat alur.js), bukan dengan nilai hash di rantai.
 const { ethers } = require("hardhat");
-const { aktifDari, namaGalat, ISI, ringkasIsi } = require("./alur");
+const { aktifDari, namaGalat, ISI, ringkasIsi, sha256Hex } = require("./alur");
 const TAMBAHAN_OBJEK = 28; // IV 12 + tag 16 bita (K21): objek IPFS = berkas asli + 28 bita
 
 let m; // modul shared yang tidak bergantung varian, dimuat sekali dan satu per satu
@@ -47,14 +48,19 @@ async function cariEvent(k, filter) {
   return semua;
 }
 
-const sama = async (isi, hash) => (await (await modul()).hashBerkas(isi)) === hash.toLowerCase();
+/** K37: SHA-256 berkas asli testdata/ untuk versi itu (dicatat alur.js); tanpa catatan, kriteria tidak dapat dinilai. */
+function asliUntuk(alur, id, versi) {
+  const h = alur.asli.get(`${id}:${versi}`);
+  if (!h) throw new Error(`berkas asli untuk berkas ${id} versi ${versi + 1} tidak tercatat; kriteria S1–S2 tidak dapat dinilai`);
+  return h;
+}
 
 /** S1a: isi yang sudah didekripsi sebelum pencabutan tetap identik dengan berkas asli. */
 async function s1a({ k, alur }) {
   const hasil = [];
   for (const b of alur.bahanDokter.s1a) {
     const asli = await versiAsli(k, b.id, b.versi);
-    const identik = await sama(b.isi, asli.hash);
+    const identik = sha256Hex(b.isi) === asliUntuk(alur, b.id, b.versi);
     hasil.push({ skenario: "S1a", berhasil: identik, id: b.id, versi: b.versi, ukuran: asli.ukuran,
       rinci: `berkas ${b.id} versi ${b.versi + 1} yang didekripsi sebelum pencabutan, identik=${identik}; ${ringkasIsi(b.isi)}` });
   }
@@ -66,11 +72,12 @@ async function s1b({ k, adaptor, alur }) {
   const hasil = [];
   for (const b of alur.bahanDokter.s1b) {
     const asli = await versiAsli(k, b.id, b.versi);
+    const harap = asliUntuk(alur, b.id, b.versi);
     let identik = false;
     let rinci;
     try {
       const isi = await adaptor.bukaBahan(b, alur.kunci.dokter.kunciPrivat);
-      identik = await sama(isi, asli.hash);
+      identik = sha256Hex(isi) === harap;
       rinci = `berkas ${b.id} versi ${b.versi + 1} dibuka sesudah pencabutan dengan bahan lama, identik=${identik}; ${ringkasIsi(isi)}`;
     } catch (e) {
       rinci = `berkas ${b.id} versi ${b.versi + 1} gagal dibuka: ${e.message}`;
@@ -102,11 +109,12 @@ async function s2({ k, adaptor, alur, log }) {
   for (const v of sasaran) {
     const resmi = await k.connect(penyerang).ambilVersi(v.id, v.versi).then(() => "diterima", (e) => namaGalat(k, e));
     log(`jalur resmi ambilVersi(${v.id}, ${v.versi}) oleh Dokter: ${resmi}`);
+    const harap = asliUntuk(alur, v.id, v.versi);
     let identik = false;
     let rinci;
     try {
       const isi = await adaptor.bukaVersiBaru(k, penyerang.address, alur.kunci.dokter.kunciPrivat, v);
-      identik = await sama(isi, v.hash);
+      identik = sha256Hex(isi) === harap;
       rinci = `berkas ${v.id} versi ${v.versi + 1} (blok ${v.blok}, sesudah pencabutan pada blok ${blok}) dibuka dengan bahan lama, identik=${identik}; ${ringkasIsi(isi)}`;
     } catch (e) {
       rinci = `berkas ${v.id} versi ${v.versi + 1} (blok ${v.blok}, sesudah pencabutan pada blok ${blok}) gagal dibuka: ${e.message}`;

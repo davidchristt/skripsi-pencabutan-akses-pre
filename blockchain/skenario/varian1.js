@@ -51,8 +51,9 @@ module.exports = {
   async unggahBerkas(k, penulis, pasien, isi, penerima) {
     const { buatKunci, enkripsi, unggah, hashBerkas } = await modul();
     const kunciAes = buatKunci();
-    const cid = await unggah(await enkripsi(kunciAes, isi));
-    const hash = await hashBerkas(isi);
+    const objek = await enkripsi(kunciAes, isi);
+    const cid = await unggah(objek);
+    const hash = await hashBerkas(objek); // K37: SHA-256 atas objek terenkripsi (IV, ciphertext, tag), bukan isi asli
     const bp = await bungkusUntuk(k, pasien, kunciAes);
     const bPenerima = [];
     for (const p of penerima) bPenerima.push(await bungkusUntuk(k, p, kunciAes));
@@ -98,8 +99,9 @@ module.exports = {
   async tambahVersi(k, penulis, kunciPenulis, id, isi) {
     const { buka, enkripsi, unggah, hashBerkas } = await modul();
     const kunciAes = await buka(kunciPenulis.kunciPrivat, ethers.getBytes(await k.bungkusan(id, penulis.address)));
-    const cid = await unggah(await enkripsi(kunciAes, isi)); // IV baru pada setiap enkripsi (K21)
-    const hash = await hashBerkas(isi);
+    const objek = await enkripsi(kunciAes, isi); // IV baru pada setiap enkripsi (K21)
+    const cid = await unggah(objek);
+    const hash = await hashBerkas(objek); // K37: SHA-256 atas objek terenkripsi (IV, ciphertext, tag), bukan isi asli
     const rc = await (await k.connect(penulis).tambahVersi(id, cid, hash)).wait();
     const ev = rc.logs.map((l) => k.interface.parseLog(l)).find((e) => e?.name === "VersiDitambahkan");
     return { id, versi: Number(ev.args.versiKe), cid, hash, blok: rc.blockNumber };
@@ -112,8 +114,9 @@ module.exports = {
   async siapkanVersi(k, penulis, kunciPenulis, id, isi) {
     const { buka, enkripsi, unggah, hashBerkas } = await modul();
     const kunciAes = await buka(kunciPenulis.kunciPrivat, ethers.getBytes(await k.bungkusan(id, penulis.address)));
-    const cid = await unggah(await enkripsi(kunciAes, isi)); // IV baru pada setiap enkripsi (K21)
-    const hash = await hashBerkas(isi);
+    const objek = await enkripsi(kunciAes, isi); // IV baru pada setiap enkripsi (K21)
+    const cid = await unggah(objek);
+    const hash = await hashBerkas(objek); // K37: SHA-256 atas objek terenkripsi (IV, ciphertext, tag), bukan isi asli
     return { id, cid, hash, tx: await k.connect(penulis).tambahVersi.populateTransaction(id, cid, hash) };
   },
 
@@ -147,11 +150,15 @@ module.exports = {
     return rc.blockNumber;
   },
 
-  /** Jalur resmi: ambilVersi (pemeriksaan izin Romel), unduh, dekripsi, periksa integritas. */
+  /** Jalur resmi: ambilVersi (pemeriksaan izin Romel), unduh, periksa hash objek (K37), lalu dekripsi. */
   async bacaVersi(k, pembaca, id, versi, kunciAes) {
     const { unduh, dekripsi, periksaIntegritas } = await modul();
     const v = await k.connect(pembaca).ambilVersi(id, versi);
-    const isi = await dekripsi(kunciAes, await unduh(v.cid));
-    return { cid: v.cid, isi, utuh: await periksaIntegritas(isi, v.hashBerkas) };
+    const objek = await unduh(v.cid);
+    // K37: hash diperiksa atas objek yang diunduh SEBELUM dekripsi; bila tidak cocok, objek tidak didekripsi
+    if (!(await periksaIntegritas(objek, v.hashBerkas))) {
+      throw new Error(`hash objek berkas ${id} versi ${versi + 1} tidak cocok dengan nilai di kontrak; tidak didekripsi`);
+    }
+    return { cid: v.cid, isi: await dekripsi(kunciAes, objek), utuh: true };
   },
 };

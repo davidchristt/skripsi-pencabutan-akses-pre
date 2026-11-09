@@ -27,8 +27,9 @@ async function siapkanIsiVersi(k, id, isi, penerima) {
   if (!Array.isArray(penerima)) throw new Error("Varian 2: daftar penerima aktif wajib diberikan penulis");
   const { buatKunci, enkripsi, unggah, hashBerkas } = await modul();
   const kunciAes = buatKunci();
-  const cid = await unggah(await enkripsi(kunciAes, isi));
-  const hash = await hashBerkas(isi);
+  const objek = await enkripsi(kunciAes, isi);
+  const cid = await unggah(objek);
+  const hash = await hashBerkas(objek); // K37: SHA-256 atas objek terenkripsi (IV, ciphertext, tag), bukan isi asli
   const bp = await bungkusUntuk(k, await k.pasienBerkas(id), kunciAes);
   const bPenerima = [];
   for (const p of penerima) bPenerima.push(await bungkusUntuk(k, p, kunciAes));
@@ -66,8 +67,9 @@ module.exports = {
   async unggahBerkas(k, penulis, pasien, isi, penerima) {
     const { buatKunci, enkripsi, unggah, hashBerkas } = await modul();
     const kunciAes = buatKunci();
-    const cid = await unggah(await enkripsi(kunciAes, isi));
-    const hash = await hashBerkas(isi);
+    const objek = await enkripsi(kunciAes, isi);
+    const cid = await unggah(objek);
+    const hash = await hashBerkas(objek); // K37: SHA-256 atas objek terenkripsi (IV, ciphertext, tag), bukan isi asli
     const bp = await bungkusUntuk(k, pasien, kunciAes);
     const bPenerima = [];
     for (const p of penerima) bPenerima.push(await bungkusUntuk(k, p, kunciAes));
@@ -229,11 +231,15 @@ module.exports = {
     return rc.blockNumber;
   },
 
-  /** Jalur resmi: ambilVersi (pemeriksaan izin Romel), unduh, dekripsi, periksa integritas. Sama dengan Varian 1. */
+  /** Jalur resmi: ambilVersi (pemeriksaan izin Romel), unduh, periksa hash objek (K37), lalu dekripsi. Sama dengan Varian 1. */
   async bacaVersi(k, pembaca, id, versi, kunciAes) {
     const { unduh, dekripsi, periksaIntegritas } = await modul();
     const v = await k.connect(pembaca).ambilVersi(id, versi);
-    const isi = await dekripsi(kunciAes, await unduh(v.cid));
-    return { cid: v.cid, isi, utuh: await periksaIntegritas(isi, v.hashBerkas) };
+    const objek = await unduh(v.cid);
+    // K37: hash diperiksa atas objek yang diunduh SEBELUM dekripsi; bila tidak cocok, objek tidak didekripsi
+    if (!(await periksaIntegritas(objek, v.hashBerkas))) {
+      throw new Error(`hash objek berkas ${id} versi ${versi + 1} tidak cocok dengan nilai di kontrak; tidak didekripsi`);
+    }
+    return { cid: v.cid, isi: await dekripsi(kunciAes, objek), utuh: true };
   },
 };

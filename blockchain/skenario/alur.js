@@ -23,6 +23,15 @@ const BERKAS_ISI = {
 const ISI = Object.fromEntries(Object.entries(BERKAS_ISI).map(
   ([kunci, nama]) => [kunci, new Uint8Array(fs.readFileSync(path.join(FOLDER_ISI, nama)))]));
 
+// SHA-256 heksadesimal (tanpa 0x) dengan crypto Node, terpisah dari modul integritas yang menghitung hash di rantai.
+const sha256Hex = (bita) => crypto.createHash("sha256").update(bita).digest("hex");
+
+// Kriteria S1–S2 (K37, pilihan M1): SHA-256 berkas testdata/ yang ditulis untuk setiap versi, berkunci "id:versiKe".
+// Dicatat saat alur menulis, lalu dipakai serangan.js sebagai pembanding isi hasil dekripsi penyerang.
+function catatAsli(asli, id, versi, isi) {
+  asli.set(`${id}:${versi}`, sha256Hex(isi));
+}
+
 // Ringkasan isi untuk log: ukuran, SHA-256, dan 80 karakter pertama (spasi dan baris baru dirapatkan).
 // Menggantikan pencetakan isi utuh, yang kini berupa JSON beberapa KB.
 function ringkasIsi(bita) {
@@ -70,8 +79,10 @@ async function siapkanAlur({ adaptor, peran, log }) {
   }
   log("kunci publik terdaftar: Pasien, Rumah Sakit, Dokter");
 
+  const asli = new Map(); // berkas asli per versi untuk kriteria S1–S2 (K37)
   const isi1 = ISI.berkas1;
   const b1 = await adaptor.unggahBerkas(k, pasien, pasien.address, isi1, []);
+  catatAsli(asli, b1.id, 0, isi1);
   log(`berkas ${b1.id} didaftarkan Pasien: ${isi1.length} bita, CID ${b1.cid}`);
 
   // Argumen terakhir untuk pemeriksaan pemberian izin Varian 2 (jebakan ketiga); Varian 1 mengabaikannya
@@ -96,6 +107,7 @@ async function siapkanAlur({ adaptor, peran, log }) {
   const aktif = await aktifDari(k, pasien.address, [rumahSakit.address, dokter.address]);
   const isi2 = ISI.berkas2;
   const b2 = await adaptor.unggahBerkas(k, rumahSakit, pasien.address, isi2, aktif);
+  catatAsli(asli, b2.id, 0, isi2);
   log(`berkas ${b2.id} didaftarkan Rumah Sakit: ${isi2.length} bita, CID ${b2.cid}, dibungkus untuk pasien dan ${aktif.length} penerima aktif`);
 
   // Bahan yang dipegang Dokter selama berizin (K4): S1a = isi yang sudah didekripsi, S1b = bahan belum dibuka
@@ -117,7 +129,7 @@ async function siapkanAlur({ adaptor, peran, log }) {
   log(`KESIMPULAN 3.3b: ${lulusB ? "LULUS" : "TIDAK LULUS"}`);
   if (!lulusB) throw new Error("pemeriksaan sela 3.3b tidak lulus");
 
-  return { kontrak: k, peran, kunci, berkas: [b1, b2], bahanDokter, blokPencabutan };
+  return { kontrak: k, peran, kunci, berkas: [b1, b2], bahanDokter, blokPencabutan, asli };
 }
 
 /** Persiapan S2 (langkah 3.5): sesudah pencabutan, Rumah Sakit memperbarui berkas 1 dan menulis berkas 3. */
@@ -131,13 +143,15 @@ async function siapkanS2({ adaptor, alur, log }) {
   const aktif = await aktifDari(k, pasien.address, [rumahSakit.address, dokter.address]);
   const isiV2 = ISI.berkas1v2;
   const v2 = await adaptor.tambahVersi(k, rumahSakit, kunci.rumahSakit, b1.id, isiV2, aktif);
+  catatAsli(alur.asli, b1.id, v2.versi, isiV2);
   log(`berkas ${b1.id} diperbarui Rumah Sakit menjadi versi ${v2.versi + 1} pada blok ${v2.blok}: ${isiV2.length} bita, CID ${v2.cid}`);
 
   const isi3 = ISI.berkas3;
   const b3 = await adaptor.unggahBerkas(k, rumahSakit, pasien.address, isi3, aktif);
+  catatAsli(alur.asli, b3.id, 0, isi3);
   log(`berkas ${b3.id} (BARU) didaftarkan Rumah Sakit: ${isi3.length} bita, dibungkus untuk pasien dan ${aktif.length} penerima aktif`);
   alur.berkas.push(b3);
   return { versiBaru: v2, berkasBaru: b3 };
 }
 
-module.exports = { siapkanAlur, siapkanS2, aktifDari, namaGalat, ISI, BERKAS_ISI, ringkasIsi };
+module.exports = { siapkanAlur, siapkanS2, aktifDari, namaGalat, ISI, BERKAS_ISI, ringkasIsi, sha256Hex };

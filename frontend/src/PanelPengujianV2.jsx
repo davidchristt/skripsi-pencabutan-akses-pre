@@ -1,24 +1,26 @@
 // Panel Pengujian Varian 2 (K10, K34 kelima): memerankan Dokter yang izinnya dicabut, skenario S1a, S1b, S2.
 // Ekspektasi Varian 2 (Catatan Keputusan bagian 2): S1a dan S1b berhasil, S2 gagal.
 // Penyerang hanya memakai: kunci privatnya sendiri, bahan yang diterima selama berizin, isi IPFS, dan akses baca
-// ke kontrak. Kriteria: plaintext identik dengan berkas asli (SHA-256 tercatat cocok).
+// ke kontrak. Kriteria: plaintext identik dengan isi asli versi itu, dinilai lewat SHA-256 yang
+// dicatat penulis (catatanAsli.js, K37).
 import { useState } from 'react'
 import { getBytes } from 'ethers'
 import { kontrakBacaV2 as k, kontrakTulisV2 } from './kontrakV2.js'
 import { ALAMAT_PERAN } from './peran.js'
 import { pesanGalat } from './rekam.js'
 import { ambilBahanV2, hapusBahanV2 } from './rekamV2.js'
+import { identikDenganAsli } from './catatanAsli.js'
 import { dekripsi } from '../../shared/enkripsi.js'
-import { hashBerkas } from '../../shared/integritas.js'
 import { unduh } from '../../shared/ipfs.js'
 import { buka } from '../../shared/ecies.js'
 
 const pasien = ALAMAT_PERAN.pasien
 
-// Catatan versi dari event publik VersiDitambahkan (CID, hash, blok), terbaca tanpa izin
+// Catatan versi dari event publik VersiDitambahkan (CID, blok), terbaca tanpa izin. Hash di event bukan pembanding
+// kriteria: sejak K37 hash itu atas objek terenkripsi, bukan isi asli
 async function catatanVersi(id) {
   const log = await k.queryFilter(k.filters.VersiDitambahkan(id))
-  return log.map((l) => ({ id: String(id), versiKe: Number(l.args.versiKe), cid: l.args.cid, hash: l.args.hashBerkas, blok: l.blockNumber }))
+  return log.map((l) => ({ id: String(id), versiKe: Number(l.args.versiKe), cid: l.args.cid, blok: l.blockNumber }))
 }
 
 // Blok pencabutan terakhir; null bila izin masih aktif
@@ -29,7 +31,9 @@ async function blokPencabutan(alamat) {
   return log[log.length - 1].blockNumber
 }
 
-const hasil = (s, berhasil, rinci) => `${s}: serangan ${berhasil ? 'BERHASIL' : 'GAGAL'} — ${rinci}`
+// berhasil: true atau false; null bila isi asli versi itu tidak tercatat di peramban ini (catatanAsli.js)
+const hasil = (s, berhasil, rinci) =>
+  `${s}: serangan ${berhasil === null ? 'TIDAK DAPAT DINILAI (isi asli versi ini tidak tercatat di peramban ini)' : berhasil ? 'BERHASIL' : 'GAGAL'} — ${rinci}`
 
 export default function PanelPengujianV2({ ambil }) {
   const [pesan, setPesan] = useState('')
@@ -53,7 +57,7 @@ export default function PanelPengujianV2({ ambil }) {
     const baris = []
     for (const b of bahan) {
       const asli = (await catatanVersi(b.id)).find((v) => v.versiKe === b.versi - 1)
-      const identik = (await hashBerkas(new TextEncoder().encode(b.isi))) === asli.hash
+      const identik = await identikDenganAsli(new TextEncoder().encode(b.isi), asli.cid)
       baris.push(hasil('S1a', identik, `berkas ${b.id} versi ${b.versi} tersimpan sejak ${b.waktu}: "${b.isi}"`))
     }
     return baris.join('\n')
@@ -67,7 +71,7 @@ export default function PanelPengujianV2({ ambil }) {
     for (const b of bahan) {
       const asli = (await catatanVersi(b.id)).find((v) => v.versiKe === b.versi - 1)
       const isi = await dekripsi(await buka(kunci.kunciPrivat, getBytes(b.bungkusan)), await unduh(b.cid))
-      const identik = (await hashBerkas(isi)) === asli.hash
+      const identik = await identikDenganAsli(isi, asli.cid)
       baris.push(hasil('S1b', identik, `berkas ${b.id} versi ${b.versi} dibuka sekarang: "${new TextDecoder().decode(isi)}"`))
     }
     return baris.join('\n')
@@ -91,7 +95,7 @@ export default function PanelPengujianV2({ ambil }) {
       const sendiri = await k.bungkusan(v.id, v.versiKe, alamat)
       if (sendiri !== '0x') {
         const isi = await dekripsi(await buka(kunci.kunciPrivat, getBytes(sendiri)), objek)
-        const identik = (await hashBerkas(isi)) === v.hash
+        const identik = await identikDenganAsli(isi, v.cid)
         baris.push(hasil('S2', identik, `${target} dibuka dengan bungkusan miliknya untuk versi itu: "${new TextDecoder().decode(isi)}"`))
         continue
       }
@@ -109,7 +113,7 @@ export default function PanelPengujianV2({ ambil }) {
         }
       }
       if (terbuka) {
-        const identik = (await hashBerkas(terbuka.isi)) === v.hash
+        const identik = await identikDenganAsli(terbuka.isi, v.cid)
         baris.push(hasil('S2', identik, `${target} dibuka dengan kunci versi ${terbuka.x + 1}: "${new TextDecoder().decode(terbuka.isi)}"`))
       } else {
         baris.push(hasil('S2', false, `${target}: tidak ada bungkusan versi ${v.versiKe + 1} untuk Dokter; ` +

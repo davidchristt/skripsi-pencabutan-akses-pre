@@ -8,6 +8,7 @@ import { buatKunci, enkripsi, dekripsi } from '../../shared/enkripsi.js'
 import { hashBerkas, periksaIntegritas } from '../../shared/integritas.js'
 import { unggah, unduh } from '../../shared/ipfs.js'
 import { bungkus, buka } from '../../shared/ecies.js'
+import { catatAsli } from './catatanAsli.js'
 
 /** Penerima berizin aktif seorang pasien, dari event IzinDiberikan lalu disaring izinAktif (sama dengan Varian 1). */
 export async function penerimaAktif(pasien) {
@@ -27,11 +28,14 @@ async function bungkusUntuk(alamat, kunciAes) {
 /** Berkas baru: kunci AES baru, dibungkus untuk pasien dan setiap penerima aktif; tersimpan sebagai versi 1. */
 export async function daftarkanBerkasBaru(signer, pasien, isi) {
   const kunciAes = buatKunci()
-  const cid = await unggah(await enkripsi(kunciAes, isi))
+  const objek = await enkripsi(kunciAes, isi)
+  const cid = await unggah(objek)
   const penerima = await penerimaAktif(pasien)
   const bp = await bungkusUntuk(pasien, kunciAes)
   const bPenerima = await Promise.all(penerima.map((p) => bungkusUntuk(p, kunciAes)))
-  const rc = await (await kontrakTulisV2(signer).daftarBerkas(pasien, cid, await hashBerkas(isi), bp, penerima, bPenerima)).wait()
+  // K37: SHA-256 atas objek terenkripsi (IV, ciphertext, tag), bukan isi asli
+  const rc = await (await kontrakTulisV2(signer).daftarBerkas(pasien, cid, await hashBerkas(objek), bp, penerima, bPenerima)).wait()
+  await catatAsli(cid, isi) // pembanding S1–S2 Panel Pengujian (K37, pilihan N1)
   const id = rc.logs.map((l) => k.interface.parseLog(l)).find((e) => e?.name === 'BerkasDidaftarkan').args.idBerkas
   return { id, cid, penerima }
 }
@@ -47,11 +51,14 @@ export async function bukaKunciVersi(id, versiKe, alamat, kunciPrivat) {
 export async function tambahVersiBaru(signer, id, isi) {
   const pasien = await k.pasienBerkas(id)
   const kunciAes = buatKunci()
-  const cid = await unggah(await enkripsi(kunciAes, isi)) // IV baru pada setiap enkripsi (K21)
+  const objek = await enkripsi(kunciAes, isi) // IV baru pada setiap enkripsi (K21)
+  const cid = await unggah(objek)
   const penerima = await penerimaAktif(pasien)
   const bp = await bungkusUntuk(pasien, kunciAes)
   const bPenerima = await Promise.all(penerima.map((p) => bungkusUntuk(p, kunciAes)))
-  await (await kontrakTulisV2(signer).tambahVersi(id, cid, await hashBerkas(isi), bp, penerima, bPenerima)).wait()
+  // K37: SHA-256 atas objek terenkripsi (IV, ciphertext, tag), bukan isi asli
+  await (await kontrakTulisV2(signer).tambahVersi(id, cid, await hashBerkas(objek), bp, penerima, bPenerima)).wait()
+  await catatAsli(cid, isi) // pembanding S1–S2 Panel Pengujian (K37, pilihan N1)
   return { cid, penerima }
 }
 
@@ -87,11 +94,14 @@ export async function beriIzinSemuaVersi(signer, pasien, kunciPrivatPasien, pene
   return { berkas: ids.length, bungkusan: bd.length, tersimpan }
 }
 
-/** Ambil satu versi lewat ambilVersi (pemeriksaan izin Romel), unduh, dekripsi, periksa integritas. */
+/** Ambil satu versi lewat ambilVersi (pemeriksaan izin Romel), unduh, periksa hash objek (K37), lalu dekripsi. */
 export async function bacaVersi(signer, id, versiKe, kunciAes) {
   const v = await kontrakTulisV2(signer).ambilVersi(id, versiKe)
-  const isi = await dekripsi(kunciAes, await unduh(v.cid))
-  return { cid: v.cid, isi, utuh: await periksaIntegritas(isi, v.hashBerkas) }
+  const objek = await unduh(v.cid)
+  // K37: hash diperiksa atas objek yang diunduh SEBELUM dekripsi; bila tidak cocok, objek tidak didekripsi
+  if (!(await periksaIntegritas(objek, v.hashBerkas)))
+    throw new Error(`hash objek berkas ${id} versi ${Number(versiKe) + 1} tidak cocok dengan nilai di kontrak; tidak didekripsi`)
+  return { cid: v.cid, isi: await dekripsi(kunciAes, objek), utuh: true }
 }
 
 // Bahan S1a dan S1b Varian 2, disimpan terpisah dari bahan Varian 1 (bahanPenerima.js), karena nomor berkas

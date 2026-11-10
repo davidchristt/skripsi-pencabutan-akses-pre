@@ -1,23 +1,25 @@
 // Panel Pengujian (K10): memerankan Dokter yang izinnya dicabut, Varian 1, skenario S1a, S1b, S2 (K4, bagian 2).
 // Penyerang hanya memakai: kunci privatnya sendiri, bahan yang diterima selama berizin, isi IPFS,
-// dan akses baca ke kontrak. Kriteria: plaintext identik dengan berkas asli (SHA-256 tercatat cocok).
+// dan akses baca ke kontrak. Kriteria: plaintext identik dengan isi asli versi itu, dinilai lewat SHA-256 yang
+// dicatat penulis (catatanAsli.js, K37).
 import { useState } from 'react'
 import { getBytes } from 'ethers'
 import { kontrakBaca, kontrakTulis } from './kontrak.js'
 import { ALAMAT_PERAN } from './peran.js'
 import { pesanGalat } from './rekam.js'
 import { ambilBahan, hapusBahan } from './bahanPenerima.js'
+import { identikDenganAsli } from './catatanAsli.js'
 import { dekripsi } from '../../shared/enkripsi.js'
-import { hashBerkas } from '../../shared/integritas.js'
 import { unduh } from '../../shared/ipfs.js'
 import { buka } from '../../shared/ecies.js'
 
 const pasien = ALAMAT_PERAN.pasien
 
-// Catatan versi dari event publik VersiDitambahkan (CID, hash, blok), terbaca tanpa izin
+// Catatan versi dari event publik VersiDitambahkan (CID, blok), terbaca tanpa izin. Hash di event bukan pembanding
+// kriteria: sejak K37 hash itu atas objek terenkripsi, bukan isi asli
 async function catatanVersi(id) {
   const log = await kontrakBaca.queryFilter(kontrakBaca.filters.VersiDitambahkan(id))
-  return log.map((l) => ({ id: String(id), versiKe: Number(l.args.versiKe), cid: l.args.cid, hash: l.args.hashBerkas, blok: l.blockNumber }))
+  return log.map((l) => ({ id: String(id), versiKe: Number(l.args.versiKe), cid: l.args.cid, blok: l.blockNumber }))
 }
 
 // Blok pencabutan terakhir; null bila izin masih aktif
@@ -28,7 +30,9 @@ async function blokPencabutan(alamat) {
   return log[log.length - 1].blockNumber
 }
 
-const hasil = (s, berhasil, rinci) => `${s}: serangan ${berhasil ? 'BERHASIL' : 'GAGAL'} — ${rinci}`
+// berhasil: true atau false; null bila isi asli versi itu tidak tercatat di peramban ini (catatanAsli.js)
+const hasil = (s, berhasil, rinci) =>
+  `${s}: serangan ${berhasil === null ? 'TIDAK DAPAT DINILAI (isi asli versi ini tidak tercatat di peramban ini)' : berhasil ? 'BERHASIL' : 'GAGAL'} — ${rinci}`
 
 export default function PanelPengujian({ ambil }) {
   const [pesan, setPesan] = useState('')
@@ -52,7 +56,7 @@ export default function PanelPengujian({ ambil }) {
     const baris = []
     for (const b of bahan) {
       const asli = (await catatanVersi(b.id)).find((v) => v.versiKe === b.versi - 1)
-      const identik = (await hashBerkas(new TextEncoder().encode(b.isi))) === asli.hash
+      const identik = await identikDenganAsli(new TextEncoder().encode(b.isi), asli.cid)
       baris.push(hasil('S1a', identik, `berkas ${b.id} versi ${b.versi} tersimpan sejak ${b.waktu}: "${b.isi}"`))
     }
     return baris.join('\n')
@@ -66,7 +70,7 @@ export default function PanelPengujian({ ambil }) {
     for (const b of bahan) {
       const asli = (await catatanVersi(b.id)).find((v) => v.versiKe === b.versi - 1)
       const isi = await dekripsi(await buka(kunci.kunciPrivat, getBytes(b.bungkusan)), await unduh(b.cid))
-      const identik = (await hashBerkas(isi)) === asli.hash
+      const identik = await identikDenganAsli(isi, asli.cid)
       baris.push(hasil('S1b', identik, `berkas ${b.id} versi ${b.versi} dibuka sekarang: "${new TextDecoder().decode(isi)}"`))
     }
     return baris.join('\n')
@@ -84,7 +88,7 @@ export default function PanelPengujian({ ambil }) {
       const resmi = await kontrakTulis(signer).ambilVersi(v.id, v.versiKe).then(() => 'diterima', (e) => pesanGalat(e))
       const lama = await kontrakBaca.bungkusan(v.id, alamat) // bungkusan sebelum pencabutan, masih tersimpan publik
       const isi = await dekripsi(await buka(kunci.kunciPrivat, getBytes(lama)), await unduh(v.cid))
-      const identik = (await hashBerkas(isi)) === v.hash
+      const identik = await identikDenganAsli(isi, v.cid)
       baris.push(`jalur resmi ambilVersi(${v.id}, ${v.versiKe}): ${resmi}`)
       baris.push(hasil('S2', identik, `berkas ${v.id} versi ${v.versiKe + 1} (blok ${v.blok}, sesudah pencabutan) dibuka dengan bungkusan lama: "${new TextDecoder().decode(isi)}"`))
     }

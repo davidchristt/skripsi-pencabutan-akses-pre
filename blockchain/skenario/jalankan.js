@@ -6,7 +6,11 @@
 // Sepolia (4.6): npx hardhat run --network sepolia skenario/jalankan.js dengan JALAN_RESMI=1 saja. Hanya persiapan
 // alur, S1a, S1b, S2, dan pembanding S2 (K25); biaya, pembatalan, jalan ulang, dan batas keras menurut K31 versi 37.
 // Varian dipilih dengan VARIAN (di cmd: set VARIAN=2; kosongkan dengan set VARIAN=); tanpa VARIAN: Varian 1.
-// Varian 2 sementara hanya jalan pengembangan tanpa --network (langkah 5.8); jalan resmi dan Sepolia hanya Varian 1.
+// Varian 2 sementara hanya jalan pengembangan (langkah 5.8); jalan resmi dan Sepolia hanya Varian 1.
+// Varian 3 (D5, pilihan O dan Q Tahap 5): hanya jalan pengembangan dengan --network localhost (simpul npx hardhat node),
+// karena proxy Python tidak dapat menjangkau jaringan Hardhat dalam proses (K34 keempat). Adaptornya memasang kontrak
+// baru dan menyalakan proxy khusus jalan itu, lalu mematikannya di akhir. Di localhost jalan resmi ditolak untuk semua
+// varian, karena simpul itu dipakai juga antarmuka dan jalan resminya belum ditetapkan.
 const fs = require("fs");
 const path = require("path");
 const util = require("util");
@@ -15,13 +19,13 @@ const { ethers, network, artifacts } = require("hardhat");
 const { kenaliJaringan } = require("./jaringan");
 const { ambilPeran, ambilPihakLuar } = require("./peran");
 const { siapkanAlur, siapkanS2 } = require("./alur");
-const { s1a, s1b, s2, s3, pembandingS3, s4, s5, s6, penerimaAktif, aturPencarian } = require("./serangan");
+const { s1a, s1b, s2, s2Tambahan, s3, pembandingS3, s4, s5, s6, penerimaAktif, aturPencarian } = require("./serangan");
 const s46 = require("./sepolia46");
 
 // Adaptor dipilih dari VARIAN; nilai kosong berarti Varian 1, sehingga perintah Tahap 3–4 tetap berlaku apa adanya
-const ADAPTOR = { 1: "./varian1", 2: "./varian2" };
+const ADAPTOR = { 1: "./varian1", 2: "./varian2", 3: "./varian3" };
 const pilihanVarian = (process.env.VARIAN ?? "").trim() || "1";
-if (!ADAPTOR[pilihanVarian]) throw new Error(`VARIAN harus 1 atau 2, bukan "${pilihanVarian}"`);
+if (!ADAPTOR[pilihanVarian]) throw new Error(`VARIAN harus 1, 2, atau 3, bukan "${pilihanVarian}"`);
 const adaptor = require(ADAPTOR[pilihanVarian]);
 
 const AKAR_REPO = path.join(__dirname, "../..");
@@ -228,7 +232,16 @@ async function main() {
   }
   // Jalan resmi dan Sepolia selain Varian 1 belum dijadwalkan; ditolak sebelum transaksi atau berkas apa pun
   if (adaptor.varian !== "1" && (mode.resmi || sepolia)) {
-    throw new Error(`Varian ${adaptor.varian}: saat ini hanya jalan pengembangan tanpa --network dan tanpa JALAN_RESMI`);
+    throw new Error(`Varian ${adaptor.varian}: saat ini hanya jalan pengembangan, tanpa JALAN_RESMI dan bukan di Sepolia`);
+  }
+  // Pilihan Q (Tahap 5): simpul localhost dipakai juga antarmuka; jalan resmi di sana belum ditetapkan untuk varian apa pun
+  if (network.name === "localhost" && mode.resmi) {
+    throw new Error("jalan resmi di localhost belum ditetapkan; di simpul ini hanya jalan pengembangan (kosongkan JALAN_RESMI)");
+  }
+  // Varian 3 hanya di localhost: proxy Python tidak dapat menjangkau jaringan Hardhat dalam proses (K34 keempat)
+  if (adaptor.varian === "3" && network.name !== "localhost") {
+    throw new Error("Varian 3 hanya berjalan dengan --network localhost (simpul npx hardhat node), karena proxy tidak " +
+      "dapat menjangkau jaringan Hardhat dalam proses (K34 keempat)");
   }
   const commit = mode.resmi ? periksaCommit() : null;
   const { buatPencatat } = await import("../../shared/instrumentasi.js"); // modul ES dari folder shared
@@ -274,12 +287,16 @@ async function main() {
       }
     }
     throw e;
+  } finally {
+    // Varian 3: proxy khusus jalan ini dimatikan, juga bila terjadi galat (Varian 1 dan 2 tidak memilikinya)
+    if (adaptor.tutup) await adaptor.tutup();
   }
 }
 
 async function jalankanSkenario({ mode, jaringan, peran, s, buatPencatat, tujuanCsv, tujuanLog, tujuanTransaksi }) {
   const sepolia = s !== null;
   judul("Persiapan alur (langkah 3.3a dan 3.3b)");
+  if (adaptor.aturLog) adaptor.aturLog(log); // Varian 3: baris log interaksi klien-umbral dan proxy
   const alur = await siapkanAlur({ adaptor, peran, log });
   const k = alur.kontrak;
   // Sepolia: pencarian event sejak blok pemasangan, per 10 blok (batas eth_getLogs Alchemy paket Free)
@@ -327,6 +344,17 @@ async function jalankanSkenario({ mode, jaringan, peran, s, buatPencatat, tujuan
   const tertutup = pembanding.length > 0 && pembanding.every((p) => p.tertutup);
   log(`KESIMPULAN 3.5: S2 ${sesuai2 ? "sesuai" : "TIDAK sesuai"} matriks ekspektasi Varian ${adaptor.varian}; ` +
               `pembanding berkas baru ${tertutup ? "tertutup" : "TIDAK tertutup"}`);
+  // S2-sub dan S2-proxy (Varian 3, pilihan T Tahap 5): sasaran sama dengan S2; baris M1 dan M8 seperti S2 (K19
+  // keputusan ketiga, K25). Hanya dijalankan bila adaptor menetapkan ekspektasinya, sehingga Varian 1 dan 2 tidak berubah.
+  if (adaptor.ekspektasi["S2-sub"]) {
+    subjudul("S2-sub dan S2-proxy (Varian 3)");
+    const ktk2b = await konteks();
+    const { hasil, capsule } = await s2Tambahan({ k, adaptor, alur, log });
+    const sesuai2b = catatHasil(hasil, ktk2b);
+    const berbeda = capsule.length > 0 && capsule.every((c) => c.berbeda);
+    log(`KESIMPULAN 3.5 Varian 3: S2-sub dan S2-proxy ${sesuai2b ? "sesuai" : "TIDAK sesuai"} matriks ekspektasi; ` +
+        `capsule versi baru ${berbeda ? "berbeda" : "TIDAK berbeda"} dari capsule versi lama (jebakan pertama)`);
+  }
 
   if (sepolia) {
     judul("S3–S6");

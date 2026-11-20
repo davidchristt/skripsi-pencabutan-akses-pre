@@ -40,6 +40,13 @@ function ringkasIsi(bita) {
   return `${bita.length} bita, SHA-256 ${sha}, awal isi: ${awal}…`;
 }
 
+// Uraian log yang bergantung varian (Varian 3, D5). Varian 1 dan 2 tidak menyediakannya, sehingga teks log keduanya
+// sama persis dengan sebelumnya.
+const uraianKunci = (adaptor) => adaptor.uraianKunci ?? "kunci publik";
+const uraianBungkus = (adaptor, aktif) =>
+  adaptor.uraianBungkus?.(aktif) ?? `dibungkus untuk pasien dan ${aktif.length} penerima aktif`;
+const uraianBahan = (adaptor, b) => adaptor.uraianBahan?.(b) ?? `CID dan bungkusan ${b.bungkusan.length} bita`;
+const uraianPencabutan = (adaptor) => adaptor.uraianPencabutan ?? "penanda saja, tanpa tindakan kriptografis";
 // Penerima yang izinnya aktif saat itu, dari daftar kandidat; dipakai penulis saat membungkus berkas baru
 async function aktifDari(k, pasien, kandidat) {
   const aktif = [];
@@ -77,7 +84,7 @@ async function siapkanAlur({ adaptor, peran, log }) {
     kunci[nama] = await adaptor.buatKunciEnkripsi();
     await adaptor.daftarkanKunci(k, akun, kunci[nama]);
   }
-  log("kunci publik terdaftar: Pasien, Rumah Sakit, Dokter");
+  log(`${uraianKunci(adaptor)} terdaftar: Pasien, Rumah Sakit, Dokter`);
 
   const asli = new Map(); // berkas asli per versi untuk kriteria S1–S2 (K37)
   const isi1 = ISI.berkas1;
@@ -108,7 +115,7 @@ async function siapkanAlur({ adaptor, peran, log }) {
   const isi2 = ISI.berkas2;
   const b2 = await adaptor.unggahBerkas(k, rumahSakit, pasien.address, isi2, aktif);
   catatAsli(asli, b2.id, 0, isi2);
-  log(`berkas ${b2.id} didaftarkan Rumah Sakit: ${isi2.length} bita, CID ${b2.cid}, dibungkus untuk pasien dan ${aktif.length} penerima aktif`);
+  log(`berkas ${b2.id} didaftarkan Rumah Sakit: ${isi2.length} bita, CID ${b2.cid}, ${uraianBungkus(adaptor, aktif)}`);
 
   // Bahan yang dipegang Dokter selama berizin (K4): S1a = isi yang sudah didekripsi, S1b = bahan belum dibuka
   const bahanDokter = {
@@ -116,10 +123,10 @@ async function siapkanAlur({ adaptor, peran, log }) {
     s1b: [await adaptor.simpanBahan(k, dokter, b2.id, 0)],
   };
   log(`bahan Dokter: S1a berkas ${b1.id} versi 1 (isi sudah didekripsi); ` +
-      `S1b berkas ${b2.id} versi 1 (CID dan bungkusan ${bahanDokter.s1b[0].bungkusan.length} bita, belum dibuka)`);
+      `S1b berkas ${b2.id} versi 1 (${uraianBahan(adaptor, bahanDokter.s1b[0])}, belum dibuka)`);
 
   const blokPencabutan = await adaptor.cabutIzin(k, pasien, dokter.address);
-  log(`izin Dokter dicabut pada blok ${blokPencabutan} (penanda saja, tanpa tindakan kriptografis)`);
+  log(`izin Dokter dicabut pada blok ${blokPencabutan} (${uraianPencabutan(adaptor)})`);
 
   // Pemeriksaan sela 3.3b: izin Dokter tidak aktif, dan jalur resmi menolak Dokter
   const drAktifSesudah = await k.izinAktif(pasien.address, dokter.address);
@@ -149,7 +156,7 @@ async function siapkanS2({ adaptor, alur, log }) {
   const isi3 = ISI.berkas3;
   const b3 = await adaptor.unggahBerkas(k, rumahSakit, pasien.address, isi3, aktif);
   catatAsli(alur.asli, b3.id, 0, isi3);
-  log(`berkas ${b3.id} (BARU) didaftarkan Rumah Sakit: ${isi3.length} bita, dibungkus untuk pasien dan ${aktif.length} penerima aktif`);
+  log(`berkas ${b3.id} (BARU) didaftarkan Rumah Sakit: ${isi3.length} bita, ${uraianBungkus(adaptor, aktif)}`);
   alur.berkas.push(b3);
   return { versiBaru: v2, berkasBaru: b3 };
 }

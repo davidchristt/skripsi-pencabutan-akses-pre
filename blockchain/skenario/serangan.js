@@ -1,4 +1,5 @@
-// Skenario serangan oleh pihak yang izinnya telah dicabut (Catatan Keputusan bagian 2). Langkah 3.4: S1a, S1b; 3.5: S2.
+// Skenario serangan oleh pihak yang izinnya telah dicabut (Catatan Keputusan bagian 2). Langkah 3.4: S1a, S1b; 3.5: S2,
+// dan pada Varian 3 juga S2-sub dan S2-proxy (Tahap 5, langkah 5.8).
 // Langkah 3.6: S4 (access control bypass, K26) oleh Dokter, Rumah Sakit, dan pihak luar.
 // Langkah 3.7: S3 (front-running, K26) oleh Rumah Sakit yang sedang dicabut, beserta pembandingnya.
 // Langkah 3.8: S5 (replay, K26) dan bukti S6 tidak berlaku (pemindaian kode terpasang).
@@ -132,6 +133,54 @@ async function s2({ k, adaptor, alur, log }) {
   return { hasil, pembanding };
 }
 
+/**
+ * S2-sub dan S2-proxy (Varian 3; Catatan Keputusan bagian 2, pilihan T Tahap 5). Sasarannya sama dengan S2: versi
+ * baru berkas lama yang tercatat sesudah pencabutan, dicari dari event publik tanpa ambilVersi. S2-sub: cfrag lama
+ * milik penyerang untuk berkas yang sama (diterima selama berizin) dipaksakan ke capsule versi baru. S2-proxy:
+ * penyerang meminta proxy mentransformasi capsule versi baru untuk dirinya. Penyerang hanya memakai kuncinya sendiri
+ * di klien-umbral (disiplin peran, K36 keenam), diperiksa adaptor sebelum setiap panggilan. Kriteria sama dengan S2
+ * (K37): isi hasil dekripsi identik dengan berkas asli testdata/ versi itu. Pencarian sasaran sengaja ditulis
+ * terpisah dari s2, agar jalur Varian 1 dan 2 tidak berubah.
+ */
+async function s2Tambahan({ k, adaptor, alur, log }) {
+  const pasien = alur.peran.pasien.address;
+  const penyerang = alur.peran.dokter;
+  const cabut = await cariEvent(k, k.filters.IzinDicabut(pasien, penyerang.address));
+  if (!cabut.length) throw new Error("penyerang belum pernah dicabut izinnya; S2-sub dan S2-proxy tidak sah");
+  const blok = cabut[cabut.length - 1].blockNumber; // pencabutan terakhir
+  const semua = [];
+  for (const id of await k.daftarBerkasPasien(pasien)) semua.push(...(await catatanVersi(k, id)));
+  const sasaran = semua.filter((v) => v.versi > 0 && v.blok > blok);
+  if (!sasaran.length) throw new Error("belum ada versi baru dari berkas lama sesudah pencabutan; S2-sub dan S2-proxy tidak dapat dievaluasi");
+  const hasil = [];
+  const capsule = [];
+  for (const v of sasaran) {
+    const harap = asliUntuk(alur, v.id, v.versi);
+    const ukuran = (await versiAsli(k, v.id, v.versi)).ukuran;
+    const uraian = `berkas ${v.id} versi ${v.versi + 1} (blok ${v.blok}, sesudah pencabutan pada blok ${blok})`;
+    // Jebakan pertama (K36): capsule versi baru harus berbeda dari capsule versi lama yang cfrag-nya dipegang penyerang
+    const banding = await adaptor.bandingkanCapsule(k, penyerang.address, v);
+    capsule.push({ id: v.id, versi: v.versi, berbeda: banding.berbeda });
+    log(`capsule ${uraian}: ${banding.rinci}`);
+    for (const [skenario, coba] of [
+      ["S2-sub", () => adaptor.bukaDenganCfragLama(k, penyerang.address, alur.kunci.dokter.kunciPrivat, v)],
+      ["S2-proxy", () => adaptor.mintaTransformasi(k, penyerang.address, alur.kunci.dokter.kunciPrivat, v)],
+    ]) {
+      let identik = false;
+      let rinci;
+      try {
+        const isi = await coba();
+        identik = sha256Hex(isi) === harap;
+        rinci = `${uraian} terbuka, identik=${identik}; ${ringkasIsi(isi)}`;
+      } catch (e) {
+        rinci = `${uraian} gagal dibuka: ${e.message}`;
+      }
+      hasil.push({ skenario, berhasil: identik, id: v.id, versi: v.versi, ukuran, rinci });
+    }
+  }
+  return { hasil, capsule };
+}
+
 // ---- S4 ----
 // Catatan izin bersifat internal, sehingga dibaca langsung dari storage: mapping `izin` adalah variabel pertama
 // RekamMedisBase (slot 0); izin[pasien][pemegang] berada di keccak256(pemegang . keccak256(pasien . 0)).
@@ -179,6 +228,8 @@ async function s4({ k, adaptor, alur, luar, log }) {
     ["Rumah Sakit", rumahSakit, ids], ["Rumah Sakit", rumahSakit, []],
     ["pihak luar", luar, ids], ["pihak luar", luar, []],
   ];
+  // Varian 3 (pilihan U): berikanIzin tanpa daftar berkas; adaptor menjelaskannya sekali dan memberi argumen sebenarnya
+  if (adaptor.catatanS4) log(adaptor.catatanS4);
   let berubah = false;
   for (const [i, [nama, akun, daftar]] of percobaan.entries()) {
     const tx = await adaptor.cobaBeriIzin(k, akun, dokter.address, daftar).then(() => "diterima", (e) => `ditolak ${namaGalat(k, e)}`);
@@ -190,7 +241,8 @@ async function s4({ k, adaptor, alur, luar, log }) {
       const c = await catatanIzin(k, akun.address, dokter.address);
       catatanSendiri = `; yang tertulis: catatan izin milik ${nama} untuk Dokter (diberikan=${c.diberikan})`;
     }
-    log(`S4 percobaan ${i + 1}: ${nama} berikanIzin(Dokter, ${daftar.length ? `[${daftar.length} berkas pasien]` : "[]"}) → ${tx}` +
+    const argumen = adaptor.argumenS4?.(daftar) ?? (daftar.length ? `[${daftar.length} berkas pasien]` : "[]");
+    log(`S4 percobaan ${i + 1}: ${nama} berikanIzin(Dokter, ${argumen}) → ${tx}` +
         `${catatanSendiri}; catatan izin pasien berubah: ${ubah.length ? ubah.join(", ") : "tidak"}`);
   }
   const izinDokter = await k.izinAktif(pasien.address, dokter.address);
@@ -381,4 +433,4 @@ async function penerimaAktif(k, pasien) {
   return n;
 }
 
-module.exports = { s1a, s1b, s2, s3, pembandingS3, s4, s5, s6, penerimaAktif, aturPencarian };
+module.exports = { s1a, s1b, s2, s2Tambahan, s3, pembandingS3, s4, s5, s6, penerimaAktif, aturPencarian };

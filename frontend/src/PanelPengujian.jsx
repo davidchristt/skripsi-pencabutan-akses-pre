@@ -108,7 +108,7 @@ export default function PanelPengujian({ ambil }) {
 
   return (
     <div>
-      <p>Memerankan Dokter yang izinnya telah dicabut. Varian 1 saja; Varian 2 dan 3 menyusul pada Tahap 5.</p>
+      <p>Memerankan Dokter yang izinnya telah dicabut. Varian 1 (ECIES kunci statis): versi baru memakai kunci lama.</p>
       <button id="uji-s1a" onClick={s1a}>S1a — berkas sudah didekripsi sebelum pencabutan</button>
       <button id="uji-s1b" onClick={s1b}>S1b — bahan disimpan, dibuka sesudah pencabutan</button>
       <button id="uji-s2" onClick={s2}>S2 — versi baru dari berkas lama</button>

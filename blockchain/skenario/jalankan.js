@@ -1,4 +1,4 @@
-// Titik masuk skrip skenario (Tahap 3 dan 4). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6), S3 (3.7), S5 dan S6 (3.8).
+// Titik masuk skrip skenario (Tahap 3, 4, dan 6). Persiapan alur, lalu S1a dan S1b (3.4), S2 (3.5), S4 (3.6), S3 (3.7), S5 dan S6 (3.8).
 // Jalankan dari folder blockchain, simpul IPFS menyala:  npx hardhat run skenario/jalankan.js
 // Tanpa --network: jaringan Hardhat dalam proses, rantai baru setiap kali; simpul demonstrasi tidak tersentuh.
 // Dua mode. Tanpa JALAN_RESMI: mode pengembangan, CSV ke folder percobaan. Dengan JALAN_RESMI bernilai 1, 2, atau 3
@@ -6,11 +6,13 @@
 // Sepolia (4.6): npx hardhat run --network sepolia skenario/jalankan.js dengan JALAN_RESMI=1 saja. Hanya persiapan
 // alur, S1a, S1b, S2, dan pembanding S2 (K25); biaya, pembatalan, jalan ulang, dan batas keras menurut K31 versi 37.
 // Varian dipilih dengan VARIAN (di cmd: set VARIAN=2; kosongkan dengan set VARIAN=); tanpa VARIAN: Varian 1.
-// Varian 2 sementara hanya jalan pengembangan (langkah 5.8); jalan resmi dan Sepolia hanya Varian 1.
-// Varian 3 (D5, pilihan O dan Q Tahap 5): hanya jalan pengembangan dengan --network localhost (simpul npx hardhat node),
-// karena proxy Python tidak dapat menjangkau jaringan Hardhat dalam proses (K34 keempat). Adaptornya memasang kontrak
-// baru dan menyalakan proxy khusus jalan itu, lalu mematikannya di akhir. Di localhost jalan resmi ditolak untuk semua
-// varian, karena simpul itu dipakai juga antarmuka dan jalan resminya belum ditetapkan.
+// Jalan resmi lokal (K38 keempat): Varian 1 dan 2 di jaringan dalam proses; Varian 3 dengan --network localhost (simpul
+// npx hardhat node), karena proxy Python tidak dapat menjangkau jaringan Hardhat dalam proses (K34 keempat), dan dimulai
+// dari simpul baru agar alamat kontrak sama antarjalan (K38 tambahan versi 49). Jalan resmi Varian 1 dan 2 di localhost
+// tetap ditolak (pilihan Q Tahap 5). Adaptor Varian 3 memasang kontrak baru dan menyalakan proxy khusus jalan itu, lalu
+// mematikannya di akhir. Setiap baris CSV yang ditulis di localhost diberi simpul=localhost (K38 tambahan versi 49).
+// Sepolia Varian 2 dan 3 ditolak sampai parameter Tahap 6 per varian dan per mode disahkan chat utama (K38 tambahan
+// versi 49); modul 4.6 (sepolia46.js) hanya untuk Varian 1 dan tidak diubah.
 const fs = require("fs");
 const path = require("path");
 const util = require("util");
@@ -35,7 +37,10 @@ const FOLDER_PENGEMBANGAN = path.join(__dirname, "../../../percobaan/tahap3-sken
 const FOLDER_KERJA_RESMI = path.join(__dirname, "../../../percobaan/tahap4-skenario");
 // Jalur yang menentukan hasil jalan; jalan resmi ditolak bila ada perubahan belum di-commit di sini
 const JALUR_DIPERIKSA = ["blockchain/skenario", "blockchain/contracts", "blockchain/hardhat.config.js",
-  "blockchain/package.json", "blockchain/package-lock.json", "shared", "testdata/skenario"];
+  "blockchain/package.json", "blockchain/package-lock.json", "shared", "testdata/skenario",
+  // Varian 3: kode layanan yang berjalan selama jalan (K38 tambahan versi 49). Isi yang diabaikan Git (kfrag, kunci,
+  // lingkungan virtual) tidak ikut, karena git status tidak menelusuri jalur yang diabaikan
+  ...(adaptor.varian === "3" ? ["proxy", "klien-umbral"] : [])];
 
 // nomor dipakai sebagai nomor_pengulangan: 1 pada mode pengembangan, n pada jalan resmi ke-n
 function bacaMode() {
@@ -225,25 +230,38 @@ async function selesaiSepolia({ s, pencatat, jumlahBaris, tujuanCsv, tujuanLog, 
 async function main() {
   const mode = bacaMode();
   const sepolia = network.name === "sepolia";
+  const localhost = network.name === "localhost";
+  // Seluruh penjaga di bawah menolak sebelum transaksi atau berkas apa pun
   if (sepolia) {
     sensor = s46.buatSensor();
+    // Sepolia Varian 2 dan 3: hanya dengan parameter Tahap 6 per varian dan per mode yang disahkan chat utama
+    // (K38 tambahan versi 49); belum ada yang tersedia di skrip ini. Modul 4.6 hanya untuk Varian 1
+    if (adaptor.varian !== "1") {
+      throw new Error(`Varian ${adaptor.varian} di Sepolia ditolak: parameter Sepolia Tahap 6 untuk varian dan mode ini ` +
+        "belum tersedia atau belum disahkan chat utama (K38 tambahan versi 49)");
+    }
     // Satu jalan resmi di Sepolia (K26); tidak ada jalan pengembangan karena setiap transaksi berbiaya
     if (!(mode.resmi && mode.nomor === 1)) throw new Error("di Sepolia hanya jalan resmi 1 yang diizinkan (set JALAN_RESMI=1)");
   }
-  // Jalan resmi dan Sepolia selain Varian 1 belum dijadwalkan; ditolak sebelum transaksi atau berkas apa pun
-  if (adaptor.varian !== "1" && (mode.resmi || sepolia)) {
-    throw new Error(`Varian ${adaptor.varian}: saat ini hanya jalan pengembangan, tanpa JALAN_RESMI dan bukan di Sepolia`);
-  }
-  // Pilihan Q (Tahap 5): simpul localhost dipakai juga antarmuka; jalan resmi di sana belum ditetapkan untuk varian apa pun
-  if (network.name === "localhost" && mode.resmi) {
-    throw new Error("jalan resmi di localhost belum ditetapkan; di simpul ini hanya jalan pengembangan (kosongkan JALAN_RESMI)");
+  // Pilihan Q (Tahap 5), dipertahankan untuk Varian 1 dan 2 (K38 keempat): jalan resmi keduanya di jaringan dalam proses
+  if (localhost && mode.resmi && adaptor.varian !== "3") {
+    throw new Error(`jalan resmi Varian ${adaptor.varian} tidak di localhost; jalankan tanpa --network (jaringan Hardhat ` +
+      "dalam proses, K38 keempat), atau kosongkan JALAN_RESMI untuk jalan pengembangan");
   }
   // Varian 3 hanya di localhost: proxy Python tidak dapat menjangkau jaringan Hardhat dalam proses (K34 keempat)
-  if (adaptor.varian === "3" && network.name !== "localhost") {
+  if (adaptor.varian === "3" && !localhost) {
     throw new Error("Varian 3 hanya berjalan dengan --network localhost (simpul npx hardhat node), karena proxy tidak " +
       "dapat menjangkau jaringan Hardhat dalam proses (K34 keempat)");
   }
   const commit = mode.resmi ? periksaCommit() : null;
+  // Jalan resmi lokal Varian 3 dimulai dari simpul baru, agar alamat kontrak sama antarjalan (K38 tambahan versi 49)
+  if (mode.resmi && localhost) {
+    const blok = await ethers.provider.getBlockNumber();
+    if (blok !== 0) {
+      throw new Error(`jalan resmi lokal Varian 3 ditolak: simpul sudah di blok ${blok}; matikan npx hardhat node, ` +
+        "nyalakan ulang, lalu jalankan lagi tanpa transaksi lain (K38 tambahan versi 49)");
+    }
+  }
   const { buatPencatat } = await import("../../shared/instrumentasi.js"); // modul ES dari folder shared
   const jaringan = await kenaliJaringan(network, ethers.provider);
 
@@ -312,13 +330,17 @@ async function jalankanSkenario({ mode, jaringan, peran, s, buatPencatat, tujuan
 
   // M1 dan M8 bernilai keberhasilan serangan (K19 kelima). Skenario dekripsi (S1a, S1b, S2): satu baris M1 dan
   // satu baris M8. Skenario logika kontrak (S3–S5): hanya M8, satu baris per skenario.
+  // K38 tambahan versi 49: setiap baris yang ditulis di localhost diberi simpul=localhost, karena label jaringannya
+  // (hardhat-lokal) sama dengan jaringan dalam proses; penanda ini menandai simpul, bukan mode jalan
+  const tandaSimpul = network.name === "localhost" ? { simpul: "localhost" } : {};
   let jumlahBaris = 0;
   function catatHasil(hasil, ktk, kode = ["M1", "M8"]) {
     for (const h of hasil) {
       const nilai = h.berhasil ? "berhasil" : "gagal";
       log(`${h.skenario}: serangan ${h.berhasil ? "BERHASIL" : "GAGAL"} — ${h.rinci}`);
-      const catatan = h.id !== undefined ? { skenario: h.skenario, berkas: h.id, versi: h.versi + 1 }
-                                         : { skenario: h.skenario, percobaan: h.jumlahPercobaan, ...(h.lapisan ? { lapisan: h.lapisan } : {}) };
+      const catatan = h.id !== undefined ? { skenario: h.skenario, berkas: h.id, versi: h.versi + 1, ...tandaSimpul }
+                                         : { skenario: h.skenario, percobaan: h.jumlahPercobaan,
+                                             ...(h.lapisan ? { lapisan: h.lapisan } : {}), ...tandaSimpul };
       for (const kd of kode) {
         pencatat.catat({ kode: kd, nomor: mode.nomor, nilai, ukuranBerkas: h.ukuran, ...ktk, catatan });
         jumlahBaris++;

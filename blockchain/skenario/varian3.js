@@ -6,8 +6,8 @@
 // klien-umbral atas nama penyerang sesudah pencabutan diperiksa lebih dahulu; pemiliknya wajib alamat penyerang sendiri.
 // Bahan yang diterima penerima selama berizin (cfrag, kunci AES) tidak ada di rantai, sehingga dicatat adaptor di
 // memori (bahanDiterima) sebagai bahan yang sah dipegang penyerang (Catatan Keputusan bagian 2).
-// Hanya jalan pengembangan dengan --network localhost (pilihan O dan Q Tahap 5): pasang() memasang kontrak baru dan
-// menyalakan proxy khusus jalan itu; tutup() mematikannya. Logika ditulis memakai modul shared, tanpa frontend.
+// Berjalan dengan --network localhost (pilihan O Tahap 5; jalan resmi lokal sejak K38 keempat): pasang() memasang
+// kontrak baru dan menyalakan proxy khusus jalan itu; tutup() mematikannya. Logika ditulis memakai modul shared, tanpa frontend.
 const { ethers, artifacts } = require("hardhat");
 const L = require("./layananVarian3");
 
@@ -109,9 +109,11 @@ module.exports = {
   uraianBungkus: () => `bahan kunci ${PANJANG_BAHAN} bita untuk pasien saja; penerima memperoleh cfrag lewat proxy`,
   uraianBahan: (b) => `CID, capsule ${bita(b.capsule)} bita, dan cfrag ${bita(b.cfrag)} bita dari proxy`,
   uraianPencabutan: "kfrag Dokter dihapus proxy, diperiksa dari jumlah kfrag; data tidak dienkripsi ulang",
-  // S4 (pilihan U): berikanIzin Varian 3 tidak membawa daftar berkas; log menulis argumen yang sebenarnya dikirim
+  // S4 (pilihan U): berikanIzin Varian 3 tidak membawa daftar berkas; log menulis argumen yang sebenarnya dikirim.
+  // K38 kedua: karena itu setiap pemanggil dicoba sekali, sehingga CSV menulis percobaan=3
+  s4SatuPerPemanggil: true,
   catatanS4: "S4 Varian 3: berikanIzin(penerima, hakTulis) tidak membawa daftar berkas, sehingga percobaan dengan daftar " +
-    "berkas pasien dan dengan daftar kosong mengirim panggilan yang sama",
+    "berkas pasien dan dengan daftar kosong adalah panggilan yang sama; setiap pemanggil dicoba sekali (K38 kedua)",
   argumenS4: () => "hakTulis=false",
   aturLog(f) {
     catat = f;

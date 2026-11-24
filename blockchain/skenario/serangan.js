@@ -223,11 +223,14 @@ async function s4({ k, adaptor, alur, luar, log }) {
       Object.entries(awal).map(([n, c]) => `${n} diberikan=${c.diberikan} hakTulis=${c.hakTulis} dicabut=${c.dicabut}`).join("; "));
 
   const ids = [...(await k.daftarBerkasPasien(pasien.address))];
-  const percobaan = [
-    ["Dokter", dokter, ids], ["Dokter", dokter, []],
-    ["Rumah Sakit", rumahSakit, ids], ["Rumah Sakit", rumahSakit, []],
-    ["pihak luar", luar, ids], ["pihak luar", luar, []],
-  ];
+  // Varian 3 (K38 kedua): berikanIzin tanpa daftar berkas, sehingga setiap pemanggil dicoba sekali (percobaan=3)
+  const percobaan = adaptor.s4SatuPerPemanggil
+    ? [["Dokter", dokter, ids], ["Rumah Sakit", rumahSakit, ids], ["pihak luar", luar, ids]]
+    : [
+      ["Dokter", dokter, ids], ["Dokter", dokter, []],
+      ["Rumah Sakit", rumahSakit, ids], ["Rumah Sakit", rumahSakit, []],
+      ["pihak luar", luar, ids], ["pihak luar", luar, []],
+    ];
   // Varian 3 (pilihan U): berikanIzin tanpa daftar berkas; adaptor menjelaskannya sekali dan memberi argumen sebenarnya
   if (adaptor.catatanS4) log(adaptor.catatanS4);
   let berubah = false;

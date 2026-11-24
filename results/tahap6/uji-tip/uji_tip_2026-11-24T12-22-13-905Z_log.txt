@@ -1,0 +1,55 @@
+=== Uji tip dan gerbang P6 Sepolia, langkah (2) Tahap 6 — 2026-11-24T12:22:21.444Z ===
+commit b61f1da369bf568a59c322694afe8c7398c376c9; Account 1 0xE949b…; saldo awal 117471409295627599 wei; blok 12202558; batas gas blok 200000000; base fee 0.000000018 gwei
+uji tip: tingkat 0.003, 0.001, 0.0003, 0.0001 gwei; 3 kiriman per tingkat; maxFeePerGas 10 x tip; batas gas 21000; lulus <= 2 blok. P6: batas gas 70000000 pada tip terpilih. Batas keras 0.0005 SepoliaETH; batas tunda 10 menit
+riwayat 20 blok (12202539–12202558), 0 blok kosong tidak dihitung: tip persentil 10/50/90 (median antar-blok) = 0.000000002 / 0.999999982 / 0.999999982 gwei; tip persentil 50 per blok berkisar 0.05–0.999999982 gwei; base fee berkisar 0.000000018–0.000000019 gwei
+--- uji tip 0.003 gwei, maxFeePerGas 0.03 gwei ---
+transaksi 1 dikirim: Pasien kiriman-uji-tip hash=0x5edce7b26b5a2d1a26ed5e7bb1ecd0610b643eea81c176053df2af52ecec4900 nonce 43 blok kirim 12202558 tip 0.003 gwei batas 0.03 gwei batas gas 21000
+transaksi 1 masuk: Pasien kiriman-uji-tip hash=0x5edce7b26b5a2d1a26ed5e7bb1ecd0610b643eea81c176053df2af52ecec4900 blok 12202559 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.003000018 gwei; gas 12000; biaya 0.000000036000216; terpakai langkah (2) 0.000000036000216 dari 0.0005 SepoliaETH
+transaksi 2 dikirim: Pasien kiriman-uji-tip hash=0x012ba36ae5099fe31a4c103c42bea26fae6631acb652ba96cff89d60f4d8c17f nonce 44 blok kirim 12202559 tip 0.003 gwei batas 0.03 gwei batas gas 21000
+transaksi 2 masuk: Pasien kiriman-uji-tip hash=0x012ba36ae5099fe31a4c103c42bea26fae6631acb652ba96cff89d60f4d8c17f blok 12202560 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.003000018 gwei; gas 12000; biaya 0.000000036000216; terpakai langkah (2) 0.000000072000432 dari 0.0005 SepoliaETH
+transaksi 3 dikirim: Pasien kiriman-uji-tip hash=0x314c62fca0309d1109397d28da26e91b4f1018f89f75fff725ef09523a2d6b2b nonce 45 blok kirim 12202560 tip 0.003 gwei batas 0.03 gwei batas gas 21000
+transaksi 3 masuk: Pasien kiriman-uji-tip hash=0x314c62fca0309d1109397d28da26e91b4f1018f89f75fff725ef09523a2d6b2b blok 12202561 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.003000018 gwei; gas 12000; biaya 0.000000036000216; terpakai langkah (2) 0.000000108000648 dari 0.0005 SepoliaETH
+tingkat 0.003 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+--- uji tip 0.001 gwei, maxFeePerGas 0.01 gwei ---
+transaksi 4 dikirim: Pasien kiriman-uji-tip hash=0x050636f10ef6914c1aae066c5d774555a8398832ef6095a7ca071a0a1d642a4b nonce 46 blok kirim 12202561 tip 0.001 gwei batas 0.01 gwei batas gas 21000
+transaksi 4 masuk: Pasien kiriman-uji-tip hash=0x050636f10ef6914c1aae066c5d774555a8398832ef6095a7ca071a0a1d642a4b blok 12202562 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.001000018 gwei; gas 12000; biaya 0.000000012000216; terpakai langkah (2) 0.000000120000864 dari 0.0005 SepoliaETH
+transaksi 5 dikirim: Pasien kiriman-uji-tip hash=0x75090db769b5b74be0281c61c438b1ee39b6f251edaa083f3e7b8f6c92a69cc2 nonce 47 blok kirim 12202562 tip 0.001 gwei batas 0.01 gwei batas gas 21000
+transaksi 5 masuk: Pasien kiriman-uji-tip hash=0x75090db769b5b74be0281c61c438b1ee39b6f251edaa083f3e7b8f6c92a69cc2 blok 12202563 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.001000018 gwei; gas 12000; biaya 0.000000012000216; terpakai langkah (2) 0.00000013200108 dari 0.0005 SepoliaETH
+transaksi 6 dikirim: Pasien kiriman-uji-tip hash=0xc638e61e2f930ca155dc06bb2d218d0c222ae5cbbdae15603465dab58880cc8e nonce 48 blok kirim 12202563 tip 0.001 gwei batas 0.01 gwei batas gas 21000
+transaksi 6 masuk: Pasien kiriman-uji-tip hash=0xc638e61e2f930ca155dc06bb2d218d0c222ae5cbbdae15603465dab58880cc8e blok 12202564 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.001000018 gwei; gas 12000; biaya 0.000000012000216; terpakai langkah (2) 0.000000144001296 dari 0.0005 SepoliaETH
+tingkat 0.001 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+--- uji tip 0.0003 gwei, maxFeePerGas 0.003 gwei ---
+transaksi 7 dikirim: Pasien kiriman-uji-tip hash=0x606d57a3af3a16b8b8de6fa4e61005348d4249c5ca030d34da0a775aa741fb10 nonce 49 blok kirim 12202564 tip 0.0003 gwei batas 0.003 gwei batas gas 21000
+transaksi 7 masuk: Pasien kiriman-uji-tip hash=0x606d57a3af3a16b8b8de6fa4e61005348d4249c5ca030d34da0a775aa741fb10 blok 12202565 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 12000; biaya 0.000000003600216; terpakai langkah (2) 0.000000147601512 dari 0.0005 SepoliaETH
+transaksi 8 dikirim: Pasien kiriman-uji-tip hash=0x0ffb8a55f05bd3cff31eb4fed59942e4e5c9b64746bf9a848e00b29cbbb2f5f7 nonce 50 blok kirim 12202565 tip 0.0003 gwei batas 0.003 gwei batas gas 21000
+transaksi 8 masuk: Pasien kiriman-uji-tip hash=0x0ffb8a55f05bd3cff31eb4fed59942e4e5c9b64746bf9a848e00b29cbbb2f5f7 blok 12202566 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 12000; biaya 0.000000003600216; terpakai langkah (2) 0.000000151201728 dari 0.0005 SepoliaETH
+transaksi 9 dikirim: Pasien kiriman-uji-tip hash=0x2833a37c4613564c521b1804198e6f23f77d2899030a5e742d14fd363a984f65 nonce 51 blok kirim 12202566 tip 0.0003 gwei batas 0.003 gwei batas gas 21000
+transaksi 9 masuk: Pasien kiriman-uji-tip hash=0x2833a37c4613564c521b1804198e6f23f77d2899030a5e742d14fd363a984f65 blok 12202567 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 12000; biaya 0.000000003600216; terpakai langkah (2) 0.000000154801944 dari 0.0005 SepoliaETH
+tingkat 0.0003 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+--- uji tip 0.0001 gwei, maxFeePerGas 0.001 gwei ---
+transaksi 10 dikirim: Pasien kiriman-uji-tip hash=0xd90885e0992ad78b550d24b6cbd0f020f87f43d2a4dfd90bbe081b386e4747a1 nonce 52 blok kirim 12202567 tip 0.0001 gwei batas 0.001 gwei batas gas 21000
+transaksi 10 masuk: Pasien kiriman-uji-tip hash=0xd90885e0992ad78b550d24b6cbd0f020f87f43d2a4dfd90bbe081b386e4747a1 blok 12202568 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000100018 gwei; gas 12000; biaya 0.000000001200216; terpakai langkah (2) 0.00000015600216 dari 0.0005 SepoliaETH
+transaksi 11 dikirim: Pasien kiriman-uji-tip hash=0x03c367c04e8fb3f7daa9aab892f82519488b3fe2d6c4ccffd42b393a15473864 nonce 53 blok kirim 12202568 tip 0.0001 gwei batas 0.001 gwei batas gas 21000
+transaksi 11 masuk: Pasien kiriman-uji-tip hash=0x03c367c04e8fb3f7daa9aab892f82519488b3fe2d6c4ccffd42b393a15473864 blok 12202569 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000100018 gwei; gas 12000; biaya 0.000000001200216; terpakai langkah (2) 0.000000157202376 dari 0.0005 SepoliaETH
+transaksi 12 dikirim: Pasien kiriman-uji-tip hash=0xf4068d6e280e11e82c44ef66308b6e9845671b4d160ecfc95305e8dea52a753d nonce 54 blok kirim 12202569 tip 0.0001 gwei batas 0.001 gwei batas gas 21000
+transaksi 12 masuk: Pasien kiriman-uji-tip hash=0xf4068d6e280e11e82c44ef66308b6e9845671b4d160ecfc95305e8dea52a753d blok 12202570 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000100018 gwei; gas 12000; biaya 0.000000001200216; terpakai langkah (2) 0.000000158402592 dari 0.0005 SepoliaETH
+tingkat 0.0001 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+tip terpilih (K39 nomor 7): 0.0003 gwei
+--- gerbang P6: tip 0.0003 gwei, maxFeePerGas 0.003 gwei, batas gas 70000000 ---
+transaksi 13 dikirim: Pasien kiriman-p6 hash=0x5ba5472199ce5e76e450c2bc41b1b344acc0b5323e3849fc180e8881bd82dfa7 nonce 55 blok kirim 12202570 tip 0.0003 gwei batas 0.003 gwei batas gas 70000000
+transaksi 13 masuk: Pasien kiriman-p6 hash=0x5ba5472199ce5e76e450c2bc41b1b344acc0b5323e3849fc180e8881bd82dfa7 blok 12202571 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 12000; biaya 0.000000003600216; terpakai langkah (2) 0.000000162002808 dari 0.000709937 SepoliaETH
+transaksi 14 dikirim: Pasien kiriman-p6 hash=0x88c1ef67f721cd7632b183d3dc9e2bd633f5f1c62368cfa9bd67b4487a673c0e nonce 56 blok kirim 12202571 tip 0.0003 gwei batas 0.003 gwei batas gas 70000000
+transaksi 14 masuk: Pasien kiriman-p6 hash=0x88c1ef67f721cd7632b183d3dc9e2bd633f5f1c62368cfa9bd67b4487a673c0e blok 12202572 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 12000; biaya 0.000000003600216; terpakai langkah (2) 0.000000165603024 dari 0.000709937 SepoliaETH
+transaksi 15 dikirim: Pasien kiriman-p6 hash=0x182af96c6478db924fe0abf40d2d2e3a4c770789f0254f09787f0b0af9ba31e6 nonce 57 blok kirim 12202572 tip 0.0003 gwei batas 0.003 gwei batas gas 70000000
+transaksi 15 masuk: Pasien kiriman-p6 hash=0x182af96c6478db924fe0abf40d2d2e3a4c770789f0254f09787f0b0af9ba31e6 blok 12202573 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 12000; biaya 0.000000003600216; terpakai langkah (2) 0.00000016920324 dari 0.000709937 SepoliaETH
+P6 0.0003 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+=== ringkasan ===
+tingkat 0.003 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+tingkat 0.001 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+tingkat 0.0003 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+tingkat 0.0001 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+tip terpilih (K39 nomor 7): 0.0003 gwei; maxFeePerGas 0.003 gwei
+gerbang P6 0.0003 gwei: LULUS (3 dari 3 masuk <= 2 blok; selisih blok 1, 1, 1; gas terpakai 12000)
+P6 LULUS: batas gas di atas 2^24 diterima dan masuk <= 2 blok
+terpakai 169203240000 wei (0.00000016920324 SepoliaETH) dari batas 0.0005; saldo akhir 117471240092387599 wei; selisih saldo 169203240000 wei
+berkas: results\tahap6\uji-tip\uji_tip_2026-11-24T12-22-13-905Z_log.txt; results\tahap6\uji-tip\uji_tip_2026-11-24T12-22-13-905Z_transaksi.csv

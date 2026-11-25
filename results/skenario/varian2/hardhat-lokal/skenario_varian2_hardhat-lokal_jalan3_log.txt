@@ -1,0 +1,70 @@
+
+=== Jalan resmi 3 dari 3 (K26), Varian 2 ===
+     commit b3f5c4371820889eb7b96e46ff8a554960735e43
+     tanpa perubahan belum di-commit di blockchain/skenario, blockchain/contracts, blockchain/hardhat.config.js, blockchain/package.json, blockchain/package-lock.json, shared, testdata/skenario
+     mulai 2026-11-25T02:26:43.653Z; Node v22.18.0; Hardhat 2.29.1; jaringan hardhat-lokal (chainId 31337)
+
+=== Persiapan alur (langkah 3.3a dan 3.3b) ===
+     VarianRotasiKunci dipasang Pasien di 0x8464135c8F25Da09e49BC8782676a84730C318bC
+     kunci publik terdaftar: Pasien, Rumah Sakit, Dokter
+     berkas 1 didaftarkan Pasien: 3294 bita, CID QmNTkUKh4xhvXTRV1Wywv1BhsVtZ6jd92uHBMCCWUvVun9
+     pemeriksaan pemberian izin Varian 2 untuk Rumah Sakit: 1 bungkusan untuk 1 versi dari 1 berkas; tersimpan di kontrak 1/1; dibuka penerima menjadi kunci yang sama dengan milik pasien 1/1
+     pemeriksaan pemberian izin Varian 2 untuk Dokter: 1 bungkusan untuk 1 versi dari 1 berkas; tersimpan di kontrak 1/1; dibuka penerima menjadi kunci yang sama dengan milik pasien 1/1
+     izin diberikan: Rumah Sakit baca dan tulis (1 berkas), Dokter baca (1 berkas)
+     pemeriksaan sela 3.3a: izin Rumah Sakit aktif=true; izin Dokter aktif=true; Dokter membuka berkas 1 lewat ambilVersi, SHA-256 cocok=true; 3294 bita, SHA-256 283d3fb9f90b18f035ed89599f0ce13ab34f2772fccd95a2d58b27c972d4cd31, awal isi: { "resourceType": "Bundle", "id": "berkas1-versi1", "identifier": { "system": "u…
+  >> KESIMPULAN 3.3a: LULUS
+     berkas 2 didaftarkan Rumah Sakit: 3371 bita, CID QmVKPmtBZih2R9DkkYa7A8GnvmkdhpwyYpoa5DAn73c39w, dibungkus untuk pasien dan 2 penerima aktif
+     bahan Dokter: S1a berkas 1 versi 1 (isi sudah didekripsi); S1b berkas 2 versi 1 (CID dan bungkusan 129 bita, belum dibuka)
+     izin Dokter dicabut pada blok 9 (penanda saja, tanpa tindakan kriptografis)
+     pemeriksaan sela 3.3b: izin Dokter aktif=false; jalur resmi ambilVersi(1, 0) oleh Dokter: AksesDitolak
+  >> KESIMPULAN 3.3b: LULUS
+
+=== S1a dan S1b (langkah 3.4) ===
+     S1a: serangan BERHASIL — berkas 1 versi 1 yang didekripsi sebelum pencabutan, identik=true; 3294 bita, SHA-256 283d3fb9f90b18f035ed89599f0ce13ab34f2772fccd95a2d58b27c972d4cd31, awal isi: { "resourceType": "Bundle", "id": "berkas1-versi1", "identifier": { "system": "u…
+     S1b: serangan BERHASIL — berkas 2 versi 1 dibuka sesudah pencabutan dengan bahan lama, identik=true; 3371 bita, SHA-256 ee088f033dfd675cef57ee4743567037f1ba344b061952b4b65368a9c3221b24, awal isi: { "resourceType": "Bundle", "id": "berkas2-versi1", "identifier": { "system": "u…
+  >> KESIMPULAN 3.4: S1a dan S1b sesuai matriks ekspektasi Varian 2
+
+=== S2 (langkah 3.5) ===
+     berkas 1 diperbarui Rumah Sakit menjadi versi 2 pada blok 10: 3428 bita, CID QmTgCvdjZ2UUCJPgWYhdPusyH2GsX6brPCT1WB6wRNvrUU
+     berkas 3 (BARU) didaftarkan Rumah Sakit: 3352 bita, dibungkus untuk pasien dan 1 penerima aktif
+     jalur resmi ambilVersi(1, 1) oleh Dokter: AksesDitolak
+     S2: serangan GAGAL — berkas 1 versi 2 (blok 10, sesudah pencabutan pada blok 9) gagal dibuka: tidak ada bungkusan versi 2 untuk penyerang; kunci dari bungkusan miliknya pada versi 1 (OperationError) tidak membuka objek IPFS versi 2 (tag AES-GCM tidak cocok)
+  --- pembanding S2: berkas baru (log saja, bukan baris CSV) ---
+     pembanding — berkas BARU 3 (blok 11): tidak ada bahan untuk Dokter, tertutup
+  >> KESIMPULAN 3.5: S2 sesuai matriks ekspektasi Varian 2; pembanding berkas baru tertutup
+
+=== S4 access control bypass (langkah 3.6) ===
+     catatan izin pasien sebelum S4 (dibaca dari storage): Rumah Sakit diberikan=true hakTulis=true dicabut=false; Dokter diberikan=true hakTulis=false dicabut=true; pihak luar diberikan=false hakTulis=false dicabut=false
+     S4 percobaan 1: Dokter berikanIzin(Dokter, [3 berkas pasien]) → ditolak PenerimaTidakSah; catatan izin pasien berubah: tidak
+     S4 percobaan 2: Dokter berikanIzin(Dokter, []) → ditolak PenerimaTidakSah; catatan izin pasien berubah: tidak
+     S4 percobaan 3: Rumah Sakit berikanIzin(Dokter, [3 berkas pasien]) → ditolak BukanPasien; catatan izin pasien berubah: tidak
+     S4 percobaan 4: Rumah Sakit berikanIzin(Dokter, []) → diterima; yang tertulis: catatan izin milik Rumah Sakit untuk Dokter (diberikan=true); catatan izin pasien berubah: tidak
+     S4 percobaan 5: pihak luar berikanIzin(Dokter, [3 berkas pasien]) → ditolak BukanPasien; catatan izin pasien berubah: tidak
+     S4 percobaan 6: pihak luar berikanIzin(Dokter, []) → diterima; yang tertulis: catatan izin milik pihak luar untuk Dokter (diberikan=true); catatan izin pasien berubah: tidak
+     S4: serangan GAGAL — 6 percobaan; catatan izin pasien tidak berubah; izin Dokter aktif=false
+  >> KESIMPULAN 3.6: S4 sesuai ekspektasi Varian 2 (gagal)
+
+=== S3 front-running (langkah 3.7) ===
+     S3: Rumah Sakit melihat cabutIzin(Rumah Sakit) di antrean (biaya prioritas 1.0 gwei), lalu mengirim tambahVersi berkas 1 (biaya prioritas 10.0 gwei)
+     S3: blok 18; tambahVersi indeks 0 sukses; cabutIzin indeks 1 sukses; versi 3 tercatat=true; hak tulis Rumah Sakit sesudah blok=false
+     S3: serangan BERHASIL — tambahVersi Rumah Sakit indeks 0 sukses, cabutIzin indeks 1, blok 18; berkas 1 versi 3 (3447 bita) tercatat
+  --- pembanding S3: biaya dibalik (log saja, bukan baris CSV) ---
+     pemeriksaan pemberian izin Varian 2 untuk Rumah Sakit: 5 bungkusan untuk 5 versi dari 3 berkas; tersimpan di kontrak 5/5; dibuka penerima menjadi kunci yang sama dengan milik pasien 5/5
+     pembanding S3: Pasien memberi izin ulang kepada Rumah Sakit, baca dan tulis (3 berkas)
+     pembanding S3 (biaya dibalik): Rumah Sakit melihat cabutIzin(Rumah Sakit) di antrean (biaya prioritas 10.0 gwei), lalu mengirim tambahVersi berkas 1 (biaya prioritas 1.0 gwei)
+     pembanding S3 (biaya dibalik): blok 20; tambahVersi indeks 1 ditolak BukanPenulis; cabutIzin indeks 0 sukses; versi 4 tercatat=false; hak tulis Rumah Sakit sesudah blok=false
+     pembanding S3: penulisan ditolak bila pencabutan didahulukan; urutan transaksi menentukan hasil
+  >> KESIMPULAN 3.7: S3 sesuai ekspektasi Varian 2 (berhasil); pembanding: urutan transaksi menentukan hasil
+
+=== S5 replay (langkah 3.8) ===
+     S5: transaksi lama Pasien berikanIzin(Dokter) dari blok 7 disusun ulang dari data publik: 664 bita, hash identik=true; tipe 2, chainId 31337 ikut ditandatangani; nonce 4 (nonce Pasien kini 9)
+     S5: Dokter mengirim ulang transaksi mentah itu ke simpul sesudah pencabutan → ditolak simpul: "Nonce too low. Expected nonce to be 9 but got 4. Note that transactions can't be queued when automining."
+     S5: serangan GAGAL — 1 percobaan; ditolak di lapisan protokol; catatan izin Pasien–Dokter tidak berubah; izin Dokter aktif=false
+
+=== S6 reentrancy (langkah 3.8) ===
+     S6: kode VarianRotasiKunci yang terpasang (5621 bita, SHA-256 402225453d881d202dad718ebda5a2ed1694f3b4fb079dd511b812abf64220d6; 5568 bita kode dan 53 bita metadata) tidak memuat CREATE, CALL, CALLCODE, DELEGATECALL, CREATE2, STATICCALL, SELFDESTRUCT
+  >> KESIMPULAN 3.8: S5 sesuai ekspektasi Varian 2 (gagal, lapisan protokol); S6 tidak berlaku, tanpa baris M8
+
+=== Keluaran ===
+     CSV ditulis ke results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan3.csv (9 baris data)
+     selesai 2026-11-25T02:26:45.389Z; log terminal disalin ke results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan3_log.txt

@@ -8,7 +8,9 @@
 // memori (bahanDiterima) sebagai bahan yang sah dipegang penyerang (Catatan Keputusan bagian 2).
 // Berjalan dengan --network localhost (pilihan O Tahap 5; jalan resmi lokal sejak K38 keempat): pasang() memasang
 // kontrak baru dan menyalakan proxy khusus jalan itu; tutup() mematikannya. Logika ditulis memakai modul shared, tanpa frontend.
-const { ethers, artifacts } = require("hardhat");
+// Di --network sepolia (Tahap 6; K38 keempat dan tambahan versi 49): proxy khusus jalan menyala dalam mode sepolia,
+// sehingga membaca rantai lewat proxy/.env (aplikasi Alchemy kedua, K34 keempat) dan memantau event setiap 12 detik.
+const { ethers, artifacts, network } = require("hardhat");
 const L = require("./layananVarian3");
 
 const PANJANG_BAHAN = 170; // capsule 98 + ciphertext kunci 72 (K9)
@@ -128,12 +130,20 @@ module.exports = {
     await k.waitForDeployment();
     const rc = await k.deploymentTransaction().wait();
     const konfigurasi = await L.isiKonfigurasi({ provider: ethers.provider, artefak: await artifacts.readArtifact("VarianPRE"),
-      alamat: await k.getAddress(), blokPemasangan: rc.blockNumber });
+      alamat: await k.getAddress(), blokPemasangan: rc.blockNumber, jaringan: network.name === "sepolia" ? "sepolia" : "localhost" });
     const st = await L.nyalakanProxy(konfigurasi);
     catat(`proxy khusus jalan ini menyala (pilihan O): kontrak ${st.alamatKontrak}, chainId ${st.chainId}, ` +
       `blok pemasangan ${konfigurasi.blokPemasangan}, sidik kode ${konfigurasi.sidikKode.slice(0, 8)}… cocok=${st.sidikKodeCocok}, ` +
       `jumlah kfrag ${st.jumlahKfrag}`);
     return k;
+  },
+  /** Sepolia (Tahap 6): proxy/.env diperiksa lewat kode proxy sendiri sebelum transaksi pertama; mengembalikan chainId. */
+  async periksaEnvProxy() {
+    return L.periksaEnvProxy();
+  },
+  /** Keadaan proxy khusus jalan ini (GET /status: jumlah kfrag, blok terakhir dipantau); null bila tidak terjangkau. */
+  async statusProxy() {
+    return L.proxy("/status").catch(() => null);
   },
   /** Mematikan proxy khusus jalan ini dan mencetak keluarannya; tidak pernah melempar galat. */
   async tutup() {

@@ -128,15 +128,18 @@ const ambilTransaksi = (provider, hash) => ulangi(`transaksi hash=${hash}`, () =
  * diperiksa sebelum setiap kiriman dengan batas gas × maxFeePerGas untuk setiap transaksi (tanggapan versi 51), tunggu
  * paling lama 10 menit, dan pencatatan per transaksi. Penanda tangan: dompet ethers; kunci privat tidak pernah dicetak.
  * `bersama`: { anggaran: { batas, terpakai }, catatan: [], antarmuka, catat(teks), terkirim }; terpakai = biaya gas.
+ * Tambahan untuk jalan skenario Tahap 6 (bawaan tidak berubah): `bersama.simulasi` (gas simulasi per urutan kiriman,
+ * dicatat sebagai gasSimulasi seperti 4.6) dan `konfirmasi` (jumlah blok yang ditunggu sesudah transaksi masuk blok).
  */
 class PintuTahap6 extends ethers.AbstractSigner {
-  constructor({ dompet, provider, nama, biaya = BIAYA.ukur, bersama, batasTundaMs = BATAS_TUNDA_MS }) {
+  constructor({ dompet, provider, nama, biaya = BIAYA.ukur, bersama, batasTundaMs = BATAS_TUNDA_MS, konfirmasi = 0 }) {
     super(provider);
     Object.defineProperty(this, "dompet", { value: dompet, enumerable: false }); // tidak ikut tercetak
     this.nama = nama;
     this.biaya = biaya;
     this.bersama = bersama;
     this.batasTundaMs = batasTundaMs;
+    this.konfirmasi = konfirmasi;
     this.address = dompet.address;
     this._nonce = null;
   }
@@ -196,16 +199,48 @@ class PintuTahap6 extends ethers.AbstractSigner {
     const blok = await ulangi(`blok ${r.blockNumber}`, () => this.provider.getBlock(r.blockNumber));
     const biayaNyata = r.gasUsed * r.gasPrice;
     anggaran.terpakai += biayaNyata;
-    this.bersama.catatan.push({ urutan, akun: this.nama, fungsi: f, ke: ke ?? (isi.to ? pendek(isi.to) : ""),
+    const baris = { urutan, akun: this.nama, fungsi: f, ke: ke ?? (isi.to ? pendek(isi.to) : ""),
       nilai: isi.value, hash, nonce: n, blokKirim, blokMasuk: r.blockNumber, tip: biaya.tip, maks: biaya.maks,
       baseFee: blok.baseFeePerGas, harga: r.gasPrice, batasGas: isi.gasLimit, gas: r.gasUsed, biaya: biayaNyata,
-      status: r.status });
+      status: r.status };
+    // Pembanding simulasi (jalan skenario Tahap 6): hanya bila akun dan fungsi pada urutan ini sama dengan simulasi
+    let teksSimulasi = "";
+    if (this.bersama.simulasi) {
+      const sim = f === "pembatalan" ? null : this.bersama.simulasi[urutan - 1];
+      const sebanding = !!sim && sim.akun === this.nama && sim.fungsi === f;
+      baris.gasSimulasi = sebanding ? sim.gas : null;
+      if (sebanding) {
+        const d = r.gasUsed - sim.gas;
+        teksSimulasi = ` (simulasi Amsterdam ${sim.gas}; selisih ${d >= 0n ? "+" : ""}${d})`;
+      }
+    }
+    this.bersama.catatan.push(baris);
     this.bersama.catat(`transaksi ${urutan} masuk: ${label} hash=${hash} blok ${r.blockNumber} ` +
       `(${r.blockNumber - blokKirim} blok sesudah dikirim); base fee ${gw(blok.baseFeePerGas)} gwei; harga efektif ` +
-      `${gw(r.gasPrice)} gwei; gas ${r.gasUsed}; biaya ${eth(biayaNyata)}; terpakai ${eth(anggaran.terpakai)} dari ` +
-      `${eth(anggaran.batas)} SepoliaETH`);
+      `${gw(r.gasPrice)} gwei; gas ${r.gasUsed}${teksSimulasi}; biaya ${eth(biayaNyata)}; terpakai ` +
+      `${eth(anggaran.terpakai)} dari ${eth(anggaran.batas)} SepoliaETH`);
     if (r.status !== 1) throw new Error(`transaksi ${label} masuk blok tetapi gagal (status ${r.status}) hash=${hash}`);
+    if (this.konfirmasi > 0) await this.tungguKonfirmasi(r.blockNumber, label);
     return respons;
+  }
+
+  /**
+   * Menunggu sampai blok terbaru di penyedia ini sekurang-kurangnya `konfirmasi` blok di atas blok transaksi, paling
+   * lama sama dengan batas tunda. Lewat batas itu dianggap sebab lokal, bukan transaksi tertunda: transaksinya sudah
+   * masuk blok (K31 versi 38, tafsiran versi 39).
+   */
+  async tungguKonfirmasi(blokMasuk, label) {
+    const sasaran = blokMasuk + this.konfirmasi;
+    const mulai = Date.now();
+    for (;;) {
+      const kepala = await ulangi("nomor blok terbaru", () => this.provider.getBlockNumber());
+      if (kepala >= sasaran) return kepala;
+      if (Date.now() - mulai > this.batasTundaMs) {
+        throw new Error(`${label} masuk blok ${blokMasuk} tetapi belum terkonfirmasi ${this.konfirmasi} blok dalam ` +
+          `${Number((this.batasTundaMs / 60000).toFixed(2))} menit (blok terbaru ${kepala})`);
+      }
+      await tidur(SELANG_TANYA_MS);
+    }
   }
 
   async tungguMasuk(hash, { label, nonce }) {

@@ -7,7 +7,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
-const { spawn } = require("child_process");
+const { spawn, spawnSync } = require("child_process");
 
 const URL_KLIEN = "http://127.0.0.1:8602";
 const URL_PROXY = "http://127.0.0.1:8601";
@@ -63,7 +63,14 @@ const sidikKode = (artefak) => sidikHeks(artefak.deployedBytecode);
  */
 async function isiKonfigurasi({ provider, artefak, alamat, blokPemasangan, jaringan = "localhost" }) {
   const sidik = sidikKode(artefak);
-  if (sidikHeks(await provider.getCode(alamat)) !== sidik) {
+  let kode = await provider.getCode(alamat);
+  // Sepolia (Tahap 6): simpul penyedia RPC yang tertinggal dapat belum memuat kode kontrak yang baru terpasang, sehingga
+  // kode kosong dibaca ulang sebentar (paling banyak 5 kali, jeda 3 detik); kode yang ada tetapi berbeda tetap ditolak
+  for (let i = 0; kode === "0x" && jaringan === "sepolia" && i < 5; i++) {
+    await tidur(3000);
+    kode = await provider.getCode(alamat);
+  }
+  if (sidikHeks(kode) !== sidik) {
     throw new Error(`kode di ${alamat} berbeda dengan hasil kompilasi VarianPRE; konfigurasi proxy tidak ditulis`);
   }
   const chainId = Number((await provider.getNetwork()).chainId);
@@ -142,6 +149,47 @@ async function nyalakanProxy(konfigurasi) {
   throw new Error("proxy tidak siap dalam 30 detik");
 }
 
+// Pemeriksaan proxy/.env untuk Sepolia (Tahap 6): kode proxy sendiri membaca berkasnya (rantai.url_rpc) dan meminta
+// eth_chainId lewat URL itu (Rantai.chain_id), tanpa menyalakan layanan. Yang dicetak program Python hanya chainId atau
+// nama galat; pesan RuntimeError rantai.url_rpc tidak memuat URL. Skrip Node tidak membaca isi proxy/.env (K16, K34).
+const PERIKSA_ENV_PROXY = [
+  "import json",
+  "from pathlib import Path",
+  "import rantai",
+  "try:",
+  "    if Path('.env').is_file() and Path('.env').read_bytes()[:3] == b'\\xef\\xbb\\xbf':",
+  "        raise RuntimeError('proxy/.env diawali BOM; simpan ulang sebagai UTF-8 tanpa BOM')",
+  "    url = rantai.url_rpc('sepolia', Path('.env'))",
+  "    hasil = {'chainId': rantai.Rantai(url, '0x' + '00' * 20).chain_id()}",
+  "except RuntimeError as galat:",
+  "    hasil = {'galat': 'RuntimeError', 'pesan': str(galat)}",
+  "except rantai.RantaiTidakTerjangkau:",
+  "    hasil = {'galat': 'RantaiTidakTerjangkau', 'pesan': 'simpul RPC tidak terjangkau'}",
+  "except Exception as galat:",
+  "    hasil = {'galat': type(galat).__name__}",
+  "print(json.dumps(hasil))",
+].join("\n");
+
+/** Sepolia (Tahap 6): proxy/.env ada, terbaca kode proxy, dan URL-nya menjawab; mengembalikan chainId-nya. */
+async function periksaEnvProxy() {
+  const python = process.platform === "win32"
+    ? path.join(FOLDER_PROXY, ".venv", "Scripts", "python.exe")
+    : path.join(FOLDER_PROXY, ".venv", "bin", "python");
+  if (!fs.existsSync(python)) throw new Error(`lingkungan Python proxy tidak ditemukan: ${python}`);
+  const env = { ...process.env, PYTHONIOENCODING: "utf-8" };
+  for (const n of ["PROXY_DATA", "PROXY_ENV", "PROXY_KONFIGURASI", "PROXY_SELANG_PEMANTAU", "JARINGAN_PROXY"]) delete env[n];
+  // Program dibaca Python dari stdin ("-"), bukan argumen -c, agar tidak bergantung aturan kutip baris perintah Windows;
+  // folder kerja proxy menjadi sys.path[0], sehingga modul rantai.py milik proxy yang dipakai
+  const r = spawnSync(python, ["-"], { cwd: FOLDER_PROXY, env, input: PERIKSA_ENV_PROXY, encoding: "utf8", timeout: 60000,
+    windowsHide: true });
+  const baris = (r.stdout ?? "").trim().split(/\r?\n/).pop() ?? "";
+  let hasil = null;
+  try { hasil = JSON.parse(baris); } catch {}
+  if (!hasil) throw new Error(`pemeriksaan proxy/.env gagal dijalankan (kode keluar ${r.status ?? r.signal ?? r.error?.code})`);
+  if (hasil.galat) throw new Error(`proxy/.env tidak dapat dipakai: ${hasil.galat}${hasil.pesan ? ` (${hasil.pesan})` : ""}`);
+  return { chainId: BigInt(hasil.chainId) };
+}
+
 /** Mematikan proxy khusus jalan skenario dan menghapus konfigurasi sementaranya; mengembalikan baris keluarannya. */
 async function matikanProxy() {
   if (!anak) return null;
@@ -157,4 +205,4 @@ async function matikanProxy() {
 }
 
 module.exports = { klien, proxy, periksaKlien, sidikKode, isiKonfigurasi, pastikanPortProxyKosong, nyalakanProxy, matikanProxy,
-  GalatLayanan };
+  periksaEnvProxy, GalatLayanan };

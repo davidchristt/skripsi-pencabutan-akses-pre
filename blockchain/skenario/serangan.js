@@ -44,9 +44,23 @@ async function cariEvent(k, filter) {
   const akhir = await ethers.provider.getBlockNumber();
   const semua = [];
   for (let a = pencarian.dariBlok; a <= akhir; a += pencarian.langkah) {
-    semua.push(...(await k.queryFilter(filter, a, Math.min(a + pencarian.langkah - 1, akhir))));
+    semua.push(...(await potongan(k, filter, a, Math.min(a + pencarian.langkah - 1, akhir))));
   }
   return semua;
+}
+
+// Satu potongan pencarian di Sepolia, diulang sebentar (paling banyak 5 kali, jeda 3 detik) bila penyedia RPC menolak,
+// karena simpul yang menjawab dapat tertinggal satu-dua blok dari blok terbaru yang dibaca sebelumnya (Tahap 6).
+// Hasil yang diterima tidak diubah; galat terakhir diteruskan. Jalur Hardhat lokal tidak melewati fungsi ini.
+async function potongan(k, filter, dari, sampai) {
+  for (let i = 1; ; i++) {
+    try {
+      return await k.queryFilter(filter, dari, sampai);
+    } catch (e) {
+      if (i >= 5) throw e;
+      await new Promise((r) => setTimeout(r, 3000));
+    }
+  }
 }
 
 /** K37: SHA-256 berkas asli testdata/ untuk versi itu (dicatat alur.js); tanpa catatan, kriteria tidak dapat dinilai. */

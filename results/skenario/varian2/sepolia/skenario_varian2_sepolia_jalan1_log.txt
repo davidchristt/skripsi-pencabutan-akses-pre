@@ -1,0 +1,89 @@
+
+=== Jalan resmi Sepolia, Varian 2 (K25, K26, K39 nomor 13) ===
+     commit d77808284034eced6713634dc2ddc48e847026a3
+     tanpa perubahan belum di-commit di blockchain/skenario, blockchain/contracts, blockchain/hardhat.config.js, blockchain/package.json, blockchain/package-lock.json, shared, testdata/skenario, blockchain/pengukuran
+     mulai 2026-11-26T01:17:57.800Z; Node v22.18.0; Hardhat 2.29.1; jaringan sepolia (chainId 11155111)
+
+=== Pemeriksaan awal Sepolia Tahap 6 (K39 nomor 13; K31 versi 37 dan 38) ===
+     percobaan ke-1; terhenti sebelumnya: 0 (lokal 0, tertunda 0)
+     jalan ini: biaya biasa (tip 0.0003 gwei, maxFeePerGas 0.003 gwei; K39 nomor 13; K31 versi 37 dan 38); pembatalan nonce yang macet: tip 0.1 gwei, maxFeePerGas 0.2 gwei (K31 versi 37)
+     penyedia RPC: eth-sepolia.g.alchemy.com; penanda tangan: dompet akun K27 dari .env lewat PintuTahap6
+     akun: Pasien 0xE949b…, Rumah Sakit 0x4F485…, Dokter 0x5ac42…
+     IPFS: objek uji 49 bita diunggah dan diunduh utuh (CID QmSaoZsodWoARFtHFpFSwgNMjoP9qv6iM5RP2NK3J6p7Zk)
+     nonce Pasien: latest 103, pending 103
+     nonce Rumah Sakit: latest 10, pending 10
+     nonce Dokter: latest 4, pending 4
+     batas keras: terpakai 0.0 (belum ada percobaan sebelumnya); jalan ini paling banyak ± 0.000061741296 (20580432 gas simulasi × 0.003 gwei); batas 0.007 SepoliaETH
+     harga gas blok 12213250: base fee 0.000000017 + tip 0.0003 = 0.000300017 gwei; batas 0.003 gwei: di bawah batas
+     riwayat 20 blok (12213231–12213250), 0 blok kosong tidak dihitung: tip persentil 10/50/90 (median antar-blok) = 0.05 / 0.1 / 0.999999983 gwei; tip persentil 50 per blok berkisar 0.1–0.999999983 gwei; base fee berkisar 0.000000017–0.000000017 gwei
+     saldo Pasien 0xE949b… sebelum (blok 12213250): 94085303725645002 wei (0.094085303725645002); kebutuhan terburuk 0.00003810777
+     saldo Rumah Sakit 0x4F485… sebelum (blok 12213250): 4880453591644178 wei (0.004880453591644178); kebutuhan terburuk 0.000022576104
+     saldo Dokter 0x5ac42… sebelum (blok 12213250): 986009745866981 wei (0.000986009745866981); kebutuhan terburuk 0.000001057422
+     setiap transaksi ditunggu 2 blok sesudah masuk blok sebelum langkah berikutnya, karena proxy dan skrip membaca keadaan rantai terbaru lewat simpul penyedia RPC yang dapat tertinggal
+
+=== Persiapan alur (langkah 3.3a dan 3.3b) ===
+     transaksi 1 dikirim: Pasien pasang hash=0xa1730ad2aae2de769b67cc75272730b66c1b068bcb167d9f5631d43341e1b3ad nonce 103 blok kirim 12213250 tip 0.0003 gwei batas 0.003 gwei batas gas 8972102
+     transaksi 1 masuk: Pasien pasang hash=0xa1730ad2aae2de769b67cc75272730b66c1b068bcb167d9f5631d43341e1b3ad blok 12213251 (1 blok sesudah dikirim); base fee 0.000000017 gwei; harga efektif 0.000300017 gwei; gas 8900297 (simulasi Amsterdam 8899297; selisih +1000); biaya 0.000002670240405049; terpakai 0.000002670240405049 dari 0.007 SepoliaETH
+     VarianRotasiKunci dipasang Pasien di 0xBa6B5Fe234692C2bdf458E0cE18262ab1785C0FE
+     transaksi 2 dikirim: Pasien daftarkanKunciPublik hash=0x5620face88d410810da049b175b1fae46f6aa19a3dc0fa2e57b16c58c457c0eb nonce 104 blok kirim 12213253 tip 0.0003 gwei batas 0.003 gwei batas gas 353717
+     transaksi 2 masuk: Pasien daftarkanKunciPublik hash=0x5620face88d410810da049b175b1fae46f6aa19a3dc0fa2e57b16c58c457c0eb blok 12213254 (1 blok sesudah dikirim); base fee 0.000000017 gwei; harga efektif 0.000300017 gwei; gas 349774 (simulasi Amsterdam 352462; selisih -2688); biaya 0.000000104938146158; terpakai 0.000002775178551207 dari 0.007 SepoliaETH
+     transaksi 3 dikirim: Rumah Sakit daftarkanKunciPublik hash=0x284aeeb1f526ec9fb7eaacca3e30db991958c3b1645ea9336c2e69d511a01f5a nonce 10 blok kirim 12213256 tip 0.0003 gwei batas 0.003 gwei batas gas 353717
+     transaksi 3 masuk: Rumah Sakit daftarkanKunciPublik hash=0x284aeeb1f526ec9fb7eaacca3e30db991958c3b1645ea9336c2e69d511a01f5a blok 12213257 (1 blok sesudah dikirim); base fee 0.000000017 gwei; harga efektif 0.000300017 gwei; gas 349774 (simulasi Amsterdam 352474; selisih -2700); biaya 0.000000104938146158; terpakai 0.000002880116697365 dari 0.007 SepoliaETH
+     transaksi 4 dikirim: Dokter daftarkanKunciPublik hash=0x6a1db343eda19f678c75d1c6d5d9eb46843e8ccb9987be0895339745d63dbdf5 nonce 4 blok kirim 12213259 tip 0.0003 gwei batas 0.003 gwei batas gas 353717
+     transaksi 4 masuk: Dokter daftarkanKunciPublik hash=0x6a1db343eda19f678c75d1c6d5d9eb46843e8ccb9987be0895339745d63dbdf5 blok 12213260 (1 blok sesudah dikirim); base fee 0.000000017 gwei; harga efektif 0.000300017 gwei; gas 349774 (simulasi Amsterdam 352474; selisih -2700); biaya 0.000000104938146158; terpakai 0.000002985054843523 dari 0.007 SepoliaETH
+     kunci publik terdaftar: Pasien, Rumah Sakit, Dokter
+     transaksi 5 dikirim: Pasien daftarBerkas hash=0x620aa1ca775ddf7e776e71f99b2f8dfcdb7d07cd789c3f2d96d6f0a0a3b2186c nonce 105 blok kirim 12213262 tip 0.0003 gwei batas 0.003 gwei batas gas 1805991
+     transaksi 5 masuk: Pasien daftarBerkas hash=0x620aa1ca775ddf7e776e71f99b2f8dfcdb7d07cd789c3f2d96d6f0a0a3b2186c blok 12213263 (1 blok sesudah dikirim); base fee 0.000000017 gwei; harga efektif 0.000300017 gwei; gas 1790613 (simulasi Amsterdam 1805001; selisih -14388); biaya 0.000000537214340421; terpakai 0.000003522269183944 dari 0.007 SepoliaETH
+     berkas 1 didaftarkan Pasien: 3294 bita, CID QmT5pK3wrFSjejPCpgdDv1UuXYoPYg2pYzAuUwwPzeBWGK
+     transaksi 6 dikirim: Pasien berikanIzin hash=0x3f2b647f3d1359536e065552dea5085546df6a31385b0ffb9255fda85c593df1 nonce 106 blok kirim 12213265 tip 0.0003 gwei batas 0.003 gwei batas gas 806910
+     transaksi 6 masuk: Pasien berikanIzin hash=0x3f2b647f3d1359536e065552dea5085546df6a31385b0ffb9255fda85c593df1 blok 12213266 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 799398 (simulasi Amsterdam 807474; selisih -8076); biaya 0.000000239833789164; terpakai 0.000003762102973108 dari 0.007 SepoliaETH
+     pemeriksaan pemberian izin Varian 2 untuk Rumah Sakit: 1 bungkusan untuk 1 versi dari 1 berkas; tersimpan di kontrak 1/1; dibuka penerima menjadi kunci yang sama dengan milik pasien 1/1
+     transaksi 7 dikirim: Pasien berikanIzin hash=0x32d30b680e9d7b130cadb6afc5937ecdc8c64f64f087a0900f2c634f9aa16772 nonce 107 blok kirim 12213268 tip 0.0003 gwei batas 0.003 gwei batas gas 806898
+     transaksi 7 masuk: Pasien berikanIzin hash=0x32d30b680e9d7b130cadb6afc5937ecdc8c64f64f087a0900f2c634f9aa16772 blok 12213269 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 799386 (simulasi Amsterdam 807462; selisih -8076); biaya 0.000000239830188948; terpakai 0.000004001933162056 dari 0.007 SepoliaETH
+     pemeriksaan pemberian izin Varian 2 untuk Dokter: 1 bungkusan untuk 1 versi dari 1 berkas; tersimpan di kontrak 1/1; dibuka penerima menjadi kunci yang sama dengan milik pasien 1/1
+     izin diberikan: Rumah Sakit baca dan tulis (1 berkas), Dokter baca (1 berkas)
+     pemeriksaan sela 3.3a: izin Rumah Sakit aktif=true; izin Dokter aktif=true; Dokter membuka berkas 1 lewat ambilVersi, SHA-256 cocok=true; 3294 bita, SHA-256 283d3fb9f90b18f035ed89599f0ce13ab34f2772fccd95a2d58b27c972d4cd31, awal isi: { "resourceType": "Bundle", "id": "berkas1-versi1", "identifier": { "system": "u…
+  >> KESIMPULAN 3.3a: LULUS
+     transaksi 8 dikirim: Rumah Sakit daftarBerkas hash=0x8cc5dad1a95777db5814e9e76f9f629e41345cdff324328403409b519be59a59 nonce 11 blok kirim 12213271 tip 0.0003 gwei batas 0.003 gwei batas gas 2951058
+     transaksi 8 masuk: Rumah Sakit daftarBerkas hash=0x8cc5dad1a95777db5814e9e76f9f629e41345cdff324328403409b519be59a59 blok 12213272 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 2926663 (simulasi Amsterdam 2952763; selisih -26100); biaya 0.000000878051579934; terpakai 0.00000487998474199 dari 0.007 SepoliaETH
+     berkas 2 didaftarkan Rumah Sakit: 3371 bita, CID QmPUHBvFvEv8wbrkLZRNgvSenRkJWPSnj3hVQ5C5RxfWDh, dibungkus untuk pasien dan 2 penerima aktif
+     bahan Dokter: S1a berkas 1 versi 1 (isi sudah didekripsi); S1b berkas 2 versi 1 (CID dan bungkusan 129 bita, belum dibuka)
+     transaksi 9 dikirim: Pasien cabutIzin hash=0xf1a155ff888740cec2914561acd82f39ab150c8186bdc689e140f4f69f7fa431 nonce 108 blok kirim 12213274 tip 0.0003 gwei batas 0.003 gwei batas gas 30344
+     transaksi 9 masuk: Pasien cabutIzin hash=0xf1a155ff888740cec2914561acd82f39ab150c8186bdc689e140f4f69f7fa431 blok 12213275 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 29994 (simulasi Amsterdam 30894; selisih -900); biaya 0.000000008998739892; terpakai 0.000004888983481882 dari 0.007 SepoliaETH
+     izin Dokter dicabut pada blok 12213275 (penanda saja, tanpa tindakan kriptografis)
+     pemeriksaan sela 3.3b: izin Dokter aktif=false; jalur resmi ambilVersi(1, 0) oleh Dokter: AksesDitolak
+  >> KESIMPULAN 3.3b: LULUS
+
+=== S1a dan S1b (langkah 3.4) ===
+     S1a: serangan BERHASIL — berkas 1 versi 1 yang didekripsi sebelum pencabutan, identik=true; 3294 bita, SHA-256 283d3fb9f90b18f035ed89599f0ce13ab34f2772fccd95a2d58b27c972d4cd31, awal isi: { "resourceType": "Bundle", "id": "berkas1-versi1", "identifier": { "system": "u…
+     S1b: serangan BERHASIL — berkas 2 versi 1 dibuka sesudah pencabutan dengan bahan lama, identik=true; 3371 bita, SHA-256 ee088f033dfd675cef57ee4743567037f1ba344b061952b4b65368a9c3221b24, awal isi: { "resourceType": "Bundle", "id": "berkas2-versi1", "identifier": { "system": "u…
+  >> KESIMPULAN 3.4: S1a dan S1b sesuai matriks ekspektasi Varian 2
+
+=== S2 (langkah 3.5) ===
+     transaksi 10 dikirim: Rumah Sakit tambahVersi hash=0x853bb623fa3b09cbd0dce964813ae3aeacb7c5b6d351d7d5b8c46f1b8d05f14a nonce 12 blok kirim 12213277 tip 0.0003 gwei batas 0.003 gwei batas gas 1935798
+     transaksi 10 masuk: Rumah Sakit tambahVersi hash=0x853bb623fa3b09cbd0dce964813ae3aeacb7c5b6d351d7d5b8c46f1b8d05f14a blok 12213278 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 1919397 (simulasi Amsterdam 1937385; selisih -17988); biaya 0.000000575853649146; terpakai 0.000005464837131028 dari 0.007 SepoliaETH
+     berkas 1 diperbarui Rumah Sakit menjadi versi 2 pada blok 12213278: 3428 bita, CID QmXFz3ZaZHwRwyMqkVzzgZzMiBDCexPgVq6VCFry1ayKwU
+     transaksi 11 dikirim: Rumah Sakit daftarBerkas hash=0x9f2bea59912f4d4dd889489f69c1d3a23f5b551fe5b355710dc0c33fba1a3236 nonce 13 blok kirim 12213280 tip 0.0003 gwei batas 0.003 gwei batas gas 2281154
+     transaksi 11 masuk: Rumah Sakit daftarBerkas hash=0x9f2bea59912f4d4dd889489f69c1d3a23f5b551fe5b355710dc0c33fba1a3236 blok 12213281 (1 blok sesudah dikirim); base fee 0.000000018 gwei; harga efektif 0.000300018 gwei; gas 2262034 (simulasi Amsterdam 2282746; selisih -20712); biaya 0.000000678650916612; terpakai 0.00000614348804764 dari 0.007 SepoliaETH
+     berkas 3 (BARU) didaftarkan Rumah Sakit: 3352 bita, dibungkus untuk pasien dan 1 penerima aktif
+     jalur resmi ambilVersi(1, 1) oleh Dokter: AksesDitolak
+     S2: serangan GAGAL — berkas 1 versi 2 (blok 12213278, sesudah pencabutan pada blok 12213275) gagal dibuka: tidak ada bungkusan versi 2 untuk penyerang; kunci dari bungkusan miliknya pada versi 1 (OperationError) tidak membuka objek IPFS versi 2 (tag AES-GCM tidak cocok)
+  --- pembanding S2: berkas baru (log saja, bukan baris CSV) ---
+     pembanding — berkas BARU 3 (blok 12213281): tidak ada bahan untuk Dokter, tertutup
+  >> KESIMPULAN 3.5: S2 sesuai matriks ekspektasi Varian 2; pembanding berkas baru tertutup
+
+=== S3–S6 ===
+     tidak dijalankan di Sepolia (K25); datanya dari jalan resmi lokal Tahap 6 (K38 keempat)
+
+=== Ringkasan transaksi Sepolia Tahap 6 (K39 nomor 13; K31 versi 37 dan 38) ===
+     11 transaksi (simulasi Amsterdam 11; urutan dan fungsi sama); gas terpakai 20477104 (simulasi 20580432; selisih -103328)
+     biaya jalan ini 0.00000614348804764; terpakai 0.00000614348804764 dari 0.007 SepoliaETH
+     saldo Pasien sesudah (blok 12213281): 94081502670035370 wei (0.09408150267003537); turun 3801055609632 wei; biaya 6 transaksinya 3801055609632 wei: cocok
+     saldo Rumah Sakit sesudah (blok 12213281): 4878216097352328 wei (0.004878216097352328); turun 2237494291850 wei; biaya 4 transaksinya 2237494291850 wei: cocok
+     saldo Dokter sesudah (blok 12213281): 985904807720823 wei (0.000985904807720823); turun 104938146158 wei; biaya 1 transaksinya 104938146158 wei: cocok
+  >> KESIMPULAN Sepolia Tahap 6: jalan resmi Varian 2, percobaan ke-1 (biaya biasa) tuntas tanpa transaksi tertunda; tip 0.0003 gwei, maxFeePerGas 0.003 gwei; saldo cocok dengan biaya
+
+=== Keluaran ===
+     CSV ditulis ke results/skenario/varian2/sepolia/skenario_varian2_sepolia_jalan1.csv (6 baris data)
+     CSV per transaksi (format 4.6) ditulis ke results/skenario/varian2/sepolia/skenario_varian2_sepolia_jalan1_transaksi.csv (11 baris data)
+     selesai 2026-11-26T01:24:40.896Z; log terminal disalin ke results/skenario/varian2/sepolia/skenario_varian2_sepolia_jalan1_log.txt

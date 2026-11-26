@@ -1,0 +1,11 @@
+waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan
+2026-11-26T02:27:52.422Z,3,M1,1,berhasil,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3294,1,2,skenario=S1a;berkas=1;versi=1
+2026-11-26T02:27:52.422Z,3,M8,1,berhasil,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3294,1,2,skenario=S1a;berkas=1;versi=1
+2026-11-26T02:27:52.423Z,3,M1,1,berhasil,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3371,1,2,skenario=S1b;berkas=2;versi=1
+2026-11-26T02:27:52.423Z,3,M8,1,berhasil,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3371,1,2,skenario=S1b;berkas=2;versi=1
+2026-11-26T02:29:04.420Z,3,M1,1,gagal,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3428,1,3,skenario=S2;berkas=1;versi=2
+2026-11-26T02:29:04.420Z,3,M8,1,gagal,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3428,1,3,skenario=S2;berkas=1;versi=2
+2026-11-26T02:29:06.010Z,3,M1,1,gagal,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3428,1,3,skenario=S2-sub;berkas=1;versi=2
+2026-11-26T02:29:06.010Z,3,M8,1,gagal,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3428,1,3,skenario=S2-sub;berkas=1;versi=2
+2026-11-26T02:29:06.011Z,3,M1,1,gagal,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3428,1,3,skenario=S2-proxy;berkas=1;versi=2
+2026-11-26T02:29:06.011Z,3,M8,1,gagal,status,0x123127e6e304BcccedfC37a66737Aa64248B74f0,sepolia,3428,1,3,skenario=S2-proxy;berkas=1;versi=2

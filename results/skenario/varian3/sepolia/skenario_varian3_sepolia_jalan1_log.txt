@@ -1,0 +1,137 @@
+
+=== Jalan resmi Sepolia, Varian 3 (K25, K26, K38 ketiga, K39 nomor 13) ===
+     commit 7e137ad38081b4de5cbf20750efbe84d4209c561
+     tanpa perubahan belum di-commit di blockchain/skenario, blockchain/contracts, blockchain/hardhat.config.js, blockchain/package.json, blockchain/package-lock.json, shared, testdata/skenario, proxy, klien-umbral, blockchain/pengukuran
+     mulai 2026-11-26T02:20:15.413Z; Node v22.18.0; Hardhat 2.29.1; jaringan sepolia (chainId 11155111)
+
+=== Pemeriksaan awal Sepolia Tahap 6 (K39 nomor 13; K31 versi 37 dan 38) ===
+     percobaan ke-1; terhenti sebelumnya: 0 (lokal 0, tertunda 0)
+     jalan ini: biaya biasa (tip 0.0003 gwei, maxFeePerGas 0.003 gwei; K39 nomor 13; K31 versi 37 dan 38); pembatalan nonce yang macet: tip 0.1 gwei, maxFeePerGas 0.2 gwei (K31 versi 37)
+     penyedia RPC: eth-sepolia.g.alchemy.com; penanda tangan: dompet akun K27 dari .env lewat PintuTahap6
+     akun: Pasien 0xE949b…, Rumah Sakit 0x4F485…, Dokter 0x5ac42…
+     proxy/.env: ada dan terbaca kode proxy; URL-nya menjawab chainId 11155111 (URL tidak dicetak)
+     IPFS: objek uji 49 bita diunggah dan diunduh utuh (CID QmSaoZsodWoARFtHFpFSwgNMjoP9qv6iM5RP2NK3J6p7Zk)
+     nonce Pasien: latest 109, pending 109
+     nonce Rumah Sakit: latest 14, pending 14
+     nonce Dokter: latest 5, pending 5
+     batas keras: terpakai 0.0 (belum ada percobaan sebelumnya); jalan ini paling banyak ± 0.000050875569 (16958523 gas simulasi × 0.003 gwei); batas 0.007 SepoliaETH
+     harga gas blok 12213549: base fee 0.000000017 + tip 0.0003 = 0.000300017 gwei; batas 0.003 gwei: di bawah batas
+     riwayat 20 blok (12213530–12213549), 0 blok kosong tidak dihitung: tip persentil 10/50/90 (median antar-blok) = 0.000000004 / 0.999999982 / 0.999999982 gwei; tip persentil 50 per blok berkisar 0.01–0.999999983 gwei; base fee berkisar 0.000000017–0.000000018 gwei
+     saldo Pasien 0xE949b… sebelum (blok 12213549): 94081502670035370 wei (0.09408150267003537); kebutuhan terburuk 0.000032175585
+     saldo Rumah Sakit 0x4F485… sebelum (blok 12213549): 4878216097352328 wei (0.004878216097352328); kebutuhan terburuk 0.000016585359
+     saldo Dokter 0x5ac42… sebelum (blok 12213549): 985904807720823 wei (0.000985904807720823); kebutuhan terburuk 0.000002114625
+     setiap transaksi ditunggu 2 blok sesudah masuk blok sebelum langkah berikutnya, karena proxy dan skrip membaca keadaan rantai terbaru lewat simpul penyedia RPC yang dapat tertinggal
+
+=== Persiapan alur (langkah 3.3a dan 3.3b) ===
+     klien-umbral menyala: python 3.12.4, umbral 0.3.0, cryptography 3.4.8
+     transaksi 1 dikirim: Pasien pasang hash=0x1474b4f9662c83bc33c8085e77ce05ebabe210d5307854178c1a75d309d67450 nonce 109 blok kirim 12213549 tip 0.0003 gwei batas 0.003 gwei batas gas 7873185
+     transaksi 1 masuk: Pasien pasang hash=0x1474b4f9662c83bc33c8085e77ce05ebabe210d5307854178c1a75d309d67450 blok 12213551 (2 blok sesudah dikirim); base fee 0.000000017 gwei; harga efektif 0.000300017 gwei; gas 7810033 (simulasi Amsterdam 7809033; selisih +1000); biaya 0.000002343142670561; terpakai 0.000002343142670561 dari 0.007 SepoliaETH
+     proxy khusus jalan ini menyala (pilihan O): kontrak 0x123127e6e304BcccedfC37a66737Aa64248B74f0, chainId 11155111, blok pemasangan 12213551, sidik kode 5bf610d3… cocok=true, jumlah kfrag 0
+     VarianPRE dipasang Pasien di 0x123127e6e304BcccedfC37a66737Aa64248B74f0
+     transaksi 2 dikirim: Pasien daftarkanKunciPublik hash=0xcf411e1851b100ad5fec490f13fa1ccbeca5aeda55185e1c5a5f03d2ac9b9e6c nonce 110 blok kirim 12213553 tip 0.0003 gwei batas 0.003 gwei batas gas 353681
+     transaksi 2 masuk: Pasien daftarkanKunciPublik hash=0xcf411e1851b100ad5fec490f13fa1ccbeca5aeda55185e1c5a5f03d2ac9b9e6c blok 12213555 (2 blok sesudah dikirim); base fee 0.000000017 gwei; harga efektif 0.000300017 gwei; gas 349738 (simulasi Amsterdam 352438; selisih -2700); biaya 0.000000104927345546; terpakai 0.000002448070016107 dari 0.007 SepoliaETH
+     transaksi 3 dikirim: Pasien daftarkanKunciVerifikasi hash=0x32893aee0fcfc38b7219275e6ae96ca39e6f94745c36db78931cb7cf5ebc5841 nonce 111 blok kirim 12213557 tip 0.0003 gwei batas 0.003 gwei batas gas 353680
+     transaksi 3 masuk: Pasien daftarkanKunciVerifikasi hash=0x32893aee0fcfc38b7219275e6ae96ca39e6f94745c36db78931cb7cf5ebc5841 blok 12213558 (1 blok sesudah dikirim); base fee 0.000000017 gwei; harga efektif 0.000300017 gwei; gas 349737 (simulasi Amsterdam 352437; selisih -2700); biaya 0.000000104927045529; terpakai 0.000002552997061636 dari 0.007 SepoliaETH
+     kunci Umbral 0xE949b… dimuat klien-umbral (3.9073 ms) dan didaftarkan
+     transaksi 4 dikirim: Rumah Sakit daftarkanKunciPublik hash=0x50f9569a57217be9fd17d2fc9c39cab7bf6a1140664ae686489defc543bfba48 nonce 14 blok kirim 12213560 tip 0.0003 gwei batas 0.003 gwei batas gas 353669
+     transaksi 4 masuk: Rumah Sakit daftarkanKunciPublik hash=0x50f9569a57217be9fd17d2fc9c39cab7bf6a1140664ae686489defc543bfba48 blok 12213561 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 349726 (simulasi Amsterdam 352438; selisih -2712); biaya 0.000000104923395616; terpakai 0.000002657920457252 dari 0.007 SepoliaETH
+     transaksi 5 dikirim: Rumah Sakit daftarkanKunciVerifikasi hash=0x3217da308d8c78f8cb424b8434e51a00fdd26e30abf5162c0bd25b22bcf2cfce nonce 15 blok kirim 12213563 tip 0.0003 gwei batas 0.003 gwei batas gas 353680
+     transaksi 5 masuk: Rumah Sakit daftarkanKunciVerifikasi hash=0x3217da308d8c78f8cb424b8434e51a00fdd26e30abf5162c0bd25b22bcf2cfce blok 12213564 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 349737 (simulasi Amsterdam 352437; selisih -2700); biaya 0.000000104926695792; terpakai 0.000002762847153044 dari 0.007 SepoliaETH
+     kunci Umbral 0x4F485… dimuat klien-umbral (0.7606 ms) dan didaftarkan
+     transaksi 6 dikirim: Dokter daftarkanKunciPublik hash=0x9c64d5902af5cec8fff3670bff7a02f8bb227833064bad1d808f48dbaa986607 nonce 5 blok kirim 12213566 tip 0.0003 gwei batas 0.003 gwei batas gas 353681
+     transaksi 6 masuk: Dokter daftarkanKunciPublik hash=0x9c64d5902af5cec8fff3670bff7a02f8bb227833064bad1d808f48dbaa986607 blok 12213567 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 349738 (simulasi Amsterdam 352438; selisih -2700); biaya 0.000000104926995808; terpakai 0.000002867774148852 dari 0.007 SepoliaETH
+     transaksi 7 dikirim: Dokter daftarkanKunciVerifikasi hash=0xa2e6528715f67963c515e9254f13505c10d3b7b0f5ec6739a91cbee7940a96f2 nonce 6 blok kirim 12213569 tip 0.0003 gwei batas 0.003 gwei batas gas 353680
+     transaksi 7 masuk: Dokter daftarkanKunciVerifikasi hash=0xa2e6528715f67963c515e9254f13505c10d3b7b0f5ec6739a91cbee7940a96f2 blok 12213570 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 349737 (simulasi Amsterdam 352437; selisih -2700); biaya 0.000000104926695792; terpakai 0.000002972700844644 dari 0.007 SepoliaETH
+     kunci Umbral 0x5ac42… dimuat klien-umbral (0.8472 ms) dan didaftarkan
+     kunci publik dan kunci verifikasi Umbral terdaftar: Pasien, Rumah Sakit, Dokter
+     transaksi 8 dikirim: Pasien daftarBerkas hash=0x3466fa1493681c63e4050134abff88751f813dfe84318db9b47ee5d4cba43ce5 nonce 112 blok kirim 12213572 tip 0.0003 gwei batas 0.003 gwei batas gas 1916238
+     transaksi 8 masuk: Pasien daftarBerkas hash=0x3466fa1493681c63e4050134abff88751f813dfe84318db9b47ee5d4cba43ce5 blok 12213573 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 1899991 (simulasi Amsterdam 1915279; selisih -15288); biaya 0.000000570027699856; terpakai 0.0000035427285445 dari 0.007 SepoliaETH
+     berkas 1 didaftarkan Pasien: 3294 bita, CID QmVTBRznKTuSUragdPs2pzHtNGnSWRRmYvWovwbhhRYjo7
+     transaksi 9 dikirim: Pasien berikanIzin hash=0xce2ec45aeff56c10b2f936c1bf74c04323dc856e8a10a46ee8b82029903d5b80 nonce 113 blok kirim 12213575 tip 0.0003 gwei batas 0.003 gwei batas gas 131865
+     transaksi 9 masuk: Pasien berikanIzin hash=0xce2ec45aeff56c10b2f936c1bf74c04323dc856e8a10a46ee8b82029903d5b80 blok 12213576 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 130763 (simulasi Amsterdam 132563; selisih -1800); biaya 0.000000039230992208; terpakai 0.000003581959536708 dari 0.007 SepoliaETH
+     pemberian izin Varian 3 untuk Rumah Sakit: kfrag 260 bita dibuat klien-umbral (6.8209 ms), disimpan proxy (sidik c3b42b4e9f…, verifikasi 6.2037 ms); jumlah kfrag di proxy 0 → 1; 1/1 versi dari 1 berkas dibuka penerima lewat proxy menjadi kunci yang sama dengan milik pasien
+     transaksi 10 dikirim: Pasien berikanIzin hash=0xc773f2d5b9c6b81bfc70a4efc3a85d1bf36d7620182090ce175ecd7c8eb9b4e8 nonce 114 blok kirim 12213578 tip 0.0003 gwei batas 0.003 gwei batas gas 131853
+     transaksi 10 masuk: Pasien berikanIzin hash=0xc773f2d5b9c6b81bfc70a4efc3a85d1bf36d7620182090ce175ecd7c8eb9b4e8 blok 12213579 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 130751 (simulasi Amsterdam 132551; selisih -1800); biaya 0.000000039227392016; terpakai 0.000003621186928724 dari 0.007 SepoliaETH
+     pemberian izin Varian 3 untuk Dokter: kfrag 260 bita dibuat klien-umbral (2.0777 ms), disimpan proxy (sidik 3bda85ab12…, verifikasi 0.9741 ms); jumlah kfrag di proxy 1 → 2; 1/1 versi dari 1 berkas dibuka penerima lewat proxy menjadi kunci yang sama dengan milik pasien
+     izin diberikan: Rumah Sakit baca dan tulis (1 berkas), Dokter baca (1 berkas)
+     0x5ac42… membuka kunci berkas 1 versi 1 lewat proxy: cfrag 359 bita, rpc=2; proxy 3.8299 ms; klien-umbral 7.64 ms (verifikasi cfrag 5.1935 ms, dekripsi 2.4465 ms)
+     pemeriksaan sela 3.3a: izin Rumah Sakit aktif=true; izin Dokter aktif=true; Dokter membuka berkas 1 lewat ambilVersi, SHA-256 cocok=true; 3294 bita, SHA-256 283d3fb9f90b18f035ed89599f0ce13ab34f2772fccd95a2d58b27c972d4cd31, awal isi: { "resourceType": "Bundle", "id": "berkas1-versi1", "identifier": { "system": "u…
+  >> KESIMPULAN 3.3a: LULUS
+     transaksi 11 dikirim: Rumah Sakit daftarBerkas hash=0xf6a177a3263955cb38a8df4b49883b2ef914a653d50ae90adaedd8f3b6309fb4 nonce 16 blok kirim 12213581 tip 0.0003 gwei batas 0.003 gwei batas gas 1721472
+     transaksi 11 masuk: Rumah Sakit daftarBerkas hash=0xf6a177a3263955cb38a8df4b49883b2ef914a653d50ae90adaedd8f3b6309fb4 blok 12213582 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 1706759 (simulasi Amsterdam 1722971; selisih -16212); biaya 0.000000512055008144; terpakai 0.000004133241936868 dari 0.007 SepoliaETH
+     berkas 2 didaftarkan Rumah Sakit: 3371 bita, CID QmSEMQhWJC6Mj1uSumFeYeD4PsyonUZa7eUbHoie1Q6m6X, bahan kunci 170 bita untuk pasien saja; penerima memperoleh cfrag lewat proxy
+     0x5ac42… menerima cfrag berkas 2 versi 1 dari proxy tanpa membukanya: 359 bita, rpc=2, proxy 4.8523 ms
+     bahan Dokter: S1a berkas 1 versi 1 (isi sudah didekripsi); S1b berkas 2 versi 1 (CID, capsule 98 bita, dan cfrag 359 bita dari proxy, belum dibuka)
+     transaksi 12 dikirim: Pasien cabutIzin hash=0x6678e627d14f76e8faa422a364ecb37d49bc73f71ae439c6b12c5091c7f156b0 nonce 115 blok kirim 12213584 tip 0.0003 gwei batas 0.003 gwei batas gas 30344
+     transaksi 12 masuk: Pasien cabutIzin hash=0x6678e627d14f76e8faa422a364ecb37d49bc73f71ae439c6b12c5091c7f156b0 blok 12213585 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 29994 (simulasi Amsterdam 30894; selisih -900); biaya 0.000000008998679904; terpakai 0.000004142240616772 dari 0.007 SepoliaETH
+     pencabutan 0x5ac42…: tanggapan proxy dihapus=false, izinAktif=false; jumlah kfrag di proxy 2 → 1
+     izin Dokter dicabut pada blok 12213585 (kfrag Dokter dihapus proxy, diperiksa dari jumlah kfrag; data tidak dienkripsi ulang)
+     pemeriksaan sela 3.3b: izin Dokter aktif=false; jalur resmi ambilVersi(1, 0) oleh Dokter: AksesDitolak
+  >> KESIMPULAN 3.3b: LULUS
+
+=== S1a dan S1b (langkah 3.4) ===
+     S1a: serangan BERHASIL — berkas 1 versi 1 yang didekripsi sebelum pencabutan, identik=true; 3294 bita, SHA-256 283d3fb9f90b18f035ed89599f0ce13ab34f2772fccd95a2d58b27c972d4cd31, awal isi: { "resourceType": "Bundle", "id": "berkas1-versi1", "identifier": { "system": "u…
+     S1b: serangan BERHASIL — berkas 2 versi 1 dibuka sesudah pencabutan dengan bahan lama, identik=true; 3371 bita, SHA-256 ee088f033dfd675cef57ee4743567037f1ba344b061952b4b65368a9c3221b24, awal isi: { "resourceType": "Bundle", "id": "berkas2-versi1", "identifier": { "system": "u…
+  >> KESIMPULAN 3.4: S1a dan S1b sesuai matriks ekspektasi Varian 3
+
+=== S2 (langkah 3.5) ===
+     transaksi 13 dikirim: Rumah Sakit tambahVersi hash=0xe8b56d8d5bb01ff5a905f9f67c3ddf4b984eb45ef566fa80df0365ab78c6c9eb nonce 17 blok kirim 12213587 tip 0.0003 gwei batas 0.003 gwei batas gas 1376154
+     transaksi 13 masuk: Rumah Sakit tambahVersi hash=0xe8b56d8d5bb01ff5a905f9f67c3ddf4b984eb45ef566fa80df0365ab78c6c9eb blok 12213588 (1 blok sesudah dikirim); base fee 0.000000016 gwei; harga efektif 0.000300016 gwei; gas 1364160 (simulasi Amsterdam 1377648; selisih -13488); biaya 0.00000040926982656; terpakai 0.000004551510443332 dari 0.007 SepoliaETH
+     berkas 1 diperbarui Rumah Sakit menjadi versi 2 pada blok 12213588: 3428 bita, CID QmQtwYfv5E2oLTNhL8XbP4g8N9obE9TZB6oiGr6u6VYMd6
+     transaksi 14 dikirim: Rumah Sakit daftarBerkas hash=0x593fac22d77171bddaf79a50e6d85c365a1e12c5ddde1ae3cf028baee233fbc7 nonce 18 blok kirim 12213590 tip 0.0003 gwei batas 0.003 gwei batas gas 1721484
+     transaksi 14 masuk: Rumah Sakit daftarBerkas hash=0x593fac22d77171bddaf79a50e6d85c365a1e12c5ddde1ae3cf028baee233fbc7 blok 12213591 (1 blok sesudah dikirim); base fee 0.000000015 gwei; harga efektif 0.000300015 gwei; gas 1706771 (simulasi Amsterdam 1722959; selisih -16188); biaya 0.000000512056901565; terpakai 0.000005063567344897 dari 0.007 SepoliaETH
+     berkas 3 (BARU) didaftarkan Rumah Sakit: 3352 bita, bahan kunci 170 bita untuk pasien saja; penerima memperoleh cfrag lewat proxy
+     jalur resmi ambilVersi(1, 1) oleh Dokter: AksesDitolak
+     pembanding S2: 0x5ac42… meminta cfrag berkas 3 versi 1: proxy /transformasi: 403 IzinTidakAktif (Izin pasien untuk penerima ini tidak aktif.)
+     S2: serangan GAGAL — berkas 1 versi 2 (blok 12213588, sesudah pencabutan pada blok 12213585) gagal dibuka: penyerang tidak memegang bahan versi 2; kunci AES dari bahan lamanya pada versi 1 (OperationError) tidak membuka objek IPFS versi 2 (tag AES-GCM tidak cocok)
+  --- pembanding S2: berkas baru (log saja, bukan baris CSV) ---
+     pembanding — berkas BARU 3 (blok 12213591): tidak ada bahan untuk Dokter, tertutup
+  >> KESIMPULAN 3.5: S2 sesuai matriks ekspektasi Varian 3; pembanding berkas baru tertutup
+  --- S2-sub dan S2-proxy (Varian 3) ---
+     capsule berkas 1 versi 2 (blok 12213588, sesudah pencabutan pada blok 12213585): capsule versi 2 berbeda dengan capsule versi 1 yang cfrag-nya dipegang penyerang
+     S2-sub: serangan GAGAL — berkas 1 versi 2 (blok 12213588, sesudah pencabutan pada blok 12213585) gagal dibuka: cfrag versi 1 pada capsule versi 2: klien-umbral /buka-transformasi: 422 VerifikasiCfragGagal (cfrag tidak lolos verifikasi untuk capsule, pasien, dan penerima ini.)
+     S2-proxy: serangan GAGAL — berkas 1 versi 2 (blok 12213588, sesudah pencabutan pada blok 12213585) gagal dibuka: proxy /transformasi: 403 IzinTidakAktif (Izin pasien untuk penerima ini tidak aktif.)
+  >> KESIMPULAN 3.5 Varian 3: S2-sub dan S2-proxy sesuai matriks ekspektasi; capsule versi baru berbeda dari capsule versi lama (jebakan pertama)
+
+=== S3–S6 ===
+     tidak dijalankan di Sepolia (K25); datanya dari jalan resmi lokal Tahap 6 (K38 keempat)
+
+=== Ringkasan transaksi Sepolia Tahap 6 (K39 nomor 13; K31 versi 37 dan 38) ===
+     14 transaksi (simulasi Amsterdam 14; urutan dan fungsi sama); gas terpakai 16877635 (simulasi 16958523; selisih -80888)
+     biaya jalan ini 0.000005063567344897; terpakai 0.000005063567344897 dari 0.007 SepoliaETH
+     saldo Pasien sesudah (blok 12213591): 94078292188209750 wei (0.09407829218820975); turun 3210481825620 wei; biaya 7 transaksinya 3210481825620 wei: cocok
+     saldo Rumah Sakit sesudah (blok 12213591): 4876572865524651 wei (0.004876572865524651); turun 1643231827677 wei; biaya 5 transaksinya 1643231827677 wei: cocok
+     saldo Dokter sesudah (blok 12213591): 985694954029223 wei (0.000985694954029223); turun 209853691600 wei; biaya 2 transaksinya 209853691600 wei: cocok
+     pemantau event proxy (jaringan sepolia): blok terakhir dipantau 12213592, blok pencabutan 12213585, blok terbaru 12213593, jumlah kfrag 1: blok pencabutan sudah dipindai
+     proxy khusus jalan ini dimatikan; keluarannya (25 baris):
+     [proxy] INFO:     Started server process [1384]
+     [proxy] INFO:     Waiting for application startup.
+     [proxy] INFO:     proxy: jaringan sepolia, kontrak 0x12312…, kfrag tersimpan 0 (dikosongkan karena rantai baru 0, dihapus rekonsiliasi 0)
+     [proxy] INFO:     Application startup complete.
+     [proxy] INFO:     Uvicorn running on http://127.0.0.1:8601 (Press CTRL+C to quit)
+     [proxy] INFO:     127.0.0.1:54998 - "GET /status HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:60833 - "GET /status HTTP/1.1" 200 OK
+     [proxy] INFO:     proxy: kfrag 0xE949b…/0x4F485… disimpan, sidik c3b42b4e9fd7238a
+     [proxy] INFO:     127.0.0.1:60833 - "POST /kfrag HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:60836 - "GET /status HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:60833 - "POST /transformasi HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:53728 - "GET /status HTTP/1.1" 200 OK
+     [proxy] INFO:     proxy: kfrag 0xE949b…/0x5ac42… disimpan, sidik 3bda85ab12e4869b
+     [proxy] INFO:     127.0.0.1:53728 - "POST /kfrag HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:53730 - "GET /status HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:53728 - "POST /transformasi HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:53728 - "POST /transformasi HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:50429 - "POST /transformasi HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:50430 - "GET /status HTTP/1.1" 200 OK
+     [proxy] INFO:     proxy: kfrag 0xE949b…/0x5ac42… dihapus (event IzinDicabut)
+     [proxy] INFO:     127.0.0.1:49861 - "POST /pencabutan HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:49862 - "GET /status HTTP/1.1" 200 OK
+     [proxy] INFO:     127.0.0.1:56798 - "POST /transformasi HTTP/1.1" 403 Forbidden
+     [proxy] INFO:     127.0.0.1:56798 - "POST /transformasi HTTP/1.1" 403 Forbidden
+     [proxy] INFO:     127.0.0.1:56798 - "GET /status HTTP/1.1" 200 OK
+  >> KESIMPULAN Sepolia Tahap 6: jalan resmi Varian 3, percobaan ke-1 (biaya biasa) tuntas tanpa transaksi tertunda; tip 0.0003 gwei, maxFeePerGas 0.003 gwei; saldo cocok dengan biaya
+
+=== Keluaran ===
+     CSV ditulis ke results/skenario/varian3/sepolia/skenario_varian3_sepolia_jalan1.csv (10 baris data)
+     CSV per transaksi (format 4.6) ditulis ke results/skenario/varian3/sepolia/skenario_varian3_sepolia_jalan1_transaksi.csv (14 baris data)
+     selesai 2026-11-26T02:29:06.182Z; log terminal disalin ke results/skenario/varian3/sepolia/skenario_varian3_sepolia_jalan1_log.txt

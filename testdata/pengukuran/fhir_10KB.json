@@ -1,0 +1,378 @@
+{
+  "resourceType": "Bundle",
+  "id": "pengukuran-10KB",
+  "identifier": {
+    "system": "urn:example:skripsi-rekam-medis:berkas",
+    "value": "pengukuran-10KB"
+  },
+  "type": "collection",
+  "timestamp": "2026-11-26T00:00:00Z",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pasien-fiktif-ukur-0001",
+        "identifier": [
+          {
+            "system": "urn:example:skripsi-rekam-medis:pasien",
+            "value": "FIKTIF-UKUR-0001"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Fiktif",
+            "given": [
+              "Pengukuran"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1985-03-12"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ac040d9b-916c-5191-804b-1626ec706aa1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-0",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:00:00Z",
+        "valueQuantity": {
+          "value": 38.2,
+          "unit": "Cel",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:09037df9-8341-506d-9fab-6c81e547f01a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:00:00Z",
+        "valueQuantity": {
+          "value": 65,
+          "unit": "/min",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bf4f5c34-1d31-5353-9bc6-c61f2db44cc7",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:00:00Z",
+        "valueQuantity": {
+          "value": 20,
+          "unit": "/min",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f9d46ad9-5ef4-5537-8aa9-2517584ea9c6",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-3",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:00:00Z",
+        "valueQuantity": {
+          "value": 96,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a1028cc3-3bbf-5a35-b713-59df9e53ca9c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-4",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:00:00Z",
+        "valueQuantity": {
+          "value": 107,
+          "unit": "mm[Hg]",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f0897dda-5bb0-5ae6-a90b-533e4f6e0998",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-5",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:15:00Z",
+        "valueQuantity": {
+          "value": 38.4,
+          "unit": "Cel",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c7b3c696-ad5a-5090-8c9f-36b59f71e138",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-6",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:15:00Z",
+        "valueQuantity": {
+          "value": 69,
+          "unit": "/min",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e9f24f87-49f5-561f-b31e-e86d15c65e64",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-7",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:15:00Z",
+        "valueQuantity": {
+          "value": 20,
+          "unit": "/min",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2c0eb856-dedf-5eb4-ac9d-8190a15bf587",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "pengukuran-10KB-obs-8",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:7927024c-6f44-5507-99d7-916359e2ba40"
+        },
+        "effectiveDateTime": "2026-01-01T00:15:00Z",
+        "valueQuantity": {
+          "value": 93,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    }
+  ]
+}                                    

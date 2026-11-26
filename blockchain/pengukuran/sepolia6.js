@@ -132,7 +132,8 @@ const ambilTransaksi = (provider, hash) => ulangi(`transaksi hash=${hash}`, () =
  * dicatat sebagai gasSimulasi seperti 4.6) dan `konfirmasi` (jumlah blok yang ditunggu sesudah transaksi masuk blok).
  */
 class PintuTahap6 extends ethers.AbstractSigner {
-  constructor({ dompet, provider, nama, biaya = BIAYA.ukur, bersama, batasTundaMs = BATAS_TUNDA_MS, konfirmasi = 0 }) {
+  constructor({ dompet, provider, nama, biaya = BIAYA.ukur, bersama, batasTundaMs = BATAS_TUNDA_MS, konfirmasi = 0,
+    selangTanyaMs = SELANG_TANYA_MS }) {
     super(provider);
     Object.defineProperty(this, "dompet", { value: dompet, enumerable: false }); // tidak ikut tercetak
     this.nama = nama;
@@ -140,6 +141,7 @@ class PintuTahap6 extends ethers.AbstractSigner {
     this.bersama = bersama;
     this.batasTundaMs = batasTundaMs;
     this.konfirmasi = konfirmasi;
+    this.selangTanyaMs = selangTanyaMs; // jeda antarpertanyaan tanda terima dan blok; selain bawaan hanya untuk uji sandbox
     this.address = dompet.address;
     this._nonce = null;
   }
@@ -166,7 +168,17 @@ class PintuTahap6 extends ethers.AbstractSigner {
   }
 
   /** Kirim dengan biaya `biaya` (bawaan: biaya pintu), nonce tertentu (bawaan: berikutnya), dan label fungsi/tujuan. */
-  async sendTransaction(tx, { biaya = this.biaya, nonce = null, fungsi = null, ke = null } = {}) {
+  async sendTransaction(tx, opsi = {}) {
+    return (await this.tunggu(await this.kirim(tx, opsi))).respons;
+  }
+
+  /**
+   * Bagian pertama sendTransaction: tanda tangan dan eth_sendRawTransaction, tanpa menunggu (rincian RP9, 26 November).
+   * Skrip pengukuran memakainya agar selang D6 dan D7 berakhir saat simpul menjawab kiriman (K38 kelima): `penyedia`
+   * (bawaan: penyedia pintu) adalah penyedia yang permintaannya dihitung, dan `blokKirim` dibaca pemanggil sebelum selang
+   * dimulai. Tanpa kedua opsi itu perilaku dan isi log sama dengan sebelumnya.
+   */
+  async kirim(tx, { biaya = this.biaya, nonce = null, fungsi = null, ke = null, penyedia = null, blokKirim = null } = {}) {
     const f = fungsi ?? this.uraikan(tx);
     const n = nonce ?? (await this.nonceBerikut());
     const isi = { type: 2, chainId: CHAIN_ID, nonce: Number(n), to: tx.to ?? null, data: tx.data ?? "0x",
@@ -182,18 +194,26 @@ class PintuTahap6 extends ethers.AbstractSigner {
     }
     const mentah = await this.dompet.signTransaction(isi);
     const hash = ethers.keccak256(mentah);
-    const blokKirim = await this.provider.getBlockNumber();
-    const balasan = await this.provider.send("eth_sendRawTransaction", [mentah]);
+    const blok = blokKirim ?? (await this.provider.getBlockNumber());
+    const balasan = await (penyedia ?? this.provider).send("eth_sendRawTransaction", [mentah]);
     if (String(balasan).toLowerCase() !== hash.toLowerCase()) {
       throw new Error(`hash dari simpul ${balasan} berbeda dengan hash transaksi tertanda ${hash}`);
     }
     if (nonce === null) this._nonce = n + 1n;
     this.bersama.terkirim += 1;
     const urutan = this.bersama.terkirim; // nomor kiriman; transaksi tertunda ikut terhitung
-    this.bersama.catat(`transaksi ${urutan} dikirim: ${label} hash=${hash} nonce ${n} blok kirim ${blokKirim} tip ` +
+    this.bersama.catat(`transaksi ${urutan} dikirim: ${label} hash=${hash} nonce ${n} blok kirim ${blok} tip ` +
       `${gw(biaya.tip)} gwei batas ${gw(biaya.maks)} gwei batas gas ${isi.gasLimit}` +
       (isi.value > 0n ? ` nilai ${eth(isi.value)} SepoliaETH` : ""));
+    return { hash, n, f, ke, isi, biaya, label, urutan, blokKirim: blok };
+  }
 
+  /**
+   * Bagian kedua sendTransaction: menunggu tanda terima (paling lama 10 menit), mencatat, menambah terpakai, lalu bila
+   * `konfirmasi` > 0 menunggu blok konfirmasi (R1). Mengembalikan { respons, baris }.
+   */
+  async tunggu({ hash, n, f, ke, isi, biaya, label, urutan, blokKirim }) {
+    const { anggaran } = this.bersama;
     const r = await this.tungguMasuk(hash, { label, nonce: n });
     const respons = await ambilTransaksi(this.provider, hash);
     const blok = await ulangi(`blok ${r.blockNumber}`, () => this.provider.getBlock(r.blockNumber));
@@ -221,7 +241,7 @@ class PintuTahap6 extends ethers.AbstractSigner {
       `${eth(anggaran.terpakai)} dari ${eth(anggaran.batas)} SepoliaETH`);
     if (r.status !== 1) throw new Error(`transaksi ${label} masuk blok tetapi gagal (status ${r.status}) hash=${hash}`);
     if (this.konfirmasi > 0) await this.tungguKonfirmasi(r.blockNumber, label);
-    return respons;
+    return { respons, baris, receipt: r };
   }
 
   /**
@@ -229,17 +249,17 @@ class PintuTahap6 extends ethers.AbstractSigner {
    * lama sama dengan batas tunda. Lewat batas itu dianggap sebab lokal, bukan transaksi tertunda: transaksinya sudah
    * masuk blok (K31 versi 38, tafsiran versi 39).
    */
-  async tungguKonfirmasi(blokMasuk, label) {
-    const sasaran = blokMasuk + this.konfirmasi;
+  async tungguKonfirmasi(blokMasuk, label, jumlah = this.konfirmasi) {
+    const sasaran = blokMasuk + jumlah;
     const mulai = Date.now();
     for (;;) {
       const kepala = await ulangi("nomor blok terbaru", () => this.provider.getBlockNumber());
       if (kepala >= sasaran) return kepala;
       if (Date.now() - mulai > this.batasTundaMs) {
-        throw new Error(`${label} masuk blok ${blokMasuk} tetapi belum terkonfirmasi ${this.konfirmasi} blok dalam ` +
+        throw new Error(`${label} masuk blok ${blokMasuk} tetapi belum terkonfirmasi ${jumlah} blok dalam ` +
           `${Number((this.batasTundaMs / 60000).toFixed(2))} menit (blok terbaru ${kepala})`);
       }
-      await tidur(SELANG_TANYA_MS);
+      await tidur(this.selangTanyaMs);
     }
   }
 
@@ -252,7 +272,7 @@ class PintuTahap6 extends ethers.AbstractSigner {
         throw new s46.GalatTertunda({ hash, nonce, label, pintu: this,
           batasMenit: Number((this.batasTundaMs / 60000).toFixed(2)) });
       }
-      await tidur(SELANG_TANYA_MS);
+      await tidur(this.selangTanyaMs);
     }
   }
 

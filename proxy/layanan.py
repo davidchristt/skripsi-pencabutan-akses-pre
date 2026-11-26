@@ -287,7 +287,8 @@ def daftarkan_kfrag(masukan: MasukanKfrag):
     pasien = _alamat(masukan.pasien, "pasien")
     penerima = _alamat(masukan.penerima, "penerima")
     kfrag_b = _bita(masukan.kfrag, PANJANG_KFRAG, "kfrag")
-    with keadaan.simpanan.kunci, _rantai_terjaga():
+    # rpc: permintaan RPC selama pemeriksaan, definisi sama dengan /transformasi (bahan D7 Varian 3; rincian RP9, Tahap 6)
+    with modul_rantai.hitung_rpc() as hitungan, keadaan.simpanan.kunci, _rantai_terjaga():
         # (1) kfrag hanya diterima sesudah pemberian izin terkonfirmasi di blok terbaru
         if not keadaan.rantai.izin_aktif(pasien, penerima):
             raise GalatLayanan(403, "IzinTidakAktif", "Izin pasien untuk penerima ini tidak aktif.")
@@ -306,7 +307,7 @@ def daftarkan_kfrag(masukan: MasukanKfrag):
         keadaan.simpanan.simpan(pasien, penerima, kfrag_b)
     sidik = hashlib.sha256(kfrag_b).hexdigest()[:16]
     log.info("proxy: kfrag %s/%s disimpan, sidik %s", _singkat(pasien), _singkat(penerima), sidik)
-    return {"disimpan": True, "sidik": sidik, "durasiVerifikasiMs": _ms(durasi)}
+    return {"disimpan": True, "sidik": sidik, "durasiVerifikasiMs": _ms(durasi), "rpc": hitungan[0]}
 
 
 @app.post("/transformasi")

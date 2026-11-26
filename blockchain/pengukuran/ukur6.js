@@ -5,7 +5,8 @@
 // Berhenti sesudah ulangan yang sedang berjalan bila: rencana selesai, SESI_JAM habis, berkas BERHENTI dibuat di folder
 // hasil, Ctrl+C sekali, atau lebih dari tiga transaksi tertunda dalam sesi. Ctrl+C dua kali: berhenti segera; ulangan
 // yang terpotong dibuang saat skrip dijalankan lagi. Galat fatal (K23, isi M4, transaksi gagal, batas keras, saldo
-// tidak cocok dengan catatan) atau tiga galat beruntun: berhenti dan lapor.
+// tidak cocok dengan catatan) atau enam galat sementara beruntun (jeda bertambah 5 detik sampai 10 menit; RT13):
+// berhenti dan lapor.
 // Pengaturan (variabel lingkungan; bawaan di depan):
 //   TUNGGU=R1|tanda-terima (wajib; RP4, pilihan peneliti)   BAGIAN=semua|gas   SESI_JAM=<jam>
 //   BACA=berurutan|serentak (P-3)  CALON_D6=pernah|semua (P-4)  URUTAN=bergilir|berurutan (P-5)
@@ -46,7 +47,8 @@ const MAKS = BIAYA.ukur.maks;
 const KONFIRMASI_R1 = 2; // R1: dua blok konfirmasi sesudah masuk blok
 const BATAS_JEDA_MS = 10_000; // jeda penanda denyut di dalam selang latensi; lebih dari ini ulangan dibuang
 const BATAS_TERTUNDA_SESI = 3; // lebih dari tiga transaksi tertunda dalam satu sesi: berhenti (RP8)
-const BATAS_GAGAL_BERUNTUN = 3;
+const BATAS_GAGAL_BERUNTUN = 6; // RT13: galat sementara beruntun keenam menghentikan sesi (semula 3, RT6)
+const JEDA_ULANG_MS = [5_000, 30_000, 120_000, 300_000, 600_000]; // RT13: jeda sebelum dicoba lagi, ± 17,6 menit
 const GAS_KALIBRASI = 300_000n; // batas gas kiriman kalibrasi; terpakai harus 204.600 (K39 nomor 6)
 const BATAS_PINDAI_BLOK = 900; // pencarian transaksi menurut nonce saat pemulihan (± 3 jam blok)
 // RP10: kode pemasangan yang membuat 800 akun lewat CREATE kosong (PUSH2 800; JUMPDEST; CREATE(0,0,0); POP; kurangi;
@@ -103,7 +105,8 @@ function bacaPengaturan(env) {
     if (!(p.sesiJam > 0)) throw new Error("SESI_JAM harus bilangan jam > 0");
   }
   // Khusus uji sandbox (simpul lokal): ulangan dan tingkat dikecilkan, jeda tanya dan batas tunda dipendekkan
-  for (const n of ["ULANGAN_UJI", "TINGKAT_N_UJI", "SEL_UJI", "SELANG_TANYA_UJI_MS", "BATAS_TUNDA_UJI_MS", "FOLDER_HASIL_UJI"]) {
+  for (const n of ["ULANGAN_UJI", "TINGKAT_N_UJI", "SEL_UJI", "SELANG_TANYA_UJI_MS", "BATAS_TUNDA_UJI_MS", "FOLDER_HASIL_UJI",
+    "JEDA_ULANG_UJI_MS"]) {
     if (env[n]) p.uji[n] = env[n].trim();
   }
   return p;
@@ -402,7 +405,8 @@ async function main() {
         const tx = await s6.ambilTransaksi(penyedia, hash);
         const asli = !(tx.to && tx.to.toLowerCase() === a.toLowerCase() && tx.data === "0x");
         if (asli && r.status === 1) {
-          terapkan(b, r);
+          // RT13: bila pemulihan diulang sesudah efek diterapkan (galat di tengah pemulihan), efek tidak diterapkan lagi
+          if (!b.efekDiterapkan) { terapkan(b, r); b.efekDiterapkan = true; }
           log(`  efek ${b.fungsi} dicatat ke keadaan`);
         } else if (asli) {
           throw new GalatFatal(`transaksi ${hash} masuk blok tetapi gagal (status ${r.status}); berhenti dan lapor`);
@@ -931,18 +935,61 @@ async function main() {
   }
 
   let gagalBeruntun = 0;
+  const galatFatal = (e) => e instanceof GalatFatal || e instanceof s6.GalatBatasKeras || /masuk blok tetapi gagal/.test(e?.message ?? "");
+  /** Jeda sebelum dicoba lagi (RT13): bertambah menurut jumlah galat beruntun; selesai lebih awal bila ada permintaan berhenti. */
+  async function jedaUlang() {
+    const daftar = p.uji.JEDA_ULANG_UJI_MS ? p.uji.JEDA_ULANG_UJI_MS.split(",").map(Number) : JEDA_ULANG_MS;
+    const ms = daftar[Math.min(gagalBeruntun, daftar.length) - 1];
+    if (gagalBeruntun > 1) log(`menunggu ${ms / 1000} detik sebelum dicoba lagi (galat beruntun ${gagalBeruntun} dari ${BATAS_GAGAL_BERUNTUN})`);
+    const akhir = Date.now() + ms;
+    while (Date.now() < akhir) {
+      if (cekHenti()) return;
+      await tidur(Math.min(1000, akhir - Date.now()));
+    }
+  }
   /**
    * Galat yang tidak fatal: dicatat, transaksi tertunda dibatalkan (K31), transaksi dan ulangan yang terputus dipulihkan,
-   * lalu dicoba lagi sesudah 5 detik. Tiga galat beruntun, galat fatal, batas keras, atau transaksi gagal: berhenti.
+   * lalu dicoba lagi sesudah jeda yang bertambah (RT13). Galat sementara di dalam pemulihan diperlakukan sama: dicatat,
+   * dihitung beruntun, dan pemulihan diulang sesudah jeda. Galat beruntun keenam, galat fatal, batas keras, atau transaksi
+   * gagal: berhenti. Permintaan berhenti (Ctrl+C sekali, BERHENTI, SESI_JAM) memotong jeda.
    */
   async function tanganiGalat(e, label) {
-    if (e instanceof GalatFatal || e instanceof s6.GalatBatasKeras || /masuk blok tetapi gagal/.test(e.message)) throw e;
-    gagalBeruntun += 1;
-    log(`galat pada ${label}: ${pesanGalat(e)}`);
-    if (e instanceof s6.GalatTertunda) await batalkan(e.pintu?.nama ?? K6.berjalan?.akun, e.nonce, e.label);
-    await pulihkan(e instanceof s6.GalatTertunda ? "tertunda" : "galat");
-    if (gagalBeruntun >= BATAS_GAGAL_BERUNTUN) throw new GalatFatal(`${BATAS_GAGAL_BERUNTUN} galat beruntun; berhenti dan lapor`);
-    await tidur(5000);
+    let galat = e, tempat = label;
+    for (;;) {
+      if (galatFatal(galat)) throw galat;
+      gagalBeruntun += 1;
+      log(`galat pada ${tempat}: ${pesanGalat(galat)}`);
+      let gagalPulih = null;
+      try {
+        if (galat instanceof s6.GalatTertunda) await batalkan(galat.pintu?.nama ?? K6.berjalan?.akun, galat.nonce, galat.label);
+        await pulihkan(galat instanceof s6.GalatTertunda ? "tertunda" : "galat");
+      } catch (e2) {
+        if (galatFatal(e2)) throw e2;
+        gagalPulih = e2;
+      }
+      if (gagalBeruntun >= BATAS_GAGAL_BERUNTUN) {
+        if (gagalPulih) log(`galat pada pemulihan: ${pesanGalat(gagalPulih)}`);
+        throw new GalatFatal(`${BATAS_GAGAL_BERUNTUN} galat beruntun; berhenti dan lapor`);
+      }
+      await jedaUlang();
+      if (!gagalPulih || henti.alasan) return;
+      galat = gagalPulih;
+      tempat = "pemulihan";
+    }
+  }
+
+  /** Satu langkah di luar ulangan dan persiapan (pembersihan M3) dengan penanganan galat yang sama (RT13). */
+  async function langkahAman(label, fn) {
+    for (;;) {
+      try {
+        await fn();
+        gagalBeruntun = 0;
+        return true;
+      } catch (e) {
+        await tanganiGalat(e, label);
+      }
+      if (cekHenti()) return false;
+    }
   }
 
   /** Satu ulangan dengan penanganan galat: diulang dengan entitas baru sampai berhasil, galat fatal, atau berhenti. */
@@ -1010,10 +1057,14 @@ async function main() {
         const ks = kv(v);
         for (const [penerima, z] of Object.entries(ks.izin[u.pasien] ?? {})) {
           if (!z.aktif || !/^m2:|^pengganti-m3/.test(z.asal)) continue;
-          await transaksi({ varian: v, sel: "persiapan", nomor: "", akun: u.pasien, fungsi: "cabutIzin", ke: penerima,
-            tujuan: "pembersihan-m3" }, (terkirim) => K.cabutIzin(konteks(v), { pasien: u.pasien, penerima, gasLimit: R.GAS.m3(v),
-            catat: log, terkirim }), { kfrag: false });
-          log(`pembersihan M3 Varian ${v}: ${penerima} dicabut (persiapan)`);
+          const ok = await langkahAman(`pembersihan M3 Varian ${v}`, async () => {
+            if (!kv(v).izin[u.pasien]?.[penerima]?.aktif) return; // sudah dicabut lewat pemulihan
+            await transaksi({ varian: v, sel: "persiapan", nomor: "", akun: u.pasien, fungsi: "cabutIzin", ke: penerima,
+              tujuan: "pembersihan-m3" }, (terkirim) => K.cabutIzin(konteks(v), { pasien: u.pasien, penerima, gasLimit: R.GAS.m3(v),
+              catat: log, terkirim }), { kfrag: false });
+            log(`pembersihan M3 Varian ${v}: ${penerima} dicabut (persiapan)`);
+          });
+          if (!ok) return;
         }
       }
     }

@@ -1,0 +1,14 @@
+INFO:     Started server process [1908]
+INFO:     Waiting for application startup.
+INFO:     proxy: jaringan sepolia, kontrak 0xB3A11…, kfrag tersimpan 24 (dikosongkan karena rantai baru 0, dihapus rekonsiliasi 0)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8601 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63250 - "GET /status HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xC6a8B… dihapus (POST /pencabutan)
+INFO:     127.0.0.1:64610 - "POST /pencabutan HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xcb856… dihapus (POST /pencabutan)
+INFO:     127.0.0.1:52901 - "POST /pencabutan HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x55a05… dihapus (POST /pencabutan)
+INFO:     127.0.0.1:63354 - "POST /pencabutan HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xe51d2… dihapus (POST /pencabutan)
+INFO:     127.0.0.1:52550 - "POST /pencabutan HTTP/1.1" 200 OK

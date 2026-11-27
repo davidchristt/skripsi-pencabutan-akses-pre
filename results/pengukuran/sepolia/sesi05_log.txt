@@ -1,0 +1,11 @@
+=== Pengukuran Tahap 6 Sepolia, sesi 5 — 2026-11-27T00:40:26.613Z ===
+pengaturan: KONEKSI=utama TUNGGU=tanda-terima BAGIAN=semua BACA=berurutan CALON_D6=pernah URUTAN=bergilir
+commit 941539554b66a44fe4279c9be07ecbfc27408493
+berkas pengukuran K30: fhir_10KB.json, fhir_100KB.json, fhir_1MB.json, fhir_5MB.json, fhir_10MB.json cocok dengan SHA256SUMS.txt
+artefak ketiga kontrak cocok dengan sumber yang di-commit (build-info; solc 0.8.24, shanghai, optimizer 200)
+GALAT: Error: getaddrinfo ENOTFOUND eth-sepolia.g.alchemy.com
+    at GetAddrInfoReqWrap.onlookupall [as oncomplete] (node:dns:122:26) {
+  errno: -3008,
+  code: 'ENOTFOUND',
+  syscall: 'getaddrinfo',
+  hostname: 'eth-sepolia.g.alchemy.com'

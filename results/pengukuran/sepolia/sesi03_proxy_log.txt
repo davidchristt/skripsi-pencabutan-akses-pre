@@ -1,0 +1,6 @@
+INFO:     Started server process [39940]
+INFO:     Waiting for application startup.
+INFO:     proxy: jaringan sepolia, kontrak 0xB3A11…, kfrag tersimpan 0 (dikosongkan karena rantai baru 0, dihapus rekonsiliasi 0)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8601 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52444 - "GET /status HTTP/1.1" 200 OK

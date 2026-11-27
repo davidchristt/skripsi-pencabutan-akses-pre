@@ -1,0 +1,45 @@
+=== Pengukuran Tahap 6 Sepolia, sesi 1 — 2026-11-26T09:00:33.776Z ===
+pengaturan: KONEKSI=utama TUNGGU=tanda-terima BAGIAN=semua BACA=berurutan CALON_D6=pernah URUTAN=bergilir PERIKSA_SAJA=1
+commit 0920c75e6aaf550d107cb4718d413edf1a4d8731
+berkas pengukuran K30: fhir_10KB.json, fhir_100KB.json, fhir_1MB.json, fhir_5MB.json, fhir_10MB.json cocok dengan SHA256SUMS.txt
+artefak ketiga kontrak cocok dengan sumber yang di-commit (build-info; solc 0.8.24, shanghai, optimizer 200)
+IPFS: objek uji 49 bita kembali utuh
+klien-umbral menyala: python 3.12.4, umbral 0.3.0
+proxy/.env terbaca kode proxy dan menjawab chainId 11155111
+nonce 39 peserta cocok dengan keadaan; tidak ada transaksi tertunda (Account 1 nonce 116)
+saldo dasar 39 peserta dicatat: 0.11735488583670975 SepoliaETH pada blok 12215483
+batas keras: terpakai 0.0000023325652152 (pendanaan 0.0000023325652152, pengukuran 0 transaksi 0.0) dari 0.0044 SepoliaETH; setiap kiriman diperiksa dengan batas gas × maxFeePerGas
+saldo cukup untuk transaksi terbesar setiap akun; Account 1 0.09407829218820975, terkecil penerima-01 0.000005894523 SepoliaETH; sisa rencana 2307 transaksi
+blok 12215483: base fee 0.000000014 gwei; tip 0.0003 gwei, maxFeePerGas 0.003 gwei
+riwayat 20 blok (12215464–12215483), 0 blok kosong tidak dihitung: tip persentil 10/50/90 (median antar-blok) = 0.000000002 / 0.999999987 / 0.999999987 gwei; tip persentil 50 per blok berkisar 0.000000002–0.999999987 gwei; base fee berkisar 0.000000013–0.000000014 gwei
+waktu bolak-balik RPC (median 10 eth_blockNumber): 27,3 ms (rentang 23,2–30,4)
+RP10 batas gas penyedia: LOLOS; perkiraan 800 CREATE 157962450 gas
+PERIKSA_SAJA: pemeriksaan awal selesai; berhenti sebelum kalibrasi, tidak ada transaksi dikirim
+=== ringkasan sesi ===
+  d1:10KB:r0     V1  0/31  V2  0/31  V3  0/31
+  d1:100KB:r0    V1  0/31  V2  0/31  V3  0/31
+  d1:1MB:r0      V1  0/31  V2  0/31  V3  0/31
+  d1:5MB:r0      V1  0/31  V2  0/31  V3  0/31
+  d1:10MB:r0     V1  0/31  V2  0/31  V3  0/31
+  d1:10KB:r1     V1  0/31  V2  0/31  V3  0/31
+  d1:10KB:r5     V1  0/31  V2  0/31  V3  0/31
+  d1:10KB:r10    V1  0/31  V2  0/31  V3  0/31
+  d2:r0          V1  0/11  V2  0/11  V3  0/11
+  d2:r1          V1  0/11  V2  0/11  V3  0/11
+  d2:r5          V1  0/11  V2  0/11  V3  0/11
+  d2:r10         V1  0/11  V2  0/11  V3  0/11
+  m4:10KB        V1  0/31  V2  0/31  V3  0/31
+  m4:100KB       V1  0/31  V2  0/31  V3  0/31
+  m4:1MB         V1  0/31  V2  0/31  V3  0/31
+  m4:5MB         V1  0/31  V2  0/31  V3  0/31
+  m4:10MB        V1  0/31  V2  0/31  V3  0/31
+  m2:n1          V1  0/31  V2  0/31  V3  0/31
+  m3:n1          V1  0/31  V2  0/31  V3  0/31
+  m2:n10         V1  0/31  V2  0/31  V3  0/31
+  m3:n10         V1  0/31  V2  0/31  V3  0/31
+  m2:n50         V1  0/31  V2  0/31  V3  0/31
+  m3:n50         V1  0/31  V2  0/31  V3  0/31
+  m2:n100        V1  0/31  V2  0/31  V3  0/31
+  m3:n100        V1  0/31  V2  0/31  V3  0/31
+transaksi sesi ini 0; terpakai 0.0000023325652152 dari 0.0044 SepoliaETH; tertunda 0; lama 0.00 jam
+akhir sesi 1: periksa saja

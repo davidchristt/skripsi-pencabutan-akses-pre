@@ -1,0 +1,801 @@
+=== Data pendukung osaka Tahap 6 (K32), simpul Hardhat lokal — 2026-11-28T14:27:04.755Z ===
+rencana: M2 dan M3 pada 1, 10, 50, 100 berkas; 30 ulangan + pemanasan per sel; Varian 1, 2, 3
+commit c16a6cb3c3c40fc8bcdd1ae31e9f09409766c635
+berkas fhir_10KB.json cocok dengan SHA256SUMS.txt
+artefak ketiga kontrak cocok dengan sumber yang di-commit (build-info; solc 0.8.24, shanghai, optimizer 200)
+simpul HardhatNetwork/2.29.1/@nomicfoundation/edr/0.3.8, chainId 31337, blok 0; batas gas blok 60.000.000; base fee awal 1.0 gwei
+IPFS: objek uji 49 bita kembali utuh
+klien-umbral menyala: python 3.12.4, umbral 0.3.0
+penjaga aturan osaka sesuai: kiriman ke akun baru 21.000 gas (blok 1); batas gas 2^24 + 1 ditolak ("could not coalesce error (Transaction gas limit is 16777217 and exceeds transaction gas cap of 16777216)")
+dana lokal 100.0 ETH ke 35 peserta (account1, pasien-m2-n1, pasien-m2-n10, pasien-m2-n50, 31 penerima); setiap kiriman 21.000 gas
+== persiapan Varian 1 (VarianStatis) ==
+kontrak VarianStatis terpasang di 0x7264bDeAEC8ff7FC643eD9d1CC9c1E5aC2b99fE0 (blok 37; 1.188.039 gas)
+kunci publik 35 peserta terdaftar
+persiapan Varian 1 selesai: berkas pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, account1 100
+== persiapan Varian 2 (VarianRotasiKunci) ==
+kontrak VarianRotasiKunci terpasang di 0x14Bc5247921bA89c8a0FC9C9cA67C979E958d480 (blok 234; 1.268.711 gas)
+kunci publik 35 peserta terdaftar
+persiapan Varian 2 selesai: berkas pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, account1 100
+== persiapan Varian 3 (VarianPRE) ==
+kontrak VarianPRE terpasang di 0x9a3bcff7D161E92FC5192125EAD3F605CcB533B9 (blok 431; 1.116.229 gas)
+kunci publik 35 peserta dan kunci verifikasi 4 pasien terdaftar
+persiapan Varian 3 selesai: berkas pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, account1 100
+== sel m2:n1 (30 ulangan + pemanasan; pasien pasien-m2-n1) ==
+[m2:n1 V1 #0] M2 188.885 gas, penerima-01; nol 0; K23 1 versi cocok
+[m2:n1 V2 #0] M2 189.734 gas, penerima-01; nol 0; K23 1 versi cocok
+[m2:n1 V3 #0] M2 48.731 gas, penerima-01
+[m2:n1 V2 #1] M2 189.746 gas, penerima-02; nol 0; K23 1 versi cocok
+[m2:n1 V3 #1] M2 48.731 gas, penerima-02
+[m2:n1 V1 #1] M2 188.885 gas, penerima-02; nol 0; K23 1 versi cocok
+[m2:n1 V3 #2] M2 48.731 gas, penerima-03
+[m2:n1 V1 #2] M2 188.885 gas, penerima-03; nol 0; K23 1 versi cocok
+[m2:n1 V2 #2] M2 189.746 gas, penerima-03; nol 0; K23 1 versi cocok
+[m2:n1 V1 #3] M2 188.885 gas, penerima-04; nol 0; K23 1 versi cocok
+[m2:n1 V2 #3] M2 189.746 gas, penerima-04; nol 0; K23 1 versi cocok
+[m2:n1 V3 #3] M2 48.731 gas, penerima-04
+[m2:n1 V2 #4] M2 189.734 gas, penerima-05; nol 0; K23 1 versi cocok
+[m2:n1 V3 #4] M2 48.731 gas, penerima-05
+[m2:n1 V1 #4] M2 188.873 gas, penerima-05; nol 0; K23 1 versi cocok
+[m2:n1 V3 #5] M2 48.731 gas, penerima-06
+[m2:n1 V1 #5] M2 188.885 gas, penerima-06; nol 0; K23 1 versi cocok
+[m2:n1 V2 #5] M2 189.734 gas, penerima-06; nol 0; K23 1 versi cocok
+[m2:n1 V1 #6] M2 188.885 gas, penerima-07; nol 0; K23 1 versi cocok
+[m2:n1 V2 #6] M2 189.746 gas, penerima-07; nol 0; K23 1 versi cocok
+[m2:n1 V3 #6] M2 48.731 gas, penerima-07
+[m2:n1 V2 #7] M2 189.746 gas, penerima-08; nol 0; K23 1 versi cocok
+[m2:n1 V3 #7] M2 48.731 gas, penerima-08
+[m2:n1 V1 #7] M2 188.885 gas, penerima-08; nol 0; K23 1 versi cocok
+[m2:n1 V3 #8] M2 48.731 gas, penerima-09
+[m2:n1 V1 #8] M2 188.885 gas, penerima-09; nol 0; K23 1 versi cocok
+[m2:n1 V2 #8] M2 189.746 gas, penerima-09; nol 0; K23 1 versi cocok
+[m2:n1 V1 #9] M2 188.873 gas, penerima-10; nol 0; K23 1 versi cocok
+[m2:n1 V2 #9] M2 189.746 gas, penerima-10; nol 0; K23 1 versi cocok
+[m2:n1 V3 #9] M2 48.731 gas, penerima-10
+[m2:n1 V2 #10] M2 189.734 gas, penerima-11; nol 0; K23 1 versi cocok
+[m2:n1 V3 #10] M2 48.731 gas, penerima-11
+[m2:n1 V1 #10] M2 188.873 gas, penerima-11; nol 0; K23 1 versi cocok
+[m2:n1 V3 #11] M2 48.731 gas, penerima-12
+[m2:n1 V1 #11] M2 188.885 gas, penerima-12; nol 0; K23 1 versi cocok
+[m2:n1 V2 #11] M2 189.746 gas, penerima-12; nol 0; K23 1 versi cocok
+[m2:n1 V1 #12] M2 188.885 gas, penerima-13; nol 0; K23 1 versi cocok
+[m2:n1 V2 #12] M2 189.734 gas, penerima-13; nol 0; K23 1 versi cocok
+[m2:n1 V3 #12] M2 48.731 gas, penerima-13
+[m2:n1 V2 #13] M2 189.710 gas, penerima-14; nol 0; K23 1 versi cocok
+[m2:n1 V3 #13] M2 48.707 gas, penerima-14
+[m2:n1 V1 #13] M2 188.861 gas, penerima-14; nol 0; K23 1 versi cocok
+[m2:n1 V3 #14] M2 48.731 gas, penerima-15
+[m2:n1 V1 #14] M2 188.873 gas, penerima-15; nol 0; K23 1 versi cocok
+[m2:n1 V2 #14] M2 189.746 gas, penerima-15; nol 0; K23 1 versi cocok
+[m2:n1 V1 #15] M2 188.885 gas, penerima-16; nol 0; K23 1 versi cocok
+[m2:n1 V2 #15] M2 189.746 gas, penerima-16; nol 0; K23 1 versi cocok
+[m2:n1 V3 #15] M2 48.731 gas, penerima-16
+[m2:n1 V2 #16] M2 189.734 gas, penerima-17; nol 0; K23 1 versi cocok
+[m2:n1 V3 #16] M2 48.731 gas, penerima-17
+[m2:n1 V1 #16] M2 188.873 gas, penerima-17; nol 0; K23 1 versi cocok
+[m2:n1 V3 #17] M2 48.731 gas, penerima-18
+[m2:n1 V1 #17] M2 188.885 gas, penerima-18; nol 0; K23 1 versi cocok
+[m2:n1 V2 #17] M2 189.746 gas, penerima-18; nol 0; K23 1 versi cocok
+[m2:n1 V1 #18] M2 188.885 gas, penerima-19; nol 0; K23 1 versi cocok
+[m2:n1 V2 #18] M2 189.746 gas, penerima-19; nol 0; K23 1 versi cocok
+[m2:n1 V3 #18] M2 48.731 gas, penerima-19
+[m2:n1 V2 #19] M2 189.734 gas, penerima-20; nol 0; K23 1 versi cocok
+[m2:n1 V3 #19] M2 48.731 gas, penerima-20
+[m2:n1 V1 #19] M2 188.861 gas, penerima-20; nol 0; K23 1 versi cocok
+[m2:n1 V3 #20] M2 48.731 gas, penerima-21
+[m2:n1 V1 #20] M2 188.873 gas, penerima-21; nol 0; K23 1 versi cocok
+[m2:n1 V2 #20] M2 189.746 gas, penerima-21; nol 0; K23 1 versi cocok
+[m2:n1 V1 #21] M2 188.885 gas, penerima-22; nol 0; K23 1 versi cocok
+[m2:n1 V2 #21] M2 189.734 gas, penerima-22; nol 0; K23 1 versi cocok
+[m2:n1 V3 #21] M2 48.731 gas, penerima-22
+[m2:n1 V2 #22] M2 189.734 gas, penerima-23; nol 0; K23 1 versi cocok
+[m2:n1 V3 #22] M2 48.731 gas, penerima-23
+[m2:n1 V1 #22] M2 188.873 gas, penerima-23; nol 0; K23 1 versi cocok
+[m2:n1 V3 #23] M2 48.731 gas, penerima-24
+[m2:n1 V1 #23] M2 188.861 gas, penerima-24; nol 0; K23 1 versi cocok
+[m2:n1 V2 #23] M2 189.734 gas, penerima-24; nol 0; K23 1 versi cocok
+[m2:n1 V1 #24] M2 188.885 gas, penerima-25; nol 0; K23 1 versi cocok
+[m2:n1 V2 #24] M2 189.722 gas, penerima-25; nol 0; K23 1 versi cocok
+[m2:n1 V3 #24] M2 48.731 gas, penerima-25
+[m2:n1 V2 #25] M2 189.746 gas, penerima-26; nol 0; K23 1 versi cocok
+[m2:n1 V3 #25] M2 48.731 gas, penerima-26
+[m2:n1 V1 #25] M2 188.885 gas, penerima-26; nol 0; K23 1 versi cocok
+[m2:n1 V3 #26] M2 48.731 gas, penerima-27
+[m2:n1 V1 #26] M2 188.885 gas, penerima-27; nol 0; K23 1 versi cocok
+[m2:n1 V2 #26] M2 189.746 gas, penerima-27; nol 0; K23 1 versi cocok
+[m2:n1 V1 #27] M2 188.885 gas, penerima-28; nol 0; K23 1 versi cocok
+[m2:n1 V2 #27] M2 189.734 gas, penerima-28; nol 0; K23 1 versi cocok
+[m2:n1 V3 #27] M2 48.731 gas, penerima-28
+[m2:n1 V2 #28] M2 189.722 gas, penerima-29; nol 0; K23 1 versi cocok
+[m2:n1 V3 #28] M2 48.731 gas, penerima-29
+[m2:n1 V1 #28] M2 188.873 gas, penerima-29; nol 0; K23 1 versi cocok
+[m2:n1 V3 #29] M2 48.731 gas, penerima-30
+[m2:n1 V1 #29] M2 188.885 gas, penerima-30; nol 0; K23 1 versi cocok
+[m2:n1 V2 #29] M2 189.722 gas, penerima-30; nol 0; K23 1 versi cocok
+[m2:n1 V1 #30] M2 188.885 gas, penerima-31; nol 0; K23 1 versi cocok
+[m2:n1 V2 #30] M2 169.834 gas, penerima-31; nol 1; K23 1 versi cocok
+[m2:n1 V3 #30] M2 48.731 gas, penerima-31
+== sel m3:n1 (30 ulangan + pemanasan; pasien pasien-m2-n1) ==
+[m3:n1 V1 #0] M3 28.772 gas, penerima-01
+[m3:n1 V2 #0] M3 28.794 gas, penerima-01
+[m3:n1 V3 #0] M3 28.794 gas, penerima-01
+[m3:n1 V2 #1] M3 28.794 gas, penerima-02
+[m3:n1 V3 #1] M3 28.794 gas, penerima-02
+[m3:n1 V1 #1] M3 28.772 gas, penerima-02
+[m3:n1 V3 #2] M3 28.794 gas, penerima-03
+[m3:n1 V1 #2] M3 28.772 gas, penerima-03
+[m3:n1 V2 #2] M3 28.794 gas, penerima-03
+[m3:n1 V1 #3] M3 28.772 gas, penerima-04
+[m3:n1 V2 #3] M3 28.794 gas, penerima-04
+[m3:n1 V3 #3] M3 28.794 gas, penerima-04
+[m3:n1 V2 #4] M3 28.794 gas, penerima-05
+[m3:n1 V3 #4] M3 28.794 gas, penerima-05
+[m3:n1 V1 #4] M3 28.772 gas, penerima-05
+[m3:n1 V3 #5] M3 28.794 gas, penerima-06
+[m3:n1 V1 #5] M3 28.772 gas, penerima-06
+[m3:n1 V2 #5] M3 28.794 gas, penerima-06
+[m3:n1 V1 #6] M3 28.772 gas, penerima-07
+[m3:n1 V2 #6] M3 28.794 gas, penerima-07
+[m3:n1 V3 #6] M3 28.794 gas, penerima-07
+[m3:n1 V2 #7] M3 28.794 gas, penerima-08
+[m3:n1 V3 #7] M3 28.794 gas, penerima-08
+[m3:n1 V1 #7] M3 28.772 gas, penerima-08
+[m3:n1 V3 #8] M3 28.794 gas, penerima-09
+[m3:n1 V1 #8] M3 28.772 gas, penerima-09
+[m3:n1 V2 #8] M3 28.794 gas, penerima-09
+[m3:n1 V1 #9] M3 28.772 gas, penerima-10
+[m3:n1 V2 #9] M3 28.794 gas, penerima-10
+[m3:n1 V3 #9] M3 28.794 gas, penerima-10
+[m3:n1 V2 #10] M3 28.794 gas, penerima-11
+[m3:n1 V3 #10] M3 28.794 gas, penerima-11
+[m3:n1 V1 #10] M3 28.772 gas, penerima-11
+[m3:n1 V3 #11] M3 28.794 gas, penerima-12
+[m3:n1 V1 #11] M3 28.772 gas, penerima-12
+[m3:n1 V2 #11] M3 28.794 gas, penerima-12
+[m3:n1 V1 #12] M3 28.772 gas, penerima-13
+[m3:n1 V2 #12] M3 28.794 gas, penerima-13
+[m3:n1 V3 #12] M3 28.794 gas, penerima-13
+[m3:n1 V2 #13] M3 28.770 gas, penerima-14
+[m3:n1 V3 #13] M3 28.770 gas, penerima-14
+[m3:n1 V1 #13] M3 28.748 gas, penerima-14
+[m3:n1 V3 #14] M3 28.794 gas, penerima-15
+[m3:n1 V1 #14] M3 28.772 gas, penerima-15
+[m3:n1 V2 #14] M3 28.794 gas, penerima-15
+[m3:n1 V1 #15] M3 28.772 gas, penerima-16
+[m3:n1 V2 #15] M3 28.794 gas, penerima-16
+[m3:n1 V3 #15] M3 28.794 gas, penerima-16
+[m3:n1 V2 #16] M3 28.794 gas, penerima-17
+[m3:n1 V3 #16] M3 28.794 gas, penerima-17
+[m3:n1 V1 #16] M3 28.772 gas, penerima-17
+[m3:n1 V3 #17] M3 28.794 gas, penerima-18
+[m3:n1 V1 #17] M3 28.772 gas, penerima-18
+[m3:n1 V2 #17] M3 28.794 gas, penerima-18
+[m3:n1 V1 #18] M3 28.772 gas, penerima-19
+[m3:n1 V2 #18] M3 28.794 gas, penerima-19
+[m3:n1 V3 #18] M3 28.794 gas, penerima-19
+[m3:n1 V2 #19] M3 28.794 gas, penerima-20
+[m3:n1 V3 #19] M3 28.794 gas, penerima-20
+[m3:n1 V1 #19] M3 28.772 gas, penerima-20
+[m3:n1 V3 #20] M3 28.794 gas, penerima-21
+[m3:n1 V1 #20] M3 28.772 gas, penerima-21
+[m3:n1 V2 #20] M3 28.794 gas, penerima-21
+[m3:n1 V1 #21] M3 28.772 gas, penerima-22
+[m3:n1 V2 #21] M3 28.794 gas, penerima-22
+[m3:n1 V3 #21] M3 28.794 gas, penerima-22
+[m3:n1 V2 #22] M3 28.794 gas, penerima-23
+[m3:n1 V3 #22] M3 28.794 gas, penerima-23
+[m3:n1 V1 #22] M3 28.772 gas, penerima-23
+[m3:n1 V3 #23] M3 28.794 gas, penerima-24
+[m3:n1 V1 #23] M3 28.772 gas, penerima-24
+[m3:n1 V2 #23] M3 28.794 gas, penerima-24
+[m3:n1 V1 #24] M3 28.772 gas, penerima-25
+[m3:n1 V2 #24] M3 28.794 gas, penerima-25
+[m3:n1 V3 #24] M3 28.794 gas, penerima-25
+[m3:n1 V2 #25] M3 28.794 gas, penerima-26
+[m3:n1 V3 #25] M3 28.794 gas, penerima-26
+[m3:n1 V1 #25] M3 28.772 gas, penerima-26
+[m3:n1 V3 #26] M3 28.794 gas, penerima-27
+[m3:n1 V1 #26] M3 28.772 gas, penerima-27
+[m3:n1 V2 #26] M3 28.794 gas, penerima-27
+[m3:n1 V1 #27] M3 28.772 gas, penerima-28
+[m3:n1 V2 #27] M3 28.794 gas, penerima-28
+[m3:n1 V3 #27] M3 28.794 gas, penerima-28
+[m3:n1 V2 #28] M3 28.794 gas, penerima-29
+[m3:n1 V3 #28] M3 28.794 gas, penerima-29
+[m3:n1 V1 #28] M3 28.772 gas, penerima-29
+[m3:n1 V3 #29] M3 28.794 gas, penerima-30
+[m3:n1 V1 #29] M3 28.772 gas, penerima-30
+[m3:n1 V2 #29] M3 28.794 gas, penerima-30
+[m3:n1 V1 #30] M3 28.772 gas, penerima-31
+[m3:n1 V2 #30] M3 28.794 gas, penerima-31
+[m3:n1 V3 #30] M3 28.794 gas, penerima-31
+== sel m2:n10 (30 ulangan + pemanasan; pasien pasien-m2-n10) ==
+[m2:n10 V1 #0] M2 1.419.907 gas, penerima-01; nol 1; K23 10 versi cocok
+[m2:n10 V2 #0] M2 1.423.072 gas, penerima-01; nol 1; K23 10 versi cocok
+[m2:n10 V3 #0] M2 48.731 gas, penerima-01
+[m2:n10 V2 #1] M2 1.442.936 gas, penerima-02; nol 0; K23 10 versi cocok
+[m2:n10 V3 #1] M2 48.731 gas, penerima-02
+[m2:n10 V1 #1] M2 1.439.831 gas, penerima-02; nol 0; K23 10 versi cocok
+[m2:n10 V3 #2] M2 48.731 gas, penerima-03
+[m2:n10 V1 #2] M2 1.439.855 gas, penerima-03; nol 0; K23 10 versi cocok
+[m2:n10 V2 #2] M2 1.442.960 gas, penerima-03; nol 0; K23 10 versi cocok
+[m2:n10 V1 #3] M2 1.439.831 gas, penerima-04; nol 0; K23 10 versi cocok
+[m2:n10 V2 #3] M2 1.442.912 gas, penerima-04; nol 0; K23 10 versi cocok
+[m2:n10 V3 #3] M2 48.731 gas, penerima-04
+[m2:n10 V2 #4] M2 1.442.948 gas, penerima-05; nol 0; K23 10 versi cocok
+[m2:n10 V3 #4] M2 48.731 gas, penerima-05
+[m2:n10 V1 #4] M2 1.439.819 gas, penerima-05; nol 0; K23 10 versi cocok
+[m2:n10 V3 #5] M2 48.731 gas, penerima-06
+[m2:n10 V1 #5] M2 1.439.843 gas, penerima-06; nol 0; K23 10 versi cocok
+[m2:n10 V2 #5] M2 1.423.036 gas, penerima-06; nol 1; K23 10 versi cocok
+[m2:n10 V1 #6] M2 1.439.831 gas, penerima-07; nol 0; K23 10 versi cocok
+[m2:n10 V2 #6] M2 1.442.960 gas, penerima-07; nol 0; K23 10 versi cocok
+[m2:n10 V3 #6] M2 48.731 gas, penerima-07
+[m2:n10 V2 #7] M2 1.442.960 gas, penerima-08; nol 0; K23 10 versi cocok
+[m2:n10 V3 #7] M2 48.731 gas, penerima-08
+[m2:n10 V1 #7] M2 1.439.867 gas, penerima-08; nol 0; K23 10 versi cocok
+[m2:n10 V3 #8] M2 48.731 gas, penerima-09
+[m2:n10 V1 #8] M2 1.439.807 gas, penerima-09; nol 0; K23 10 versi cocok
+[m2:n10 V2 #8] M2 1.442.948 gas, penerima-09; nol 0; K23 10 versi cocok
+[m2:n10 V1 #9] M2 1.439.831 gas, penerima-10; nol 0; K23 10 versi cocok
+[m2:n10 V2 #9] M2 1.442.960 gas, penerima-10; nol 0; K23 10 versi cocok
+[m2:n10 V3 #9] M2 48.731 gas, penerima-10
+[m2:n10 V2 #10] M2 1.442.984 gas, penerima-11; nol 0; K23 10 versi cocok
+[m2:n10 V3 #10] M2 48.731 gas, penerima-11
+[m2:n10 V1 #10] M2 1.439.819 gas, penerima-11; nol 0; K23 10 versi cocok
+[m2:n10 V3 #11] M2 48.731 gas, penerima-12
+[m2:n10 V1 #11] M2 1.439.831 gas, penerima-12; nol 0; K23 10 versi cocok
+[m2:n10 V2 #11] M2 1.442.936 gas, penerima-12; nol 0; K23 10 versi cocok
+[m2:n10 V1 #12] M2 1.439.831 gas, penerima-13; nol 0; K23 10 versi cocok
+[m2:n10 V2 #12] M2 1.442.900 gas, penerima-13; nol 0; K23 10 versi cocok
+[m2:n10 V3 #12] M2 48.731 gas, penerima-13
+[m2:n10 V2 #13] M2 1.442.900 gas, penerima-14; nol 0; K23 10 versi cocok
+[m2:n10 V3 #13] M2 48.707 gas, penerima-14
+[m2:n10 V1 #13] M2 1.439.819 gas, penerima-14; nol 0; K23 10 versi cocok
+[m2:n10 V3 #14] M2 48.731 gas, penerima-15
+[m2:n10 V1 #14] M2 1.439.807 gas, penerima-15; nol 0; K23 10 versi cocok
+[m2:n10 V2 #14] M2 1.442.960 gas, penerima-15; nol 0; K23 10 versi cocok
+[m2:n10 V1 #15] M2 1.439.807 gas, penerima-16; nol 0; K23 10 versi cocok
+[m2:n10 V2 #15] M2 1.442.960 gas, penerima-16; nol 0; K23 10 versi cocok
+[m2:n10 V3 #15] M2 48.731 gas, penerima-16
+[m2:n10 V2 #16] M2 1.442.912 gas, penerima-17; nol 0; K23 10 versi cocok
+[m2:n10 V3 #16] M2 48.731 gas, penerima-17
+[m2:n10 V1 #16] M2 1.439.807 gas, penerima-17; nol 0; K23 10 versi cocok
+[m2:n10 V3 #17] M2 48.731 gas, penerima-18
+[m2:n10 V1 #17] M2 1.439.867 gas, penerima-18; nol 0; K23 10 versi cocok
+[m2:n10 V2 #17] M2 1.442.948 gas, penerima-18; nol 0; K23 10 versi cocok
+[m2:n10 V1 #18] M2 1.439.879 gas, penerima-19; nol 0; K23 10 versi cocok
+[m2:n10 V2 #18] M2 1.442.912 gas, penerima-19; nol 0; K23 10 versi cocok
+[m2:n10 V3 #18] M2 48.731 gas, penerima-19
+[m2:n10 V2 #19] M2 1.442.948 gas, penerima-20; nol 0; K23 10 versi cocok
+[m2:n10 V3 #19] M2 48.731 gas, penerima-20
+[m2:n10 V1 #19] M2 1.439.879 gas, penerima-20; nol 0; K23 10 versi cocok
+[m2:n10 V3 #20] M2 48.731 gas, penerima-21
+[m2:n10 V1 #20] M2 1.439.843 gas, penerima-21; nol 0; K23 10 versi cocok
+[m2:n10 V2 #20] M2 1.442.960 gas, penerima-21; nol 0; K23 10 versi cocok
+[m2:n10 V1 #21] M2 1.439.843 gas, penerima-22; nol 0; K23 10 versi cocok
+[m2:n10 V2 #21] M2 1.442.972 gas, penerima-22; nol 0; K23 10 versi cocok
+[m2:n10 V3 #21] M2 48.731 gas, penerima-22
+[m2:n10 V2 #22] M2 1.442.972 gas, penerima-23; nol 0; K23 10 versi cocok
+[m2:n10 V3 #22] M2 48.731 gas, penerima-23
+[m2:n10 V1 #22] M2 1.439.843 gas, penerima-23; nol 0; K23 10 versi cocok
+[m2:n10 V3 #23] M2 48.731 gas, penerima-24
+[m2:n10 V1 #23] M2 1.439.747 gas, penerima-24; nol 0; K23 10 versi cocok
+[m2:n10 V2 #23] M2 1.442.900 gas, penerima-24; nol 0; K23 10 versi cocok
+[m2:n10 V1 #24] M2 1.439.819 gas, penerima-25; nol 0; K23 10 versi cocok
+[m2:n10 V2 #24] M2 1.442.912 gas, penerima-25; nol 0; K23 10 versi cocok
+[m2:n10 V3 #24] M2 48.731 gas, penerima-25
+[m2:n10 V2 #25] M2 1.442.960 gas, penerima-26; nol 0; K23 10 versi cocok
+[m2:n10 V3 #25] M2 48.731 gas, penerima-26
+[m2:n10 V1 #25] M2 1.439.855 gas, penerima-26; nol 0; K23 10 versi cocok
+[m2:n10 V3 #26] M2 48.731 gas, penerima-27
+[m2:n10 V1 #26] M2 1.419.895 gas, penerima-27; nol 1; K23 10 versi cocok
+[m2:n10 V2 #26] M2 1.442.960 gas, penerima-27; nol 0; K23 10 versi cocok
+[m2:n10 V1 #27] M2 1.439.855 gas, penerima-28; nol 0; K23 10 versi cocok
+[m2:n10 V2 #27] M2 1.442.936 gas, penerima-28; nol 0; K23 10 versi cocok
+[m2:n10 V3 #27] M2 48.731 gas, penerima-28
+[m2:n10 V2 #28] M2 1.442.948 gas, penerima-29; nol 0; K23 10 versi cocok
+[m2:n10 V3 #28] M2 48.731 gas, penerima-29
+[m2:n10 V1 #28] M2 1.439.855 gas, penerima-29; nol 0; K23 10 versi cocok
+[m2:n10 V3 #29] M2 48.731 gas, penerima-30
+[m2:n10 V1 #29] M2 1.439.855 gas, penerima-30; nol 0; K23 10 versi cocok
+[m2:n10 V2 #29] M2 1.442.912 gas, penerima-30; nol 0; K23 10 versi cocok
+[m2:n10 V1 #30] M2 1.439.807 gas, penerima-31; nol 0; K23 10 versi cocok
+[m2:n10 V2 #30] M2 1.442.924 gas, penerima-31; nol 0; K23 10 versi cocok
+[m2:n10 V3 #30] M2 48.731 gas, penerima-31
+== sel m3:n10 (30 ulangan + pemanasan; pasien pasien-m2-n10) ==
+[m3:n10 V1 #0] M3 28.772 gas, penerima-01
+[m3:n10 V2 #0] M3 28.794 gas, penerima-01
+[m3:n10 V3 #0] M3 28.794 gas, penerima-01
+[m3:n10 V2 #1] M3 28.794 gas, penerima-02
+[m3:n10 V3 #1] M3 28.794 gas, penerima-02
+[m3:n10 V1 #1] M3 28.772 gas, penerima-02
+[m3:n10 V3 #2] M3 28.794 gas, penerima-03
+[m3:n10 V1 #2] M3 28.772 gas, penerima-03
+[m3:n10 V2 #2] M3 28.794 gas, penerima-03
+[m3:n10 V1 #3] M3 28.772 gas, penerima-04
+[m3:n10 V2 #3] M3 28.794 gas, penerima-04
+[m3:n10 V3 #3] M3 28.794 gas, penerima-04
+[m3:n10 V2 #4] M3 28.794 gas, penerima-05
+[m3:n10 V3 #4] M3 28.794 gas, penerima-05
+[m3:n10 V1 #4] M3 28.772 gas, penerima-05
+[m3:n10 V3 #5] M3 28.794 gas, penerima-06
+[m3:n10 V1 #5] M3 28.772 gas, penerima-06
+[m3:n10 V2 #5] M3 28.794 gas, penerima-06
+[m3:n10 V1 #6] M3 28.772 gas, penerima-07
+[m3:n10 V2 #6] M3 28.794 gas, penerima-07
+[m3:n10 V3 #6] M3 28.794 gas, penerima-07
+[m3:n10 V2 #7] M3 28.794 gas, penerima-08
+[m3:n10 V3 #7] M3 28.794 gas, penerima-08
+[m3:n10 V1 #7] M3 28.772 gas, penerima-08
+[m3:n10 V3 #8] M3 28.794 gas, penerima-09
+[m3:n10 V1 #8] M3 28.772 gas, penerima-09
+[m3:n10 V2 #8] M3 28.794 gas, penerima-09
+[m3:n10 V1 #9] M3 28.772 gas, penerima-10
+[m3:n10 V2 #9] M3 28.794 gas, penerima-10
+[m3:n10 V3 #9] M3 28.794 gas, penerima-10
+[m3:n10 V2 #10] M3 28.794 gas, penerima-11
+[m3:n10 V3 #10] M3 28.794 gas, penerima-11
+[m3:n10 V1 #10] M3 28.772 gas, penerima-11
+[m3:n10 V3 #11] M3 28.794 gas, penerima-12
+[m3:n10 V1 #11] M3 28.772 gas, penerima-12
+[m3:n10 V2 #11] M3 28.794 gas, penerima-12
+[m3:n10 V1 #12] M3 28.772 gas, penerima-13
+[m3:n10 V2 #12] M3 28.794 gas, penerima-13
+[m3:n10 V3 #12] M3 28.794 gas, penerima-13
+[m3:n10 V2 #13] M3 28.770 gas, penerima-14
+[m3:n10 V3 #13] M3 28.770 gas, penerima-14
+[m3:n10 V1 #13] M3 28.748 gas, penerima-14
+[m3:n10 V3 #14] M3 28.794 gas, penerima-15
+[m3:n10 V1 #14] M3 28.772 gas, penerima-15
+[m3:n10 V2 #14] M3 28.794 gas, penerima-15
+[m3:n10 V1 #15] M3 28.772 gas, penerima-16
+[m3:n10 V2 #15] M3 28.794 gas, penerima-16
+[m3:n10 V3 #15] M3 28.794 gas, penerima-16
+[m3:n10 V2 #16] M3 28.794 gas, penerima-17
+[m3:n10 V3 #16] M3 28.794 gas, penerima-17
+[m3:n10 V1 #16] M3 28.772 gas, penerima-17
+[m3:n10 V3 #17] M3 28.794 gas, penerima-18
+[m3:n10 V1 #17] M3 28.772 gas, penerima-18
+[m3:n10 V2 #17] M3 28.794 gas, penerima-18
+[m3:n10 V1 #18] M3 28.772 gas, penerima-19
+[m3:n10 V2 #18] M3 28.794 gas, penerima-19
+[m3:n10 V3 #18] M3 28.794 gas, penerima-19
+[m3:n10 V2 #19] M3 28.794 gas, penerima-20
+[m3:n10 V3 #19] M3 28.794 gas, penerima-20
+[m3:n10 V1 #19] M3 28.772 gas, penerima-20
+[m3:n10 V3 #20] M3 28.794 gas, penerima-21
+[m3:n10 V1 #20] M3 28.772 gas, penerima-21
+[m3:n10 V2 #20] M3 28.794 gas, penerima-21
+[m3:n10 V1 #21] M3 28.772 gas, penerima-22
+[m3:n10 V2 #21] M3 28.794 gas, penerima-22
+[m3:n10 V3 #21] M3 28.794 gas, penerima-22
+[m3:n10 V2 #22] M3 28.794 gas, penerima-23
+[m3:n10 V3 #22] M3 28.794 gas, penerima-23
+[m3:n10 V1 #22] M3 28.772 gas, penerima-23
+[m3:n10 V3 #23] M3 28.794 gas, penerima-24
+[m3:n10 V1 #23] M3 28.772 gas, penerima-24
+[m3:n10 V2 #23] M3 28.794 gas, penerima-24
+[m3:n10 V1 #24] M3 28.772 gas, penerima-25
+[m3:n10 V2 #24] M3 28.794 gas, penerima-25
+[m3:n10 V3 #24] M3 28.794 gas, penerima-25
+[m3:n10 V2 #25] M3 28.794 gas, penerima-26
+[m3:n10 V3 #25] M3 28.794 gas, penerima-26
+[m3:n10 V1 #25] M3 28.772 gas, penerima-26
+[m3:n10 V3 #26] M3 28.794 gas, penerima-27
+[m3:n10 V1 #26] M3 28.772 gas, penerima-27
+[m3:n10 V2 #26] M3 28.794 gas, penerima-27
+[m3:n10 V1 #27] M3 28.772 gas, penerima-28
+[m3:n10 V2 #27] M3 28.794 gas, penerima-28
+[m3:n10 V3 #27] M3 28.794 gas, penerima-28
+[m3:n10 V2 #28] M3 28.794 gas, penerima-29
+[m3:n10 V3 #28] M3 28.794 gas, penerima-29
+[m3:n10 V1 #28] M3 28.772 gas, penerima-29
+[m3:n10 V3 #29] M3 28.794 gas, penerima-30
+[m3:n10 V1 #29] M3 28.772 gas, penerima-30
+[m3:n10 V2 #29] M3 28.794 gas, penerima-30
+[m3:n10 V1 #30] M3 28.772 gas, penerima-31
+[m3:n10 V2 #30] M3 28.794 gas, penerima-31
+[m3:n10 V3 #30] M3 28.794 gas, penerima-31
+== sel m2:n50 (30 ulangan + pemanasan; pasien pasien-m2-n50) ==
+[m2:n50 V1 #0] M2 6.999.587 gas, penerima-01; nol 0; K23 50 versi cocok
+[m2:n50 V2 #0] M2 7.012.736 gas, penerima-01; nol 0; K23 50 versi cocok
+[m2:n50 V3 #0] M2 48.731 gas, penerima-01
+[m2:n50 V2 #1] M2 6.992.788 gas, penerima-02; nol 1; K23 50 versi cocok
+[m2:n50 V3 #1] M2 48.731 gas, penerima-02
+[m2:n50 V1 #1] M2 6.999.491 gas, penerima-02; nol 0; K23 50 versi cocok
+[m2:n50 V3 #2] M2 48.731 gas, penerima-03
+[m2:n50 V1 #2] M2 6.999.503 gas, penerima-03; nol 0; K23 50 versi cocok
+[m2:n50 V2 #2] M2 7.012.640 gas, penerima-03; nol 0; K23 50 versi cocok
+[m2:n50 V1 #3] M2 6.999.491 gas, penerima-04; nol 0; K23 50 versi cocok
+[m2:n50 V2 #3] M2 6.972.912 gas, penerima-04; nol 2; K23 50 versi cocok
+[m2:n50 V3 #3] M2 48.731 gas, penerima-04
+[m2:n50 V2 #4] M2 7.012.724 gas, penerima-05; nol 0; K23 50 versi cocok
+[m2:n50 V3 #4] M2 48.731 gas, penerima-05
+[m2:n50 V1 #4] M2 6.999.539 gas, penerima-05; nol 0; K23 50 versi cocok
+[m2:n50 V3 #5] M2 48.731 gas, penerima-06
+[m2:n50 V1 #5] M2 6.999.455 gas, penerima-06; nol 0; K23 50 versi cocok
+[m2:n50 V2 #5] M2 7.012.796 gas, penerima-06; nol 0; K23 50 versi cocok
+[m2:n50 V1 #6] M2 6.999.587 gas, penerima-07; nol 0; K23 50 versi cocok
+[m2:n50 V2 #6] M2 6.992.872 gas, penerima-07; nol 1; K23 50 versi cocok
+[m2:n50 V3 #6] M2 48.731 gas, penerima-07
+[m2:n50 V2 #7] M2 7.012.700 gas, penerima-08; nol 0; K23 50 versi cocok
+[m2:n50 V3 #7] M2 48.731 gas, penerima-08
+[m2:n50 V1 #7] M2 6.999.515 gas, penerima-08; nol 0; K23 50 versi cocok
+[m2:n50 V3 #8] M2 48.731 gas, penerima-09
+[m2:n50 V1 #8] M2 6.999.647 gas, penerima-09; nol 0; K23 50 versi cocok
+[m2:n50 V2 #8] M2 7.012.748 gas, penerima-09; nol 0; K23 50 versi cocok
+[m2:n50 V1 #9] M2 6.979.771 gas, penerima-10; nol 1; K23 50 versi cocok
+[m2:n50 V2 #9] M2 7.012.724 gas, penerima-10; nol 0; K23 50 versi cocok
+[m2:n50 V3 #9] M2 48.731 gas, penerima-10
+[m2:n50 V2 #10] M2 7.012.832 gas, penerima-11; nol 0; K23 50 versi cocok
+[m2:n50 V3 #10] M2 48.731 gas, penerima-11
+[m2:n50 V1 #10] M2 6.999.359 gas, penerima-11; nol 0; K23 50 versi cocok
+[m2:n50 V3 #11] M2 48.731 gas, penerima-12
+[m2:n50 V1 #11] M2 6.999.659 gas, penerima-12; nol 0; K23 50 versi cocok
+[m2:n50 V2 #11] M2 7.012.712 gas, penerima-12; nol 0; K23 50 versi cocok
+[m2:n50 V1 #12] M2 6.999.503 gas, penerima-13; nol 0; K23 50 versi cocok
+[m2:n50 V2 #12] M2 7.012.712 gas, penerima-13; nol 0; K23 50 versi cocok
+[m2:n50 V3 #12] M2 48.731 gas, penerima-13
+[m2:n50 V2 #13] M2 7.012.688 gas, penerima-14; nol 0; K23 50 versi cocok
+[m2:n50 V3 #13] M2 48.707 gas, penerima-14
+[m2:n50 V1 #13] M2 6.999.503 gas, penerima-14; nol 0; K23 50 versi cocok
+[m2:n50 V3 #14] M2 48.731 gas, penerima-15
+[m2:n50 V1 #14] M2 6.999.563 gas, penerima-15; nol 0; K23 50 versi cocok
+[m2:n50 V2 #14] M2 7.012.784 gas, penerima-15; nol 0; K23 50 versi cocok
+[m2:n50 V1 #15] M2 6.999.551 gas, penerima-16; nol 0; K23 50 versi cocok
+[m2:n50 V2 #15] M2 7.012.724 gas, penerima-16; nol 0; K23 50 versi cocok
+[m2:n50 V3 #15] M2 48.731 gas, penerima-16
+[m2:n50 V2 #16] M2 7.012.796 gas, penerima-17; nol 0; K23 50 versi cocok
+[m2:n50 V3 #16] M2 48.731 gas, penerima-17
+[m2:n50 V1 #16] M2 6.999.551 gas, penerima-17; nol 0; K23 50 versi cocok
+[m2:n50 V3 #17] M2 48.731 gas, penerima-18
+[m2:n50 V1 #17] M2 6.999.551 gas, penerima-18; nol 0; K23 50 versi cocok
+[m2:n50 V2 #17] M2 6.992.836 gas, penerima-18; nol 1; K23 50 versi cocok
+[m2:n50 V1 #18] M2 6.999.683 gas, penerima-19; nol 0; K23 50 versi cocok
+[m2:n50 V2 #18] M2 7.012.760 gas, penerima-19; nol 0; K23 50 versi cocok
+[m2:n50 V3 #18] M2 48.731 gas, penerima-19
+[m2:n50 V2 #19] M2 7.012.676 gas, penerima-20; nol 0; K23 50 versi cocok
+[m2:n50 V3 #19] M2 48.731 gas, penerima-20
+[m2:n50 V1 #19] M2 6.999.647 gas, penerima-20; nol 0; K23 50 versi cocok
+[m2:n50 V3 #20] M2 48.731 gas, penerima-21
+[m2:n50 V1 #20] M2 6.999.611 gas, penerima-21; nol 0; K23 50 versi cocok
+[m2:n50 V2 #20] M2 7.012.748 gas, penerima-21; nol 0; K23 50 versi cocok
+[m2:n50 V1 #21] M2 6.999.575 gas, penerima-22; nol 0; K23 50 versi cocok
+[m2:n50 V2 #21] M2 7.012.724 gas, penerima-22; nol 0; K23 50 versi cocok
+[m2:n50 V3 #21] M2 48.731 gas, penerima-22
+[m2:n50 V2 #22] M2 7.012.832 gas, penerima-23; nol 0; K23 50 versi cocok
+[m2:n50 V3 #22] M2 48.731 gas, penerima-23
+[m2:n50 V1 #22] M2 6.999.563 gas, penerima-23; nol 0; K23 50 versi cocok
+[m2:n50 V3 #23] M2 48.731 gas, penerima-24
+[m2:n50 V1 #23] M2 6.999.563 gas, penerima-24; nol 0; K23 50 versi cocok
+[m2:n50 V2 #23] M2 7.012.820 gas, penerima-24; nol 0; K23 50 versi cocok
+[m2:n50 V1 #24] M2 6.999.563 gas, penerima-25; nol 0; K23 50 versi cocok
+[m2:n50 V2 #24] M2 7.012.760 gas, penerima-25; nol 0; K23 50 versi cocok
+[m2:n50 V3 #24] M2 48.731 gas, penerima-25
+[m2:n50 V2 #25] M2 7.012.664 gas, penerima-26; nol 0; K23 50 versi cocok
+[m2:n50 V3 #25] M2 48.731 gas, penerima-26
+[m2:n50 V1 #25] M2 6.979.603 gas, penerima-26; nol 1; K23 50 versi cocok
+[m2:n50 V3 #26] M2 48.731 gas, penerima-27
+[m2:n50 V1 #26] M2 6.999.539 gas, penerima-27; nol 0; K23 50 versi cocok
+[m2:n50 V2 #26] M2 7.012.712 gas, penerima-27; nol 0; K23 50 versi cocok
+[m2:n50 V1 #27] M2 6.999.611 gas, penerima-28; nol 0; K23 50 versi cocok
+[m2:n50 V2 #27] M2 7.012.820 gas, penerima-28; nol 0; K23 50 versi cocok
+[m2:n50 V3 #27] M2 48.731 gas, penerima-28
+[m2:n50 V2 #28] M2 7.012.832 gas, penerima-29; nol 0; K23 50 versi cocok
+[m2:n50 V3 #28] M2 48.731 gas, penerima-29
+[m2:n50 V1 #28] M2 6.979.543 gas, penerima-29; nol 1; K23 50 versi cocok
+[m2:n50 V3 #29] M2 48.731 gas, penerima-30
+[m2:n50 V1 #29] M2 6.979.651 gas, penerima-30; nol 1; K23 50 versi cocok
+[m2:n50 V2 #29] M2 7.012.760 gas, penerima-30; nol 0; K23 50 versi cocok
+[m2:n50 V1 #30] M2 6.999.515 gas, penerima-31; nol 0; K23 50 versi cocok
+[m2:n50 V2 #30] M2 7.012.688 gas, penerima-31; nol 0; K23 50 versi cocok
+[m2:n50 V3 #30] M2 48.731 gas, penerima-31
+== sel m3:n50 (30 ulangan + pemanasan; pasien pasien-m2-n50) ==
+[m3:n50 V1 #0] M3 28.772 gas, penerima-01
+[m3:n50 V2 #0] M3 28.794 gas, penerima-01
+[m3:n50 V3 #0] M3 28.794 gas, penerima-01
+[m3:n50 V2 #1] M3 28.794 gas, penerima-02
+[m3:n50 V3 #1] M3 28.794 gas, penerima-02
+[m3:n50 V1 #1] M3 28.772 gas, penerima-02
+[m3:n50 V3 #2] M3 28.794 gas, penerima-03
+[m3:n50 V1 #2] M3 28.772 gas, penerima-03
+[m3:n50 V2 #2] M3 28.794 gas, penerima-03
+[m3:n50 V1 #3] M3 28.772 gas, penerima-04
+[m3:n50 V2 #3] M3 28.794 gas, penerima-04
+[m3:n50 V3 #3] M3 28.794 gas, penerima-04
+[m3:n50 V2 #4] M3 28.794 gas, penerima-05
+[m3:n50 V3 #4] M3 28.794 gas, penerima-05
+[m3:n50 V1 #4] M3 28.772 gas, penerima-05
+[m3:n50 V3 #5] M3 28.794 gas, penerima-06
+[m3:n50 V1 #5] M3 28.772 gas, penerima-06
+[m3:n50 V2 #5] M3 28.794 gas, penerima-06
+[m3:n50 V1 #6] M3 28.772 gas, penerima-07
+[m3:n50 V2 #6] M3 28.794 gas, penerima-07
+[m3:n50 V3 #6] M3 28.794 gas, penerima-07
+[m3:n50 V2 #7] M3 28.794 gas, penerima-08
+[m3:n50 V3 #7] M3 28.794 gas, penerima-08
+[m3:n50 V1 #7] M3 28.772 gas, penerima-08
+[m3:n50 V3 #8] M3 28.794 gas, penerima-09
+[m3:n50 V1 #8] M3 28.772 gas, penerima-09
+[m3:n50 V2 #8] M3 28.794 gas, penerima-09
+[m3:n50 V1 #9] M3 28.772 gas, penerima-10
+[m3:n50 V2 #9] M3 28.794 gas, penerima-10
+[m3:n50 V3 #9] M3 28.794 gas, penerima-10
+[m3:n50 V2 #10] M3 28.794 gas, penerima-11
+[m3:n50 V3 #10] M3 28.794 gas, penerima-11
+[m3:n50 V1 #10] M3 28.772 gas, penerima-11
+[m3:n50 V3 #11] M3 28.794 gas, penerima-12
+[m3:n50 V1 #11] M3 28.772 gas, penerima-12
+[m3:n50 V2 #11] M3 28.794 gas, penerima-12
+[m3:n50 V1 #12] M3 28.772 gas, penerima-13
+[m3:n50 V2 #12] M3 28.794 gas, penerima-13
+[m3:n50 V3 #12] M3 28.794 gas, penerima-13
+[m3:n50 V2 #13] M3 28.770 gas, penerima-14
+[m3:n50 V3 #13] M3 28.770 gas, penerima-14
+[m3:n50 V1 #13] M3 28.748 gas, penerima-14
+[m3:n50 V3 #14] M3 28.794 gas, penerima-15
+[m3:n50 V1 #14] M3 28.772 gas, penerima-15
+[m3:n50 V2 #14] M3 28.794 gas, penerima-15
+[m3:n50 V1 #15] M3 28.772 gas, penerima-16
+[m3:n50 V2 #15] M3 28.794 gas, penerima-16
+[m3:n50 V3 #15] M3 28.794 gas, penerima-16
+[m3:n50 V2 #16] M3 28.794 gas, penerima-17
+[m3:n50 V3 #16] M3 28.794 gas, penerima-17
+[m3:n50 V1 #16] M3 28.772 gas, penerima-17
+[m3:n50 V3 #17] M3 28.794 gas, penerima-18
+[m3:n50 V1 #17] M3 28.772 gas, penerima-18
+[m3:n50 V2 #17] M3 28.794 gas, penerima-18
+[m3:n50 V1 #18] M3 28.772 gas, penerima-19
+[m3:n50 V2 #18] M3 28.794 gas, penerima-19
+[m3:n50 V3 #18] M3 28.794 gas, penerima-19
+[m3:n50 V2 #19] M3 28.794 gas, penerima-20
+[m3:n50 V3 #19] M3 28.794 gas, penerima-20
+[m3:n50 V1 #19] M3 28.772 gas, penerima-20
+[m3:n50 V3 #20] M3 28.794 gas, penerima-21
+[m3:n50 V1 #20] M3 28.772 gas, penerima-21
+[m3:n50 V2 #20] M3 28.794 gas, penerima-21
+[m3:n50 V1 #21] M3 28.772 gas, penerima-22
+[m3:n50 V2 #21] M3 28.794 gas, penerima-22
+[m3:n50 V3 #21] M3 28.794 gas, penerima-22
+[m3:n50 V2 #22] M3 28.794 gas, penerima-23
+[m3:n50 V3 #22] M3 28.794 gas, penerima-23
+[m3:n50 V1 #22] M3 28.772 gas, penerima-23
+[m3:n50 V3 #23] M3 28.794 gas, penerima-24
+[m3:n50 V1 #23] M3 28.772 gas, penerima-24
+[m3:n50 V2 #23] M3 28.794 gas, penerima-24
+[m3:n50 V1 #24] M3 28.772 gas, penerima-25
+[m3:n50 V2 #24] M3 28.794 gas, penerima-25
+[m3:n50 V3 #24] M3 28.794 gas, penerima-25
+[m3:n50 V2 #25] M3 28.794 gas, penerima-26
+[m3:n50 V3 #25] M3 28.794 gas, penerima-26
+[m3:n50 V1 #25] M3 28.772 gas, penerima-26
+[m3:n50 V3 #26] M3 28.794 gas, penerima-27
+[m3:n50 V1 #26] M3 28.772 gas, penerima-27
+[m3:n50 V2 #26] M3 28.794 gas, penerima-27
+[m3:n50 V1 #27] M3 28.772 gas, penerima-28
+[m3:n50 V2 #27] M3 28.794 gas, penerima-28
+[m3:n50 V3 #27] M3 28.794 gas, penerima-28
+[m3:n50 V2 #28] M3 28.794 gas, penerima-29
+[m3:n50 V3 #28] M3 28.794 gas, penerima-29
+[m3:n50 V1 #28] M3 28.772 gas, penerima-29
+[m3:n50 V3 #29] M3 28.794 gas, penerima-30
+[m3:n50 V1 #29] M3 28.772 gas, penerima-30
+[m3:n50 V2 #29] M3 28.794 gas, penerima-30
+[m3:n50 V1 #30] M3 28.772 gas, penerima-31
+[m3:n50 V2 #30] M3 28.794 gas, penerima-31
+[m3:n50 V3 #30] M3 28.794 gas, penerima-31
+== sel m2:n100 (30 ulangan + pemanasan; pasien account1) ==
+[m2:n100 V1 #0] M2 13.929.319 gas, penerima-01; nol 1; K23 100 versi cocok
+[m2:n100 V2 #0] M2 13.974.896 gas, penerima-01; nol 0; K23 100 versi cocok
+[m2:n100 V3 #0] M2 48.731 gas, penerima-01
+[m2:n100 V2 #1] M2 13.975.124 gas, penerima-02; nol 0; K23 100 versi cocok
+[m2:n100 V3 #1] M2 48.731 gas, penerima-02
+[m2:n100 V1 #1] M2 13.929.379 gas, penerima-02; nol 1; K23 100 versi cocok
+[m2:n100 V3 #2] M2 48.731 gas, penerima-03
+[m2:n100 V1 #2] M2 13.949.207 gas, penerima-03; nol 0; K23 100 versi cocok
+[m2:n100 V2 #2] M2 13.975.148 gas, penerima-03; nol 0; K23 100 versi cocok
+[m2:n100 V1 #3] M2 13.949.123 gas, penerima-04; nol 0; K23 100 versi cocok
+[m2:n100 V2 #3] M2 13.955.044 gas, penerima-04; nol 1; K23 100 versi cocok
+[m2:n100 V3 #3] M2 48.731 gas, penerima-04
+[m2:n100 V2 #4] M2 13.974.956 gas, penerima-05; nol 0; K23 100 versi cocok
+[m2:n100 V3 #4] M2 48.731 gas, penerima-05
+[m2:n100 V1 #4] M2 13.889.495 gas, penerima-05; nol 3; K23 100 versi cocok
+[m2:n100 V3 #5] M2 48.731 gas, penerima-06
+[m2:n100 V1 #5] M2 13.949.135 gas, penerima-06; nol 0; K23 100 versi cocok
+[m2:n100 V2 #5] M2 13.955.032 gas, penerima-06; nol 1; K23 100 versi cocok
+[m2:n100 V1 #6] M2 13.949.159 gas, penerima-07; nol 0; K23 100 versi cocok
+[m2:n100 V2 #6] M2 13.974.980 gas, penerima-07; nol 0; K23 100 versi cocok
+[m2:n100 V3 #6] M2 48.731 gas, penerima-07
+[m2:n100 V2 #7] M2 13.975.016 gas, penerima-08; nol 0; K23 100 versi cocok
+[m2:n100 V3 #7] M2 48.731 gas, penerima-08
+[m2:n100 V1 #7] M2 13.949.291 gas, penerima-08; nol 0; K23 100 versi cocok
+[m2:n100 V3 #8] M2 48.731 gas, penerima-09
+[m2:n100 V1 #8] M2 13.929.175 gas, penerima-09; nol 1; K23 100 versi cocok
+[m2:n100 V2 #8] M2 13.954.996 gas, penerima-09; nol 1; K23 100 versi cocok
+[m2:n100 V1 #9] M2 13.949.231 gas, penerima-10; nol 0; K23 100 versi cocok
+[m2:n100 V2 #9] M2 13.935.252 gas, penerima-10; nol 2; K23 100 versi cocok
+[m2:n100 V3 #9] M2 48.731 gas, penerima-10
+[m2:n100 V2 #10] M2 13.975.064 gas, penerima-11; nol 0; K23 100 versi cocok
+[m2:n100 V3 #10] M2 48.731 gas, penerima-11
+[m2:n100 V1 #10] M2 13.929.331 gas, penerima-11; nol 1; K23 100 versi cocok
+[m2:n100 V3 #11] M2 48.731 gas, penerima-12
+[m2:n100 V1 #11] M2 13.949.231 gas, penerima-12; nol 0; K23 100 versi cocok
+[m2:n100 V2 #11] M2 13.975.064 gas, penerima-12; nol 0; K23 100 versi cocok
+[m2:n100 V1 #12] M2 13.929.247 gas, penerima-13; nol 1; K23 100 versi cocok
+[m2:n100 V2 #12] M2 13.974.980 gas, penerima-13; nol 0; K23 100 versi cocok
+[m2:n100 V3 #12] M2 48.731 gas, penerima-13
+[m2:n100 V2 #13] M2 13.955.212 gas, penerima-14; nol 1; K23 100 versi cocok
+[m2:n100 V3 #13] M2 48.707 gas, penerima-14
+[m2:n100 V1 #13] M2 13.949.051 gas, penerima-14; nol 0; K23 100 versi cocok
+[m2:n100 V3 #14] M2 48.731 gas, penerima-15
+[m2:n100 V1 #14] M2 13.929.163 gas, penerima-15; nol 1; K23 100 versi cocok
+[m2:n100 V2 #14] M2 13.974.908 gas, penerima-15; nol 0; K23 100 versi cocok
+[m2:n100 V1 #15] M2 13.929.211 gas, penerima-16; nol 1; K23 100 versi cocok
+[m2:n100 V2 #15] M2 13.975.004 gas, penerima-16; nol 0; K23 100 versi cocok
+[m2:n100 V3 #15] M2 48.731 gas, penerima-16
+[m2:n100 V2 #16] M2 13.974.968 gas, penerima-17; nol 0; K23 100 versi cocok
+[m2:n100 V3 #16] M2 48.731 gas, penerima-17
+[m2:n100 V1 #16] M2 13.929.271 gas, penerima-17; nol 1; K23 100 versi cocok
+[m2:n100 V3 #17] M2 48.731 gas, penerima-18
+[m2:n100 V1 #17] M2 13.949.159 gas, penerima-18; nol 0; K23 100 versi cocok
+[m2:n100 V2 #17] M2 13.975.028 gas, penerima-18; nol 0; K23 100 versi cocok
+[m2:n100 V1 #18] M2 13.949.315 gas, penerima-19; nol 0; K23 100 versi cocok
+[m2:n100 V2 #18] M2 13.955.116 gas, penerima-19; nol 1; K23 100 versi cocok
+[m2:n100 V3 #18] M2 48.731 gas, penerima-19
+[m2:n100 V2 #19] M2 13.975.052 gas, penerima-20; nol 0; K23 100 versi cocok
+[m2:n100 V3 #19] M2 48.731 gas, penerima-20
+[m2:n100 V1 #19] M2 13.949.243 gas, penerima-20; nol 0; K23 100 versi cocok
+[m2:n100 V3 #20] M2 48.731 gas, penerima-21
+[m2:n100 V1 #20] M2 13.949.207 gas, penerima-21; nol 0; K23 100 versi cocok
+[m2:n100 V2 #20] M2 13.955.332 gas, penerima-21; nol 1; K23 100 versi cocok
+[m2:n100 V1 #21] M2 13.929.307 gas, penerima-22; nol 1; K23 100 versi cocok
+[m2:n100 V2 #21] M2 13.974.956 gas, penerima-22; nol 0; K23 100 versi cocok
+[m2:n100 V3 #21] M2 48.731 gas, penerima-22
+[m2:n100 V2 #22] M2 13.955.140 gas, penerima-23; nol 1; K23 100 versi cocok
+[m2:n100 V3 #22] M2 48.731 gas, penerima-23
+[m2:n100 V1 #22] M2 13.929.307 gas, penerima-23; nol 1; K23 100 versi cocok
+[m2:n100 V3 #23] M2 48.731 gas, penerima-24
+[m2:n100 V1 #23] M2 13.949.135 gas, penerima-24; nol 0; K23 100 versi cocok
+[m2:n100 V2 #23] M2 13.974.956 gas, penerima-24; nol 0; K23 100 versi cocok
+[m2:n100 V1 #24] M2 13.949.135 gas, penerima-25; nol 0; K23 100 versi cocok
+[m2:n100 V2 #24] M2 13.955.176 gas, penerima-25; nol 1; K23 100 versi cocok
+[m2:n100 V3 #24] M2 48.731 gas, penerima-25
+[m2:n100 V2 #25] M2 13.974.812 gas, penerima-26; nol 0; K23 100 versi cocok
+[m2:n100 V3 #25] M2 48.731 gas, penerima-26
+[m2:n100 V1 #25] M2 13.949.183 gas, penerima-26; nol 0; K23 100 versi cocok
+[m2:n100 V3 #26] M2 48.731 gas, penerima-27
+[m2:n100 V1 #26] M2 13.949.183 gas, penerima-27; nol 0; K23 100 versi cocok
+[m2:n100 V2 #26] M2 13.955.056 gas, penerima-27; nol 1; K23 100 versi cocok
+[m2:n100 V1 #27] M2 13.949.243 gas, penerima-28; nol 0; K23 100 versi cocok
+[m2:n100 V2 #27] M2 13.975.004 gas, penerima-28; nol 0; K23 100 versi cocok
+[m2:n100 V3 #27] M2 48.731 gas, penerima-28
+[m2:n100 V2 #28] M2 13.955.140 gas, penerima-29; nol 1; K23 100 versi cocok
+[m2:n100 V3 #28] M2 48.731 gas, penerima-29
+[m2:n100 V1 #28] M2 13.949.327 gas, penerima-29; nol 0; K23 100 versi cocok
+[m2:n100 V3 #29] M2 48.731 gas, penerima-30
+[m2:n100 V1 #29] M2 13.909.443 gas, penerima-30; nol 2; K23 100 versi cocok
+[m2:n100 V2 #29] M2 13.954.984 gas, penerima-30; nol 1; K23 100 versi cocok
+[m2:n100 V1 #30] M2 13.949.243 gas, penerima-31; nol 0; K23 100 versi cocok
+[m2:n100 V2 #30] M2 13.975.148 gas, penerima-31; nol 0; K23 100 versi cocok
+[m2:n100 V3 #30] M2 48.731 gas, penerima-31
+== sel m3:n100 (30 ulangan + pemanasan; pasien account1) ==
+[m3:n100 V1 #0] M3 28.772 gas, penerima-01
+[m3:n100 V2 #0] M3 28.794 gas, penerima-01
+[m3:n100 V3 #0] M3 28.794 gas, penerima-01
+[m3:n100 V2 #1] M3 28.794 gas, penerima-02
+[m3:n100 V3 #1] M3 28.794 gas, penerima-02
+[m3:n100 V1 #1] M3 28.772 gas, penerima-02
+[m3:n100 V3 #2] M3 28.794 gas, penerima-03
+[m3:n100 V1 #2] M3 28.772 gas, penerima-03
+[m3:n100 V2 #2] M3 28.794 gas, penerima-03
+[m3:n100 V1 #3] M3 28.772 gas, penerima-04
+[m3:n100 V2 #3] M3 28.794 gas, penerima-04
+[m3:n100 V3 #3] M3 28.794 gas, penerima-04
+[m3:n100 V2 #4] M3 28.794 gas, penerima-05
+[m3:n100 V3 #4] M3 28.794 gas, penerima-05
+[m3:n100 V1 #4] M3 28.772 gas, penerima-05
+[m3:n100 V3 #5] M3 28.794 gas, penerima-06
+[m3:n100 V1 #5] M3 28.772 gas, penerima-06
+[m3:n100 V2 #5] M3 28.794 gas, penerima-06
+[m3:n100 V1 #6] M3 28.772 gas, penerima-07
+[m3:n100 V2 #6] M3 28.794 gas, penerima-07
+[m3:n100 V3 #6] M3 28.794 gas, penerima-07
+[m3:n100 V2 #7] M3 28.794 gas, penerima-08
+[m3:n100 V3 #7] M3 28.794 gas, penerima-08
+[m3:n100 V1 #7] M3 28.772 gas, penerima-08
+[m3:n100 V3 #8] M3 28.794 gas, penerima-09
+[m3:n100 V1 #8] M3 28.772 gas, penerima-09
+[m3:n100 V2 #8] M3 28.794 gas, penerima-09
+[m3:n100 V1 #9] M3 28.772 gas, penerima-10
+[m3:n100 V2 #9] M3 28.794 gas, penerima-10
+[m3:n100 V3 #9] M3 28.794 gas, penerima-10
+[m3:n100 V2 #10] M3 28.794 gas, penerima-11
+[m3:n100 V3 #10] M3 28.794 gas, penerima-11
+[m3:n100 V1 #10] M3 28.772 gas, penerima-11
+[m3:n100 V3 #11] M3 28.794 gas, penerima-12
+[m3:n100 V1 #11] M3 28.772 gas, penerima-12
+[m3:n100 V2 #11] M3 28.794 gas, penerima-12
+[m3:n100 V1 #12] M3 28.772 gas, penerima-13
+[m3:n100 V2 #12] M3 28.794 gas, penerima-13
+[m3:n100 V3 #12] M3 28.794 gas, penerima-13
+[m3:n100 V2 #13] M3 28.770 gas, penerima-14
+[m3:n100 V3 #13] M3 28.770 gas, penerima-14
+[m3:n100 V1 #13] M3 28.748 gas, penerima-14
+[m3:n100 V3 #14] M3 28.794 gas, penerima-15
+[m3:n100 V1 #14] M3 28.772 gas, penerima-15
+[m3:n100 V2 #14] M3 28.794 gas, penerima-15
+[m3:n100 V1 #15] M3 28.772 gas, penerima-16
+[m3:n100 V2 #15] M3 28.794 gas, penerima-16
+[m3:n100 V3 #15] M3 28.794 gas, penerima-16
+[m3:n100 V2 #16] M3 28.794 gas, penerima-17
+[m3:n100 V3 #16] M3 28.794 gas, penerima-17
+[m3:n100 V1 #16] M3 28.772 gas, penerima-17
+[m3:n100 V3 #17] M3 28.794 gas, penerima-18
+[m3:n100 V1 #17] M3 28.772 gas, penerima-18
+[m3:n100 V2 #17] M3 28.794 gas, penerima-18
+[m3:n100 V1 #18] M3 28.772 gas, penerima-19
+[m3:n100 V2 #18] M3 28.794 gas, penerima-19
+[m3:n100 V3 #18] M3 28.794 gas, penerima-19
+[m3:n100 V2 #19] M3 28.794 gas, penerima-20
+[m3:n100 V3 #19] M3 28.794 gas, penerima-20
+[m3:n100 V1 #19] M3 28.772 gas, penerima-20
+[m3:n100 V3 #20] M3 28.794 gas, penerima-21
+[m3:n100 V1 #20] M3 28.772 gas, penerima-21
+[m3:n100 V2 #20] M3 28.794 gas, penerima-21
+[m3:n100 V1 #21] M3 28.772 gas, penerima-22
+[m3:n100 V2 #21] M3 28.794 gas, penerima-22
+[m3:n100 V3 #21] M3 28.794 gas, penerima-22
+[m3:n100 V2 #22] M3 28.794 gas, penerima-23
+[m3:n100 V3 #22] M3 28.794 gas, penerima-23
+[m3:n100 V1 #22] M3 28.772 gas, penerima-23
+[m3:n100 V3 #23] M3 28.794 gas, penerima-24
+[m3:n100 V1 #23] M3 28.772 gas, penerima-24
+[m3:n100 V2 #23] M3 28.794 gas, penerima-24
+[m3:n100 V1 #24] M3 28.772 gas, penerima-25
+[m3:n100 V2 #24] M3 28.794 gas, penerima-25
+[m3:n100 V3 #24] M3 28.794 gas, penerima-25
+[m3:n100 V2 #25] M3 28.794 gas, penerima-26
+[m3:n100 V3 #25] M3 28.794 gas, penerima-26
+[m3:n100 V1 #25] M3 28.772 gas, penerima-26
+[m3:n100 V3 #26] M3 28.794 gas, penerima-27
+[m3:n100 V1 #26] M3 28.772 gas, penerima-27
+[m3:n100 V2 #26] M3 28.794 gas, penerima-27
+[m3:n100 V1 #27] M3 28.772 gas, penerima-28
+[m3:n100 V2 #27] M3 28.794 gas, penerima-28
+[m3:n100 V3 #27] M3 28.794 gas, penerima-28
+[m3:n100 V2 #28] M3 28.794 gas, penerima-29
+[m3:n100 V3 #28] M3 28.794 gas, penerima-29
+[m3:n100 V1 #28] M3 28.772 gas, penerima-29
+[m3:n100 V3 #29] M3 28.794 gas, penerima-30
+[m3:n100 V1 #29] M3 28.772 gas, penerima-30
+[m3:n100 V2 #29] M3 28.794 gas, penerima-30
+[m3:n100 V1 #30] M3 28.772 gas, penerima-31
+[m3:n100 V2 #30] M3 28.794 gas, penerima-31
+[m3:n100 V3 #30] M3 28.794 gas, penerima-31
+=== ringkasan: gas ulangan 1–30 (pemanasan bernomor 0 terpisah) ===
+  m2:n1    V1: n 30; median 188.885; rentang 188.861–188.885; pemanasan 188.885; ulangan dengan nol > 0: 0
+  m2:n1    V2: n 30; median 189.740; rentang 169.834–189.746; pemanasan 189.734; ulangan dengan nol > 0: 1
+  m2:n1    V3: n 30; median 48.731; rentang 48.707–48.731; pemanasan 48.731
+  m3:n1    V1: n 30; median 28.772; rentang 28.748–28.772; pemanasan 28.772
+  m3:n1    V2: n 30; median 28.794; rentang 28.770–28.794; pemanasan 28.794
+  m3:n1    V3: n 30; median 28.794; rentang 28.770–28.794; pemanasan 28.794
+  m2:n10   V1: n 30; median 1.439.831; rentang 1.419.895–1.439.879; pemanasan 1.419.907; ulangan dengan nol > 0: 1
+  m2:n10   V2: n 30; median 1.442.948; rentang 1.423.036–1.442.984; pemanasan 1.423.072; ulangan dengan nol > 0: 1
+  m2:n10   V3: n 30; median 48.731; rentang 48.707–48.731; pemanasan 48.731
+  m3:n10   V1: n 30; median 28.772; rentang 28.748–28.772; pemanasan 28.772
+  m3:n10   V2: n 30; median 28.794; rentang 28.770–28.794; pemanasan 28.794
+  m3:n10   V3: n 30; median 28.794; rentang 28.770–28.794; pemanasan 28.794
+  m2:n50   V1: n 30; median 6.999.545; rentang 6.979.543–6.999.683; pemanasan 6.999.587; ulangan dengan nol > 0: 4
+  m2:n50   V2: n 30; median 7.012.724; rentang 6.972.912–7.012.832; pemanasan 7.012.736; ulangan dengan nol > 0: 4
+  m2:n50   V3: n 30; median 48.731; rentang 48.707–48.731; pemanasan 48.731
+  m3:n50   V1: n 30; median 28.772; rentang 28.748–28.772; pemanasan 28.772
+  m3:n50   V2: n 30; median 28.794; rentang 28.770–28.794; pemanasan 28.794
+  m3:n50   V3: n 30; median 28.794; rentang 28.770–28.794; pemanasan 28.794
+  m2:n100  V1: n 30; median 13.949.135; rentang 13.889.495–13.949.327; pemanasan 13.929.319; ulangan dengan nol > 0: 11
+  m2:n100  V2: n 30; median 13.974.956; rentang 13.935.252–13.975.148; pemanasan 13.974.896; ulangan dengan nol > 0: 12
+  m2:n100  V3: n 30; median 48.731; rentang 48.707–48.731; pemanasan 48.731
+  m3:n100  V1: n 30; median 28.772; rentang 28.748–28.772; pemanasan 28.772
+  m3:n100  V2: n 30; median 28.794; rentang 28.770–28.794; pemanasan 28.794
+  m3:n100  V3: n 30; median 28.794; rentang 28.770–28.794; pemanasan 28.794
+transaksi 1375; lama 5.8 menit
+akhir jalan osaka: selesai

@@ -1,0 +1,257 @@
+{
+  "versi": 1,
+  "dibuat": "2026-11-28T14:27:04.755Z",
+  "selesai": "2026-11-28T14:32:53.201Z",
+  "alasan": "selesai",
+  "commit": "c16a6cb3c3c40fc8bcdd1ae31e9f09409766c635",
+  "simpul": {
+    "url": "http://127.0.0.1:8545",
+    "versi": "HardhatNetwork/2.29.1/@nomicfoundation/edr/0.3.8",
+    "chainId": 31337,
+    "batasGasBlok": "60000000",
+    "baseFeeAwal": "1000000000",
+    "hardfork": "osaka (bawaan Hardhat 2.29.1; hardhat.config.js tanpa networks.hardhat)"
+  },
+  "rencana": {
+    "tingkat": [
+      1,
+      10,
+      50,
+      100
+    ],
+    "ulangan": 30,
+    "varian": [
+      "1",
+      "2",
+      "3"
+    ],
+    "pasien": {
+      "1": "pasien-m2-n1",
+      "10": "pasien-m2-n10",
+      "50": "pasien-m2-n50",
+      "100": "account1"
+    }
+  },
+  "penjaga": {
+    "kirimanAkunBaru": "21000",
+    "blok": 1,
+    "batasTx": "2^24 + 1 ditolak: could not coalesce error (Transaction gas limit is 16777217 and exceeds transaction gas cap of 16777216)"
+  },
+  "kontrak": {
+    "1": "0x7264bDeAEC8ff7FC643eD9d1CC9c1E5aC2b99fE0",
+    "2": "0x14Bc5247921bA89c8a0FC9C9cA67C979E958d480",
+    "3": "0x9a3bcff7D161E92FC5192125EAD3F605CcB533B9"
+  },
+  "ringkasan": {
+    "m2:n1": {
+      "1": {
+        "pemanasan": "188885",
+        "n": 30,
+        "min": "188861",
+        "median": "188885",
+        "maks": "188885",
+        "nolPositif": 0
+      },
+      "2": {
+        "pemanasan": "189734",
+        "n": 30,
+        "min": "169834",
+        "median": "189740",
+        "maks": "189746",
+        "nolPositif": 1
+      },
+      "3": {
+        "pemanasan": "48731",
+        "n": 30,
+        "min": "48707",
+        "median": "48731",
+        "maks": "48731",
+        "nolPositif": 0
+      }
+    },
+    "m3:n1": {
+      "1": {
+        "pemanasan": "28772",
+        "n": 30,
+        "min": "28748",
+        "median": "28772",
+        "maks": "28772",
+        "nolPositif": 0
+      },
+      "2": {
+        "pemanasan": "28794",
+        "n": 30,
+        "min": "28770",
+        "median": "28794",
+        "maks": "28794",
+        "nolPositif": 0
+      },
+      "3": {
+        "pemanasan": "28794",
+        "n": 30,
+        "min": "28770",
+        "median": "28794",
+        "maks": "28794",
+        "nolPositif": 0
+      }
+    },
+    "m2:n10": {
+      "1": {
+        "pemanasan": "1419907",
+        "n": 30,
+        "min": "1419895",
+        "median": "1439831",
+        "maks": "1439879",
+        "nolPositif": 1
+      },
+      "2": {
+        "pemanasan": "1423072",
+        "n": 30,
+        "min": "1423036",
+        "median": "1442948",
+        "maks": "1442984",
+        "nolPositif": 1
+      },
+      "3": {
+        "pemanasan": "48731",
+        "n": 30,
+        "min": "48707",
+        "median": "48731",
+        "maks": "48731",
+        "nolPositif": 0
+      }
+    },
+    "m3:n10": {
+      "1": {
+        "pemanasan": "28772",
+        "n": 30,
+        "min": "28748",
+        "median": "28772",
+        "maks": "28772",
+        "nolPositif": 0
+      },
+      "2": {
+        "pemanasan": "28794",
+        "n": 30,
+        "min": "28770",
+        "median": "28794",
+        "maks": "28794",
+        "nolPositif": 0
+      },
+      "3": {
+        "pemanasan": "28794",
+        "n": 30,
+        "min": "28770",
+        "median": "28794",
+        "maks": "28794",
+        "nolPositif": 0
+      }
+    },
+    "m2:n50": {
+      "1": {
+        "pemanasan": "6999587",
+        "n": 30,
+        "min": "6979543",
+        "median": "6999545",
+        "maks": "6999683",
+        "nolPositif": 4
+      },
+      "2": {
+        "pemanasan": "7012736",
+        "n": 30,
+        "min": "6972912",
+        "median": "7012724",
+        "maks": "7012832",
+        "nolPositif": 4
+      },
+      "3": {
+        "pemanasan": "48731",
+        "n": 30,
+        "min": "48707",
+        "median": "48731",
+        "maks": "48731",
+        "nolPositif": 0
+      }
+    },
+    "m3:n50": {
+      "1": {
+        "pemanasan": "28772",
+        "n": 30,
+        "min": "28748",
+        "median": "28772",
+        "maks": "28772",
+        "nolPositif": 0
+      },
+      "2": {
+        "pemanasan": "28794",
+        "n": 30,
+        "min": "28770",
+        "median": "28794",
+        "maks": "28794",
+        "nolPositif": 0
+      },
+      "3": {
+        "pemanasan": "28794",
+        "n": 30,
+        "min": "28770",
+        "median": "28794",
+        "maks": "28794",
+        "nolPositif": 0
+      }
+    },
+    "m2:n100": {
+      "1": {
+        "pemanasan": "13929319",
+        "n": 30,
+        "min": "13889495",
+        "median": "13949135",
+        "maks": "13949327",
+        "nolPositif": 11
+      },
+      "2": {
+        "pemanasan": "13974896",
+        "n": 30,
+        "min": "13935252",
+        "median": "13974956",
+        "maks": "13975148",
+        "nolPositif": 12
+      },
+      "3": {
+        "pemanasan": "48731",
+        "n": 30,
+        "min": "48707",
+        "median": "48731",
+        "maks": "48731",
+        "nolPositif": 0
+      }
+    },
+    "m3:n100": {
+      "1": {
+        "pemanasan": "28772",
+        "n": 30,
+        "min": "28748",
+        "median": "28772",
+        "maks": "28772",
+        "nolPositif": 0
+      },
+      "2": {
+        "pemanasan": "28794",
+        "n": 30,
+        "min": "28770",
+        "median": "28794",
+        "maks": "28794",
+        "nolPositif": 0
+      },
+      "3": {
+        "pemanasan": "28794",
+        "n": 30,
+        "min": "28770",
+        "median": "28794",
+        "maks": "28794",
+        "nolPositif": 0
+      }
+    }
+  },
+  "transaksi": 1375,
+  "lamaMenit": 5.8
+}

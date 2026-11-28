@@ -1,0 +1,854 @@
+=== Pasca-pengukuran Tahap 6 Sepolia, sesi pasca 1, mode batas — 2026-11-28T10:23:43.779Z ===
+commit c86959b9e9c7bc13f4834ea0be74bd6f97735547
+chainId 11155111; keadaan pengukuran 7 sesi, terakhir "rencana selesai", SHA-256 7e2231c51a228a43… sama dengan saat sesi pasca pertama
+nonce 39 peserta cocok dengan catatan; tidak ada transaksi tertunda (Account 1 nonce 614)
+awal sesi: saldo 39 peserta cocok dengan catatan pada blok 12229461: dasar 0.11735488583670975 − biaya pengukuran 0.002935451539552459 − biaya pasca 0.0 − kalibrasi 5 wei = 0.114419434297157286 SepoliaETH
+batas keras: terpakai 0.002937784104767659 (pendanaan 0.0000023325652152, pengukuran 2312 transaksi 0.002935451539552459, pasca 0 transaksi 0.0) dari 0.0044 SepoliaETH
+blok 12229461: base fee 0.000000012 gwei; tip 0.0003 gwei, maxFeePerGas 0.003 gwei
+riwayat 20 blok (12229442–12229461), 0 blok kosong tidak dihitung: tip persentil 10/50/90 (median antar-blok) = 0.000000002 / 0.999999988 / 0.999999988 gwei; tip persentil 50 per blok berkisar 0.999999988–0.999999988 gwei; base fee berkisar 0.000000012–0.000000012 gwei
+berkas fhir_10KB.json cocok dengan SHA256SUMS.txt; artefak Varian 1 dan 2 cocok dengan sumber yang di-commit
+IPFS: objek uji 49 bita kembali utuh
+Varian 1 (VarianStatis 0x5885F…): kode cocok; berkas Account 1 100, sama dengan catatan; penerima aktif Account 1 0; pasien-d1-r0 terdaftar dan slot izin Account 1 → pasien-d1-r0 kosong (pembanding penerima-01: diberikan lalu dicabut)
+Varian 2 (VarianRotasiKunci 0x3f594…): kode cocok; berkas Account 1 100, sama dengan catatan; penerima aktif Account 1 0; pasien-d1-r0 terdaftar dan slot izin Account 1 → pasien-d1-r0 kosong (pembanding penerima-01: diberikan lalu dicabut)
+sisa persiapan 266 daftarBerkas Account 1 (berkas 10 KB, tanpa penerima; batas gas 1885415 dan 1885472); terburuk 0.001505483913 pada maxFeePerGas; saldo Account 1 0.092679379062760742 SepoliaETH
+transaksi 1 dikirim: account1 kalibrasi ke kalibrasi-5 hash=0x966dec38c8821368923f073f6d20fa1da947b1ad78ef8d36059e1941d9408f1f nonce 614 blok kirim 12229462 tip 0.0003 gwei batas 0.003 gwei batas gas 300000 nilai 0.000000000000000001 SepoliaETH
+transaksi 1 masuk: account1 kalibrasi ke kalibrasi-5 hash=0x966dec38c8821368923f073f6d20fa1da947b1ad78ef8d36059e1941d9408f1f blok 12229463 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 204600; biaya 0.0000000613824552; terpakai 0.002937845487222859 dari 0.0044 SepoliaETH
+kalibrasi pembuka sesi pasca 1 sesuai: kiriman ke alamat kalibrasi 5 (0xDd5F8…) terpakai 204600 gas (K39 nomor 6)
+== persiapan Varian 1: Account 1 sampai 233 berkas ==
+transaksi 2 dikirim: account1 daftarBerkas hash=0xc246ec8df276a5d73fd8d7a78bce912bcd90fe1051a031f3451fe285304f38a4 nonce 615 blok kirim 12229463 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 2 masuk: account1 daftarBerkas hash=0xc246ec8df276a5d73fd8d7a78bce912bcd90fe1051a031f3451fe285304f38a4 blok 12229464 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002938323918459343 dari 0.0044 SepoliaETH
+  Varian 1 berkas 101/233: id 419, 1.594.707 gas
+transaksi 3 dikirim: account1 daftarBerkas hash=0xdbddcd7df1eb330b807f9e3b9c98e38f6bfdbce959226c08c215d8f752fd8728 nonce 616 blok kirim 12229464 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 3 masuk: account1 daftarBerkas hash=0xdbddcd7df1eb330b807f9e3b9c98e38f6bfdbce959226c08c215d8f752fd8728 blok 12229465 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002938802353295971 dari 0.0044 SepoliaETH
+  Varian 1 berkas 102/233: id 420, 1.594.719 gas
+transaksi 4 dikirim: account1 daftarBerkas hash=0x614db8bda7eb4128cb7c8bba85ca232453032951fdbb0e95b53d96fc07832013 nonce 617 blok kirim 12229465 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 4 masuk: account1 daftarBerkas hash=0x614db8bda7eb4128cb7c8bba85ca232453032951fdbb0e95b53d96fc07832013 blok 12229466 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002939280784532455 dari 0.0044 SepoliaETH
+  Varian 1 berkas 103/233: id 421, 1.594.707 gas
+transaksi 5 dikirim: account1 daftarBerkas hash=0x99dd829836f59a42b4c8b2956b42336ae3117665a7341cf931ee71c190a3fb00 nonce 618 blok kirim 12229466 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 5 masuk: account1 daftarBerkas hash=0x99dd829836f59a42b4c8b2956b42336ae3117665a7341cf931ee71c190a3fb00 blok 12229467 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002939759212168795 dari 0.0044 SepoliaETH
+  Varian 1 berkas 104/233: id 422, 1.594.695 gas
+transaksi 6 dikirim: account1 daftarBerkas hash=0xf08a9c1464e9365d03562824ae7af4f419ebfebb173cf0b42ba446a15b2e5421 nonce 619 blok kirim 12229467 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 6 masuk: account1 daftarBerkas hash=0xf08a9c1464e9365d03562824ae7af4f419ebfebb173cf0b42ba446a15b2e5421 blok 12229468 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002940237647005423 dari 0.0044 SepoliaETH
+  Varian 1 berkas 105/233: id 423, 1.594.719 gas
+transaksi 7 dikirim: account1 daftarBerkas hash=0xe47c84dbb555b8aee08eb4edb1e7a551934a85c5720f6acfddf02b050055b125 nonce 620 blok kirim 12229468 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 7 masuk: account1 daftarBerkas hash=0xe47c84dbb555b8aee08eb4edb1e7a551934a85c5720f6acfddf02b050055b125 blok 12229469 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002940716078241907 dari 0.0044 SepoliaETH
+  Varian 1 berkas 106/233: id 424, 1.594.707 gas
+transaksi 8 dikirim: account1 daftarBerkas hash=0xd2b470ad6921af335cf625a4bf8fd8e880587c83e5d605fae76462828fb09262 nonce 621 blok kirim 12229469 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 8 masuk: account1 daftarBerkas hash=0xd2b470ad6921af335cf625a4bf8fd8e880587c83e5d605fae76462828fb09262 blok 12229470 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002941194513078535 dari 0.0044 SepoliaETH
+  Varian 1 berkas 107/233: id 425, 1.594.719 gas
+transaksi 9 dikirim: account1 daftarBerkas hash=0xf29cf484f3c7cfb03d48d79c4beebf6b30dbe0f8904f087ce86952b4ea066c62 nonce 622 blok kirim 12229470 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 9 masuk: account1 daftarBerkas hash=0xf29cf484f3c7cfb03d48d79c4beebf6b30dbe0f8904f087ce86952b4ea066c62 blok 12229471 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594683; biaya 0.000000478424036196; terpakai 0.002941672937114731 dari 0.0044 SepoliaETH
+  Varian 1 berkas 108/233: id 426, 1.594.683 gas
+transaksi 10 dikirim: account1 daftarBerkas hash=0x4f7104e899ee525a0e688aa3e70f54b11f84a4dd42ddf36ff5c0568e57abf6bb nonce 623 blok kirim 12229471 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 10 masuk: account1 daftarBerkas hash=0x4f7104e899ee525a0e688aa3e70f54b11f84a4dd42ddf36ff5c0568e57abf6bb blok 12229472 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594671; biaya 0.000000478420436052; terpakai 0.002942151357550783 dari 0.0044 SepoliaETH
+  Varian 1 berkas 109/233: id 427, 1.594.671 gas
+transaksi 11 dikirim: account1 daftarBerkas hash=0xedbac78d2a894199c48fbda17cd72c3d5dc9e43bba48a4552ec1cc77025e827d nonce 624 blok kirim 12229472 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 11 masuk: account1 daftarBerkas hash=0xedbac78d2a894199c48fbda17cd72c3d5dc9e43bba48a4552ec1cc77025e827d blok 12229473 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002942629792387411 dari 0.0044 SepoliaETH
+  Varian 1 berkas 110/233: id 428, 1.594.719 gas
+transaksi 12 dikirim: account1 daftarBerkas hash=0x0bffb6216883c64c59bee60115c83099e650112afa3d3953c00e498d3ea65870 nonce 625 blok kirim 12229473 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 12 masuk: account1 daftarBerkas hash=0x0bffb6216883c64c59bee60115c83099e650112afa3d3953c00e498d3ea65870 blok 12229474 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002943108227224039 dari 0.0044 SepoliaETH
+  Varian 1 berkas 111/233: id 429, 1.594.719 gas
+transaksi 13 dikirim: account1 daftarBerkas hash=0x9be5f8266cba199d9df1f109c93284e71def419ad1173fa195cc186983aae4b7 nonce 626 blok kirim 12229475 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 13 masuk: account1 daftarBerkas hash=0x9be5f8266cba199d9df1f109c93284e71def419ad1173fa195cc186983aae4b7 blok 12229476 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002943586662060667 dari 0.0044 SepoliaETH
+  Varian 1 berkas 112/233: id 430, 1.594.719 gas
+transaksi 14 dikirim: account1 daftarBerkas hash=0x958550c2527beaef57df3d054a9f915aa39d544ae316c52d499004ca44c64f5c nonce 627 blok kirim 12229476 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 14 masuk: account1 daftarBerkas hash=0x958550c2527beaef57df3d054a9f915aa39d544ae316c52d499004ca44c64f5c blok 12229477 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002944065096897295 dari 0.0044 SepoliaETH
+  Varian 1 berkas 113/233: id 431, 1.594.719 gas
+transaksi 15 dikirim: account1 daftarBerkas hash=0x192135463f77a85ae4ad2c1332c4e96da7d8b81831e7a553d824f0f336f87cb2 nonce 628 blok kirim 12229477 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 15 masuk: account1 daftarBerkas hash=0x192135463f77a85ae4ad2c1332c4e96da7d8b81831e7a553d824f0f336f87cb2 blok 12229478 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002944543531733923 dari 0.0044 SepoliaETH
+  Varian 1 berkas 114/233: id 432, 1.594.719 gas
+transaksi 16 dikirim: account1 daftarBerkas hash=0x3d17ee87bf734bbc5b0202cdcf86f6069000d9962cc70bd4119fac4d6ef3105f nonce 629 blok kirim 12229478 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 16 masuk: account1 daftarBerkas hash=0x3d17ee87bf734bbc5b0202cdcf86f6069000d9962cc70bd4119fac4d6ef3105f blok 12229479 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002945021966570551 dari 0.0044 SepoliaETH
+  Varian 1 berkas 115/233: id 433, 1.594.719 gas
+transaksi 17 dikirim: account1 daftarBerkas hash=0x51554048cf56d0904489a8c9209840aa56cd2f1a4017724b212bcc533c3303d3 nonce 630 blok kirim 12229479 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 17 masuk: account1 daftarBerkas hash=0x51554048cf56d0904489a8c9209840aa56cd2f1a4017724b212bcc533c3303d3 blok 12229480 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002945500397807035 dari 0.0044 SepoliaETH
+  Varian 1 berkas 116/233: id 434, 1.594.707 gas
+transaksi 18 dikirim: account1 daftarBerkas hash=0xc472197ca249977856ef123e19454f4318ae6d5d28ec89bba24d677e763da8c5 nonce 631 blok kirim 12229480 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 18 masuk: account1 daftarBerkas hash=0xc472197ca249977856ef123e19454f4318ae6d5d28ec89bba24d677e763da8c5 blok 12229481 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002945978832643663 dari 0.0044 SepoliaETH
+  Varian 1 berkas 117/233: id 435, 1.594.719 gas
+transaksi 19 dikirim: account1 daftarBerkas hash=0xa716b432a89748ad17c68cd7ab50443eab9c433c11cfc0b9b3416ff7decde800 nonce 632 blok kirim 12229481 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 19 masuk: account1 daftarBerkas hash=0xa716b432a89748ad17c68cd7ab50443eab9c433c11cfc0b9b3416ff7decde800 blok 12229482 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002946457267480291 dari 0.0044 SepoliaETH
+  Varian 1 berkas 118/233: id 436, 1.594.719 gas
+transaksi 20 dikirim: account1 daftarBerkas hash=0x232a3858dc8ea2e726c896467d640018781c07c00d21ff114915860a032b9945 nonce 633 blok kirim 12229482 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 20 masuk: account1 daftarBerkas hash=0x232a3858dc8ea2e726c896467d640018781c07c00d21ff114915860a032b9945 blok 12229483 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002946935702316919 dari 0.0044 SepoliaETH
+  Varian 1 berkas 119/233: id 437, 1.594.719 gas
+transaksi 21 dikirim: account1 daftarBerkas hash=0x6ba98b0cb86663aad22c1421a1bc600469a99e3b77eda4d5107660baa413cfaf nonce 634 blok kirim 12229483 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 21 masuk: account1 daftarBerkas hash=0x6ba98b0cb86663aad22c1421a1bc600469a99e3b77eda4d5107660baa413cfaf blok 12229484 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002947414133553403 dari 0.0044 SepoliaETH
+  Varian 1 berkas 120/233: id 438, 1.594.707 gas
+transaksi 22 dikirim: account1 daftarBerkas hash=0xe0ea021283e7fe9d3c82bd56d20a0f8cc44d6658a09b417f6a4d843dacb4bb63 nonce 635 blok kirim 12229484 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 22 masuk: account1 daftarBerkas hash=0xe0ea021283e7fe9d3c82bd56d20a0f8cc44d6658a09b417f6a4d843dacb4bb63 blok 12229485 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002947892564789887 dari 0.0044 SepoliaETH
+  Varian 1 berkas 121/233: id 439, 1.594.707 gas
+transaksi 23 dikirim: account1 daftarBerkas hash=0x77c18c5336b238fd3cfc998ef1d913901a166af83e78b836144d919c619b414e nonce 636 blok kirim 12229485 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 23 masuk: account1 daftarBerkas hash=0x77c18c5336b238fd3cfc998ef1d913901a166af83e78b836144d919c619b414e blok 12229486 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002948370999626515 dari 0.0044 SepoliaETH
+  Varian 1 berkas 122/233: id 440, 1.594.719 gas
+transaksi 24 dikirim: account1 daftarBerkas hash=0x5d1c69ced00deef99823ca3ea313ac6d92f697eee4f3954051c4dc2cd1e5b518 nonce 637 blok kirim 12229486 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 24 masuk: account1 daftarBerkas hash=0x5d1c69ced00deef99823ca3ea313ac6d92f697eee4f3954051c4dc2cd1e5b518 blok 12229487 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594683; biaya 0.000000478424036196; terpakai 0.002948849423662711 dari 0.0044 SepoliaETH
+  Varian 1 berkas 123/233: id 441, 1.594.683 gas
+transaksi 25 dikirim: account1 daftarBerkas hash=0x13d41ef1a24311721ac5252e7442cc40a4b067303676254bedc6ffd9271b8ed4 nonce 638 blok kirim 12229487 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 25 masuk: account1 daftarBerkas hash=0x13d41ef1a24311721ac5252e7442cc40a4b067303676254bedc6ffd9271b8ed4 blok 12229488 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002949327858499339 dari 0.0044 SepoliaETH
+  Varian 1 berkas 124/233: id 442, 1.594.719 gas
+transaksi 26 dikirim: account1 daftarBerkas hash=0x63cd6dbf74f20a58974770c1975d5b3949d7be68630a22697732826c8fc3d151 nonce 639 blok kirim 12229488 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 26 masuk: account1 daftarBerkas hash=0x63cd6dbf74f20a58974770c1975d5b3949d7be68630a22697732826c8fc3d151 blok 12229489 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002949806293335967 dari 0.0044 SepoliaETH
+  Varian 1 berkas 125/233: id 443, 1.594.719 gas
+transaksi 27 dikirim: account1 daftarBerkas hash=0x1fe6ceb5ab8f928988880a8062945f01b58858d1040a21c3dec963adb73c617e nonce 640 blok kirim 12229489 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 27 masuk: account1 daftarBerkas hash=0x1fe6ceb5ab8f928988880a8062945f01b58858d1040a21c3dec963adb73c617e blok 12229490 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002950284720972307 dari 0.0044 SepoliaETH
+  Varian 1 berkas 126/233: id 444, 1.594.695 gas
+transaksi 28 dikirim: account1 daftarBerkas hash=0x66307a1eb4a47de13fe2404b910298f2e450686cbf72b9a915f485d32839183b nonce 641 blok kirim 12229490 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 28 masuk: account1 daftarBerkas hash=0x66307a1eb4a47de13fe2404b910298f2e450686cbf72b9a915f485d32839183b blok 12229491 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002950763148608647 dari 0.0044 SepoliaETH
+  Varian 1 berkas 127/233: id 445, 1.594.695 gas
+transaksi 29 dikirim: account1 daftarBerkas hash=0x512f21861a02ccd8196bb1a30f03c3fb31b2075082507a294a970f5ee9af2171 nonce 642 blok kirim 12229491 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 29 masuk: account1 daftarBerkas hash=0x512f21861a02ccd8196bb1a30f03c3fb31b2075082507a294a970f5ee9af2171 blok 12229492 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002951241583445275 dari 0.0044 SepoliaETH
+  Varian 1 berkas 128/233: id 446, 1.594.719 gas
+transaksi 30 dikirim: account1 daftarBerkas hash=0x7813e78489a621f19b54d3c1c19efa85b33cb9026a41a77f6250fc73b03bb470 nonce 643 blok kirim 12229492 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 30 masuk: account1 daftarBerkas hash=0x7813e78489a621f19b54d3c1c19efa85b33cb9026a41a77f6250fc73b03bb470 blok 12229493 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002951720014681759 dari 0.0044 SepoliaETH
+  Varian 1 berkas 129/233: id 447, 1.594.707 gas
+transaksi 31 dikirim: account1 daftarBerkas hash=0x30318f3cc5a93518a12c9cdda7660b48581c63882d984dec6bd1d4d7c262bbc2 nonce 644 blok kirim 12229493 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 31 masuk: account1 daftarBerkas hash=0x30318f3cc5a93518a12c9cdda7660b48581c63882d984dec6bd1d4d7c262bbc2 blok 12229494 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002952198449518387 dari 0.0044 SepoliaETH
+  Varian 1 berkas 130/233: id 448, 1.594.719 gas
+transaksi 32 dikirim: account1 daftarBerkas hash=0xa74477661b06d675540b3c32d85d9b2c97274e7c0522953ed8b50dc5d7cf4eab nonce 645 blok kirim 12229494 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 32 masuk: account1 daftarBerkas hash=0xa74477661b06d675540b3c32d85d9b2c97274e7c0522953ed8b50dc5d7cf4eab blok 12229495 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002952676884355015 dari 0.0044 SepoliaETH
+  Varian 1 berkas 131/233: id 449, 1.594.719 gas
+transaksi 33 dikirim: account1 daftarBerkas hash=0x64d26426a2d055d2d4f07402d3ca87482b63a981456bbee2a9849a86e6a367b3 nonce 646 blok kirim 12229495 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 33 masuk: account1 daftarBerkas hash=0x64d26426a2d055d2d4f07402d3ca87482b63a981456bbee2a9849a86e6a367b3 blok 12229496 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594683; biaya 0.000000478424036196; terpakai 0.002953155308391211 dari 0.0044 SepoliaETH
+  Varian 1 berkas 132/233: id 450, 1.594.683 gas
+transaksi 34 dikirim: account1 daftarBerkas hash=0xf9c21d5cd877509a674707852201fe1a69d6c7e8521a224804aeb9819d3cef30 nonce 647 blok kirim 12229496 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 34 masuk: account1 daftarBerkas hash=0xf9c21d5cd877509a674707852201fe1a69d6c7e8521a224804aeb9819d3cef30 blok 12229497 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002953633743227839 dari 0.0044 SepoliaETH
+  Varian 1 berkas 133/233: id 451, 1.594.719 gas
+transaksi 35 dikirim: account1 daftarBerkas hash=0x3fc38902a8defc63f83c0dab8052f95a23009c0a13bf68ffa2f88969618b8b07 nonce 648 blok kirim 12229497 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 35 masuk: account1 daftarBerkas hash=0x3fc38902a8defc63f83c0dab8052f95a23009c0a13bf68ffa2f88969618b8b07 blok 12229498 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002954112178064467 dari 0.0044 SepoliaETH
+  Varian 1 berkas 134/233: id 452, 1.594.719 gas
+transaksi 36 dikirim: account1 daftarBerkas hash=0x0be440f0fb1ea623fca126df68fc7e6898861247d4e20c263146ac28d0d2cff2 nonce 649 blok kirim 12229498 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 36 masuk: account1 daftarBerkas hash=0x0be440f0fb1ea623fca126df68fc7e6898861247d4e20c263146ac28d0d2cff2 blok 12229499 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002954590612901095 dari 0.0044 SepoliaETH
+  Varian 1 berkas 135/233: id 453, 1.594.719 gas
+transaksi 37 dikirim: account1 daftarBerkas hash=0x758ab0db35083e7dbea4bcdb2311016efaaba5cf0d1ad705bf8b6b3815e8d97f nonce 650 blok kirim 12229499 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 37 masuk: account1 daftarBerkas hash=0x758ab0db35083e7dbea4bcdb2311016efaaba5cf0d1ad705bf8b6b3815e8d97f blok 12229500 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002955069047737723 dari 0.0044 SepoliaETH
+  Varian 1 berkas 136/233: id 454, 1.594.719 gas
+transaksi 38 dikirim: account1 daftarBerkas hash=0x5677db0e2a8f7c091c9a0c650dc8a2ea1d4c9aa5ec277047bf887cf9271920ca nonce 651 blok kirim 12229500 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 38 masuk: account1 daftarBerkas hash=0x5677db0e2a8f7c091c9a0c650dc8a2ea1d4c9aa5ec277047bf887cf9271920ca blok 12229501 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002955547482574351 dari 0.0044 SepoliaETH
+  Varian 1 berkas 137/233: id 455, 1.594.719 gas
+transaksi 39 dikirim: account1 daftarBerkas hash=0x5cefddbea90eea6ded8712287246bc8d5c46277c6f50355e9d858b0e7d9ea054 nonce 652 blok kirim 12229500 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 39 masuk: account1 daftarBerkas hash=0x5cefddbea90eea6ded8712287246bc8d5c46277c6f50355e9d858b0e7d9ea054 blok 12229502 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002956025917410979 dari 0.0044 SepoliaETH
+  Varian 1 berkas 138/233: id 456, 1.594.719 gas
+transaksi 40 dikirim: account1 daftarBerkas hash=0xfc2eb0e18129247d41c8ea811270ceb45d3b40188e4e48d80c2ea041685a711b nonce 653 blok kirim 12229502 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 40 masuk: account1 daftarBerkas hash=0xfc2eb0e18129247d41c8ea811270ceb45d3b40188e4e48d80c2ea041685a711b blok 12229503 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002956504348647463 dari 0.0044 SepoliaETH
+  Varian 1 berkas 139/233: id 457, 1.594.707 gas
+transaksi 41 dikirim: account1 daftarBerkas hash=0xc29c5800397102cbd6298ed08694ae2ef0621dab3e332e649ba36dc97f915e24 nonce 654 blok kirim 12229503 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 41 masuk: account1 daftarBerkas hash=0xc29c5800397102cbd6298ed08694ae2ef0621dab3e332e649ba36dc97f915e24 blok 12229504 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002956982779883947 dari 0.0044 SepoliaETH
+  Varian 1 berkas 140/233: id 458, 1.594.707 gas
+transaksi 42 dikirim: account1 daftarBerkas hash=0x7bea70fe15a26ba0bc295c475b0defa062e1c2a0db5090dcb5710c3549a9748d nonce 655 blok kirim 12229504 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 42 masuk: account1 daftarBerkas hash=0x7bea70fe15a26ba0bc295c475b0defa062e1c2a0db5090dcb5710c3549a9748d blok 12229505 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002957461211120431 dari 0.0044 SepoliaETH
+  Varian 1 berkas 141/233: id 459, 1.594.707 gas
+transaksi 43 dikirim: account1 daftarBerkas hash=0x0febcc712ef7cdc88bc2a94f88649e53b630d269dadf235ee127a15f2501f1bd nonce 656 blok kirim 12229505 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 43 masuk: account1 daftarBerkas hash=0x0febcc712ef7cdc88bc2a94f88649e53b630d269dadf235ee127a15f2501f1bd blok 12229506 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002957939638756771 dari 0.0044 SepoliaETH
+  Varian 1 berkas 142/233: id 460, 1.594.695 gas
+transaksi 44 dikirim: account1 daftarBerkas hash=0x724a9fdf840eaba706a4e75859b2073c3703397bcb741431a0b5daf50b2456a2 nonce 657 blok kirim 12229506 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 44 masuk: account1 daftarBerkas hash=0x724a9fdf840eaba706a4e75859b2073c3703397bcb741431a0b5daf50b2456a2 blok 12229507 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002958418073593399 dari 0.0044 SepoliaETH
+  Varian 1 berkas 143/233: id 461, 1.594.719 gas
+transaksi 45 dikirim: account1 daftarBerkas hash=0x37c0d2f7c6f90a80f76e4280c35489920499d47bd8fe2dc8583120f73858247d nonce 658 blok kirim 12229507 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 45 masuk: account1 daftarBerkas hash=0x37c0d2f7c6f90a80f76e4280c35489920499d47bd8fe2dc8583120f73858247d blok 12229508 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002958896508430027 dari 0.0044 SepoliaETH
+  Varian 1 berkas 144/233: id 462, 1.594.719 gas
+transaksi 46 dikirim: account1 daftarBerkas hash=0x5a3171e8be41287a5b805434570e3a844e5ffac51eb3c2ceb3c2f2eb04b575c6 nonce 659 blok kirim 12229508 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 46 masuk: account1 daftarBerkas hash=0x5a3171e8be41287a5b805434570e3a844e5ffac51eb3c2ceb3c2f2eb04b575c6 blok 12229509 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002959374943266655 dari 0.0044 SepoliaETH
+  Varian 1 berkas 145/233: id 463, 1.594.719 gas
+transaksi 47 dikirim: account1 daftarBerkas hash=0x63d7064ad7e838616e9d10aafad8f8fc582e721b3379b35808ddfb5f7375ea12 nonce 660 blok kirim 12229509 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 47 masuk: account1 daftarBerkas hash=0x63d7064ad7e838616e9d10aafad8f8fc582e721b3379b35808ddfb5f7375ea12 blok 12229510 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002959853378103283 dari 0.0044 SepoliaETH
+  Varian 1 berkas 146/233: id 464, 1.594.719 gas
+transaksi 48 dikirim: account1 daftarBerkas hash=0xf8041dfd9ea34736f3366c812d5a90ffeb9d0d139f7b7b2904999f4815eeaabb nonce 661 blok kirim 12229510 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 48 masuk: account1 daftarBerkas hash=0xf8041dfd9ea34736f3366c812d5a90ffeb9d0d139f7b7b2904999f4815eeaabb blok 12229511 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002960331809339767 dari 0.0044 SepoliaETH
+  Varian 1 berkas 147/233: id 465, 1.594.707 gas
+transaksi 49 dikirim: account1 daftarBerkas hash=0x86a577f0eccade79c0e008c0baa6a8d5ac75fb5e41c6aaccdac7582631188155 nonce 662 blok kirim 12229511 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 49 masuk: account1 daftarBerkas hash=0x86a577f0eccade79c0e008c0baa6a8d5ac75fb5e41c6aaccdac7582631188155 blok 12229512 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002960810236976107 dari 0.0044 SepoliaETH
+  Varian 1 berkas 148/233: id 466, 1.594.695 gas
+transaksi 50 dikirim: account1 daftarBerkas hash=0x364a3e6ffec2b78d99c704a4921b60f00ea6dbe1a9cfc4d3b0f66da55e665af1 nonce 663 blok kirim 12229512 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 50 masuk: account1 daftarBerkas hash=0x364a3e6ffec2b78d99c704a4921b60f00ea6dbe1a9cfc4d3b0f66da55e665af1 blok 12229513 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594695; biaya 0.000000478429231035; terpakai 0.002961288666207142 dari 0.0044 SepoliaETH
+  Varian 1 berkas 149/233: id 467, 1.594.695 gas
+transaksi 51 dikirim: account1 daftarBerkas hash=0xc5b0b661f561e61a5c91ba062dc961b693f49b2348d87cb11d45e941a705dfaa nonce 664 blok kirim 12229513 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 51 masuk: account1 daftarBerkas hash=0xc5b0b661f561e61a5c91ba062dc961b693f49b2348d87cb11d45e941a705dfaa blok 12229514 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594695; biaya 0.000000478429231035; terpakai 0.002961767095438177 dari 0.0044 SepoliaETH
+  Varian 1 berkas 150/233: id 468, 1.594.695 gas
+transaksi 52 dikirim: account1 daftarBerkas hash=0x5b3d419925bb6a237549c2e6b774c89a273b68f9f9c51900f3716d91ded9f504 nonce 665 blok kirim 12229514 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 52 masuk: account1 daftarBerkas hash=0x5b3d419925bb6a237549c2e6b774c89a273b68f9f9c51900f3716d91ded9f504 blok 12229515 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594707; biaya 0.000000478432831191; terpakai 0.002962245528269368 dari 0.0044 SepoliaETH
+  Varian 1 berkas 151/233: id 469, 1.594.707 gas
+transaksi 53 dikirim: account1 daftarBerkas hash=0xd104d7d378e2e4b9b1866db48d1b25c96508bfe437719d4d55ab47fa9547ac9f nonce 666 blok kirim 12229515 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 53 masuk: account1 daftarBerkas hash=0xd104d7d378e2e4b9b1866db48d1b25c96508bfe437719d4d55ab47fa9547ac9f blok 12229516 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594719; biaya 0.000000478436431347; terpakai 0.002962723964700715 dari 0.0044 SepoliaETH
+  Varian 1 berkas 152/233: id 470, 1.594.719 gas
+transaksi 54 dikirim: account1 daftarBerkas hash=0x5978ece039d04596ce786b96594012b334896f64be54766b031c5943b5c49daf nonce 667 blok kirim 12229516 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 54 masuk: account1 daftarBerkas hash=0x5978ece039d04596ce786b96594012b334896f64be54766b031c5943b5c49daf blok 12229517 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594719; biaya 0.000000478436431347; terpakai 0.002963202401132062 dari 0.0044 SepoliaETH
+  Varian 1 berkas 153/233: id 471, 1.594.719 gas
+transaksi 55 dikirim: account1 daftarBerkas hash=0xfc6ccb11f7461fc8ee2e834b2acec6b0977e46c50270db5d43ee51a8c3544802 nonce 668 blok kirim 12229517 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 55 masuk: account1 daftarBerkas hash=0xfc6ccb11f7461fc8ee2e834b2acec6b0977e46c50270db5d43ee51a8c3544802 blok 12229518 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594719; biaya 0.000000478436431347; terpakai 0.002963680837563409 dari 0.0044 SepoliaETH
+  Varian 1 berkas 154/233: id 472, 1.594.719 gas
+transaksi 56 dikirim: account1 daftarBerkas hash=0x62b8d31d9d4c6b8b700aa9fa63f6df60c15ea3e20705ddf12c5bf6d67c784914 nonce 669 blok kirim 12229518 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 56 masuk: account1 daftarBerkas hash=0x62b8d31d9d4c6b8b700aa9fa63f6df60c15ea3e20705ddf12c5bf6d67c784914 blok 12229520 (2 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594707; biaya 0.000000478432831191; terpakai 0.0029641592703946 dari 0.0044 SepoliaETH
+  Varian 1 berkas 155/233: id 473, 1.594.707 gas
+transaksi 57 dikirim: account1 daftarBerkas hash=0xa25a2be310a203fe83a822af7aae8ae1161073403b9aec717caf8afe2427195a nonce 670 blok kirim 12229520 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 57 masuk: account1 daftarBerkas hash=0xa25a2be310a203fe83a822af7aae8ae1161073403b9aec717caf8afe2427195a blok 12229522 (2 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594719; biaya 0.000000478436431347; terpakai 0.002964637706825947 dari 0.0044 SepoliaETH
+  Varian 1 berkas 156/233: id 474, 1.594.719 gas
+transaksi 58 dikirim: account1 daftarBerkas hash=0x22d73df65a02cd70e17ded8ca6dde9debd739d6d7aa6d84ffdc22424fc3d52cc nonce 671 blok kirim 12229522 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 58 masuk: account1 daftarBerkas hash=0x22d73df65a02cd70e17ded8ca6dde9debd739d6d7aa6d84ffdc22424fc3d52cc blok 12229524 (2 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594683; biaya 0.000000478425630879; terpakai 0.002965116132456826 dari 0.0044 SepoliaETH
+  Varian 1 berkas 157/233: id 475, 1.594.683 gas
+transaksi 59 dikirim: account1 daftarBerkas hash=0x5135b08b503a6a3276553a1fe704d241302a678f67c56b104f34bc2bf5465803 nonce 672 blok kirim 12229524 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 59 masuk: account1 daftarBerkas hash=0x5135b08b503a6a3276553a1fe704d241302a678f67c56b104f34bc2bf5465803 blok 12229525 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002965594560093166 dari 0.0044 SepoliaETH
+  Varian 1 berkas 158/233: id 476, 1.594.695 gas
+transaksi 60 dikirim: account1 daftarBerkas hash=0x086a954d6310eceb6f29a4ac06a49999b59350fe684bae4db4e23da1b3adc7a7 nonce 673 blok kirim 12229525 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 60 masuk: account1 daftarBerkas hash=0x086a954d6310eceb6f29a4ac06a49999b59350fe684bae4db4e23da1b3adc7a7 blok 12229526 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002966072987729506 dari 0.0044 SepoliaETH
+  Varian 1 berkas 159/233: id 477, 1.594.695 gas
+transaksi 61 dikirim: account1 daftarBerkas hash=0xc718dd37d887737464d012f837a8185bdca41cf717b224de5a84db96fd36c99c nonce 674 blok kirim 12229526 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 61 masuk: account1 daftarBerkas hash=0xc718dd37d887737464d012f837a8185bdca41cf717b224de5a84db96fd36c99c blok 12229527 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.00296655141896599 dari 0.0044 SepoliaETH
+  Varian 1 berkas 160/233: id 478, 1.594.707 gas
+transaksi 62 dikirim: account1 daftarBerkas hash=0x776c20b37715618bd4e1f75e7c373f6c3c9d3d462441d996412d8833b3cc8edf nonce 675 blok kirim 12229527 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 62 masuk: account1 daftarBerkas hash=0x776c20b37715618bd4e1f75e7c373f6c3c9d3d462441d996412d8833b3cc8edf blok 12229528 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002967029853802618 dari 0.0044 SepoliaETH
+  Varian 1 berkas 161/233: id 479, 1.594.719 gas
+transaksi 63 dikirim: account1 daftarBerkas hash=0x611bc0dc44cbdff3b62fa33771d35ab21709e8ca127db6fbe01064143fd22eb9 nonce 676 blok kirim 12229528 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 63 masuk: account1 daftarBerkas hash=0x611bc0dc44cbdff3b62fa33771d35ab21709e8ca127db6fbe01064143fd22eb9 blok 12229529 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002967508288639246 dari 0.0044 SepoliaETH
+  Varian 1 berkas 162/233: id 480, 1.594.719 gas
+transaksi 64 dikirim: account1 daftarBerkas hash=0x061ccc58258075fde01fefa87f05d9cd632b946c2d2236ae1b9469a2b562aeeb nonce 677 blok kirim 12229529 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 64 masuk: account1 daftarBerkas hash=0x061ccc58258075fde01fefa87f05d9cd632b946c2d2236ae1b9469a2b562aeeb blok 12229531 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.00296798671987573 dari 0.0044 SepoliaETH
+  Varian 1 berkas 163/233: id 481, 1.594.707 gas
+transaksi 65 dikirim: account1 daftarBerkas hash=0x34c40d7f5e15d03f6a647f9d0fa7e41f807091ae9ea119c1bfce2b132ec1d8c6 nonce 678 blok kirim 12229531 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 65 masuk: account1 daftarBerkas hash=0x34c40d7f5e15d03f6a647f9d0fa7e41f807091ae9ea119c1bfce2b132ec1d8c6 blok 12229533 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002968465151112214 dari 0.0044 SepoliaETH
+  Varian 1 berkas 164/233: id 482, 1.594.707 gas
+transaksi 66 dikirim: account1 daftarBerkas hash=0xa11141bc7b1df431aaffb990af4d5e021068c6fc82fdae567be4e08fd644b807 nonce 679 blok kirim 12229533 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 66 masuk: account1 daftarBerkas hash=0xa11141bc7b1df431aaffb990af4d5e021068c6fc82fdae567be4e08fd644b807 blok 12229535 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002968943585948842 dari 0.0044 SepoliaETH
+  Varian 1 berkas 165/233: id 483, 1.594.719 gas
+transaksi 67 dikirim: account1 daftarBerkas hash=0x57ffa26b25e77bced210c4427f1b553f77701df6599a4a081b97d8bc4f758ce1 nonce 680 blok kirim 12229535 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 67 masuk: account1 daftarBerkas hash=0x57ffa26b25e77bced210c4427f1b553f77701df6599a4a081b97d8bc4f758ce1 blok 12229536 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00296942202078547 dari 0.0044 SepoliaETH
+  Varian 1 berkas 166/233: id 484, 1.594.719 gas
+transaksi 68 dikirim: account1 daftarBerkas hash=0x2f08c72ba989b952884e0580c22efc9280aa6539764d7ddbe5278b71f455dc28 nonce 681 blok kirim 12229536 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 68 masuk: account1 daftarBerkas hash=0x2f08c72ba989b952884e0580c22efc9280aa6539764d7ddbe5278b71f455dc28 blok 12229537 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002969900452021954 dari 0.0044 SepoliaETH
+  Varian 1 berkas 167/233: id 485, 1.594.707 gas
+transaksi 69 dikirim: account1 daftarBerkas hash=0x7e857cea0bdf9cc3afe665d4effffcdf68f0c24dd30b523922f11aba709e3745 nonce 682 blok kirim 12229537 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 69 masuk: account1 daftarBerkas hash=0x7e857cea0bdf9cc3afe665d4effffcdf68f0c24dd30b523922f11aba709e3745 blok 12229538 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002970378886858582 dari 0.0044 SepoliaETH
+  Varian 1 berkas 168/233: id 486, 1.594.719 gas
+transaksi 70 dikirim: account1 daftarBerkas hash=0xb29f86739d075c2c45e11c6e5c6ca53501f296830c32df84646e0748b6af5e1f nonce 683 blok kirim 12229538 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 70 masuk: account1 daftarBerkas hash=0xb29f86739d075c2c45e11c6e5c6ca53501f296830c32df84646e0748b6af5e1f blok 12229539 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00297085732169521 dari 0.0044 SepoliaETH
+  Varian 1 berkas 169/233: id 487, 1.594.719 gas
+transaksi 71 dikirim: account1 daftarBerkas hash=0x621001ff1be2a1c16482d256f1f04d7a09d3ce1d3d4230d1303ea79d793a6eba nonce 684 blok kirim 12229539 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 71 masuk: account1 daftarBerkas hash=0x621001ff1be2a1c16482d256f1f04d7a09d3ce1d3d4230d1303ea79d793a6eba blok 12229540 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002971335756531838 dari 0.0044 SepoliaETH
+  Varian 1 berkas 170/233: id 488, 1.594.719 gas
+transaksi 72 dikirim: account1 daftarBerkas hash=0x9b85833658f6fa597a4a412def70643b89f80c11742fd68b6c322ada52e569e5 nonce 685 blok kirim 12229540 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 72 masuk: account1 daftarBerkas hash=0x9b85833658f6fa597a4a412def70643b89f80c11742fd68b6c322ada52e569e5 blok 12229541 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002971814187768322 dari 0.0044 SepoliaETH
+  Varian 1 berkas 171/233: id 489, 1.594.707 gas
+transaksi 73 dikirim: account1 daftarBerkas hash=0x95be1ff81bf25dedaf60b19f7fbaa7a1654b5ee46a963c7ea5ce513dcb9c3680 nonce 686 blok kirim 12229541 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 73 masuk: account1 daftarBerkas hash=0x95be1ff81bf25dedaf60b19f7fbaa7a1654b5ee46a963c7ea5ce513dcb9c3680 blok 12229542 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002972292615404662 dari 0.0044 SepoliaETH
+  Varian 1 berkas 172/233: id 490, 1.594.695 gas
+transaksi 74 dikirim: account1 daftarBerkas hash=0x068cffd955704bef7208be46a2ac082d681c19c4a3d3ca22bd56fe35bdf4d850 nonce 687 blok kirim 12229542 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 74 masuk: account1 daftarBerkas hash=0x068cffd955704bef7208be46a2ac082d681c19c4a3d3ca22bd56fe35bdf4d850 blok 12229543 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00297277105024129 dari 0.0044 SepoliaETH
+  Varian 1 berkas 173/233: id 491, 1.594.719 gas
+transaksi 75 dikirim: account1 daftarBerkas hash=0x475f4e2e0eba6d4b8592c267c955e08334d6c3c902a8ef428b7fdf635fdc7ab7 nonce 688 blok kirim 12229543 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 75 masuk: account1 daftarBerkas hash=0x475f4e2e0eba6d4b8592c267c955e08334d6c3c902a8ef428b7fdf635fdc7ab7 blok 12229544 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002973249485077918 dari 0.0044 SepoliaETH
+  Varian 1 berkas 174/233: id 492, 1.594.719 gas
+transaksi 76 dikirim: account1 daftarBerkas hash=0xacab2653f47c76da847952c95cb3991e6656c373c2772245daa1dc413de09216 nonce 689 blok kirim 12229543 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 76 masuk: account1 daftarBerkas hash=0xacab2653f47c76da847952c95cb3991e6656c373c2772245daa1dc413de09216 blok 12229545 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002973727916314402 dari 0.0044 SepoliaETH
+  Varian 1 berkas 175/233: id 493, 1.594.707 gas
+transaksi 77 dikirim: account1 daftarBerkas hash=0xec39c09a5e308f742fced8b3f314f74307eb8ab73233f99c500ce107eeb12a5e nonce 690 blok kirim 12229545 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 77 masuk: account1 daftarBerkas hash=0xec39c09a5e308f742fced8b3f314f74307eb8ab73233f99c500ce107eeb12a5e blok 12229546 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00297420635115103 dari 0.0044 SepoliaETH
+  Varian 1 berkas 176/233: id 494, 1.594.719 gas
+transaksi 78 dikirim: account1 daftarBerkas hash=0x4316e7e838136eac756aeb8aa11c6576af3755a6e46c77accc19407fc3f7c324 nonce 691 blok kirim 12229546 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 78 masuk: account1 daftarBerkas hash=0x4316e7e838136eac756aeb8aa11c6576af3755a6e46c77accc19407fc3f7c324 blok 12229547 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002974684782387514 dari 0.0044 SepoliaETH
+  Varian 1 berkas 177/233: id 495, 1.594.707 gas
+transaksi 79 dikirim: account1 daftarBerkas hash=0x8f782de46cd33b9844030a7ca76677e637c1634d439194c583ab8c1931f40771 nonce 692 blok kirim 12229547 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 79 masuk: account1 daftarBerkas hash=0x8f782de46cd33b9844030a7ca76677e637c1634d439194c583ab8c1931f40771 blok 12229548 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002975163213623998 dari 0.0044 SepoliaETH
+  Varian 1 berkas 178/233: id 496, 1.594.707 gas
+transaksi 80 dikirim: account1 daftarBerkas hash=0x1e54f405f5665aa87553c974dcab2d9bd3d1da2c514c4a44c2e91a92b0870865 nonce 693 blok kirim 12229548 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 80 masuk: account1 daftarBerkas hash=0x1e54f405f5665aa87553c974dcab2d9bd3d1da2c514c4a44c2e91a92b0870865 blok 12229549 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002975641648460626 dari 0.0044 SepoliaETH
+  Varian 1 berkas 179/233: id 497, 1.594.719 gas
+transaksi 81 dikirim: account1 daftarBerkas hash=0xefd99d14823b5ec06480729696dab92c92d75a37a6f28f0f425307a4f54b5e3c nonce 694 blok kirim 12229549 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 81 masuk: account1 daftarBerkas hash=0xefd99d14823b5ec06480729696dab92c92d75a37a6f28f0f425307a4f54b5e3c blok 12229550 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002976120083297254 dari 0.0044 SepoliaETH
+  Varian 1 berkas 180/233: id 498, 1.594.719 gas
+transaksi 82 dikirim: account1 daftarBerkas hash=0xc99236d1ba6eb9d3a9cd03bacad80bff6103525973d3cc6ece15933d5dba145b nonce 695 blok kirim 12229550 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 82 masuk: account1 daftarBerkas hash=0xc99236d1ba6eb9d3a9cd03bacad80bff6103525973d3cc6ece15933d5dba145b blok 12229551 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002976598518133882 dari 0.0044 SepoliaETH
+  Varian 1 berkas 181/233: id 499, 1.594.719 gas
+transaksi 83 dikirim: account1 daftarBerkas hash=0xa74ef420834c80bcbfe0f4fae4d770d78650f0377d083e65aa95bc1614005c5f nonce 696 blok kirim 12229551 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 83 masuk: account1 daftarBerkas hash=0xa74ef420834c80bcbfe0f4fae4d770d78650f0377d083e65aa95bc1614005c5f blok 12229552 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00297707695297051 dari 0.0044 SepoliaETH
+  Varian 1 berkas 182/233: id 500, 1.594.719 gas
+transaksi 84 dikirim: account1 daftarBerkas hash=0x55d574c25f5d53891c84dfeb56affd24f9b66dbc4903fbfe61592da49253f181 nonce 697 blok kirim 12229552 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 84 masuk: account1 daftarBerkas hash=0x55d574c25f5d53891c84dfeb56affd24f9b66dbc4903fbfe61592da49253f181 blok 12229553 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002977555384206994 dari 0.0044 SepoliaETH
+  Varian 1 berkas 183/233: id 501, 1.594.707 gas
+transaksi 85 dikirim: account1 daftarBerkas hash=0xea7ce03c978b4108aeae4cba75ece74c7480e7fbcac2ff9fd739b8b0061ca2e1 nonce 698 blok kirim 12229553 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 85 masuk: account1 daftarBerkas hash=0xea7ce03c978b4108aeae4cba75ece74c7480e7fbcac2ff9fd739b8b0061ca2e1 blok 12229554 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002978033819043622 dari 0.0044 SepoliaETH
+  Varian 1 berkas 184/233: id 502, 1.594.719 gas
+transaksi 86 dikirim: account1 daftarBerkas hash=0xb010a6170f178e0711529129b314cf993c7d375db12b4def977433b20595b798 nonce 699 blok kirim 12229554 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 86 masuk: account1 daftarBerkas hash=0xb010a6170f178e0711529129b314cf993c7d375db12b4def977433b20595b798 blok 12229555 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00297851225388025 dari 0.0044 SepoliaETH
+  Varian 1 berkas 185/233: id 503, 1.594.719 gas
+transaksi 87 dikirim: account1 daftarBerkas hash=0xe20ee8a219f01aa69bf8e25723cb3796cf670c93faf0b3c639222e61314a46b4 nonce 700 blok kirim 12229555 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 87 masuk: account1 daftarBerkas hash=0xe20ee8a219f01aa69bf8e25723cb3796cf670c93faf0b3c639222e61314a46b4 blok 12229556 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002978990688716878 dari 0.0044 SepoliaETH
+  Varian 1 berkas 186/233: id 504, 1.594.719 gas
+transaksi 88 dikirim: account1 daftarBerkas hash=0x2dc86a45b75becfbed0f770e60622b9b4d116d07017be3c2c5a68d50b594d79e nonce 701 blok kirim 12229556 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 88 masuk: account1 daftarBerkas hash=0x2dc86a45b75becfbed0f770e60622b9b4d116d07017be3c2c5a68d50b594d79e blok 12229557 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002979469119953362 dari 0.0044 SepoliaETH
+  Varian 1 berkas 187/233: id 505, 1.594.707 gas
+transaksi 89 dikirim: account1 daftarBerkas hash=0x592bcc615e010ec5f887dfd91115c2a45b64b7ac39e15db4faa1a0f4620b4a95 nonce 702 blok kirim 12229557 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 89 masuk: account1 daftarBerkas hash=0x592bcc615e010ec5f887dfd91115c2a45b64b7ac39e15db4faa1a0f4620b4a95 blok 12229558 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00297994755478999 dari 0.0044 SepoliaETH
+  Varian 1 berkas 188/233: id 506, 1.594.719 gas
+transaksi 90 dikirim: account1 daftarBerkas hash=0xfa3873fe1077efc9a9ac2bf90f6723a308427b4660d561f49dbb11efae106059 nonce 703 blok kirim 12229558 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 90 masuk: account1 daftarBerkas hash=0xfa3873fe1077efc9a9ac2bf90f6723a308427b4660d561f49dbb11efae106059 blok 12229559 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002980425989626618 dari 0.0044 SepoliaETH
+  Varian 1 berkas 189/233: id 507, 1.594.719 gas
+transaksi 91 dikirim: account1 daftarBerkas hash=0x1aa65e70a8146859bf6858ea791fd43bb2178c64fb9d293a81f0d39bdd957d5f nonce 704 blok kirim 12229559 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 91 masuk: account1 daftarBerkas hash=0x1aa65e70a8146859bf6858ea791fd43bb2178c64fb9d293a81f0d39bdd957d5f blok 12229560 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002980904424463246 dari 0.0044 SepoliaETH
+  Varian 1 berkas 190/233: id 508, 1.594.719 gas
+transaksi 92 dikirim: account1 daftarBerkas hash=0xad677d3e7258cc836fad13e0d483336199a5bd7b7e54e1b432a91d309403126a nonce 705 blok kirim 12229560 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 92 masuk: account1 daftarBerkas hash=0xad677d3e7258cc836fad13e0d483336199a5bd7b7e54e1b432a91d309403126a blok 12229561 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002981382852099586 dari 0.0044 SepoliaETH
+  Varian 1 berkas 191/233: id 509, 1.594.695 gas
+transaksi 93 dikirim: account1 daftarBerkas hash=0x4b2847c3f5e847d4ff578790c939e99fb5ecc7b53adecef1a88caae881f5ff68 nonce 706 blok kirim 12229561 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 93 masuk: account1 daftarBerkas hash=0x4b2847c3f5e847d4ff578790c939e99fb5ecc7b53adecef1a88caae881f5ff68 blok 12229562 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594683; biaya 0.000000478424036196; terpakai 0.002981861276135782 dari 0.0044 SepoliaETH
+  Varian 1 berkas 192/233: id 510, 1.594.683 gas
+transaksi 94 dikirim: account1 daftarBerkas hash=0x7e06fb8271feb9b654b9304ab37fc587d9954c52eddc53c2f727979cc8bd696b nonce 707 blok kirim 12229562 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 94 masuk: account1 daftarBerkas hash=0x7e06fb8271feb9b654b9304ab37fc587d9954c52eddc53c2f727979cc8bd696b blok 12229563 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002982339707372266 dari 0.0044 SepoliaETH
+  Varian 1 berkas 193/233: id 511, 1.594.707 gas
+transaksi 95 dikirim: account1 daftarBerkas hash=0xa5f1a94e7f4f59627179d75d96996fd8ffdf5965a74ca3507cdd61ebea62cd79 nonce 708 blok kirim 12229563 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 95 masuk: account1 daftarBerkas hash=0xa5f1a94e7f4f59627179d75d96996fd8ffdf5965a74ca3507cdd61ebea62cd79 blok 12229564 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.00298281813860875 dari 0.0044 SepoliaETH
+  Varian 1 berkas 194/233: id 512, 1.594.707 gas
+transaksi 96 dikirim: account1 daftarBerkas hash=0x4a7093987c8fcef3a6c860af1325f2e9473c4fbfba053e61a89467fdda745040 nonce 709 blok kirim 12229564 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 96 masuk: account1 daftarBerkas hash=0x4a7093987c8fcef3a6c860af1325f2e9473c4fbfba053e61a89467fdda745040 blok 12229565 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594683; biaya 0.000000478424036196; terpakai 0.002983296562644946 dari 0.0044 SepoliaETH
+  Varian 1 berkas 195/233: id 513, 1.594.683 gas
+transaksi 97 dikirim: account1 daftarBerkas hash=0x35de123c049a6a7f4cb2404f8fa2da5a4832a034ba13cfc9a1a4fbb511a75cd2 nonce 710 blok kirim 12229565 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 97 masuk: account1 daftarBerkas hash=0x35de123c049a6a7f4cb2404f8fa2da5a4832a034ba13cfc9a1a4fbb511a75cd2 blok 12229567 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594683; biaya 0.000000478424036196; terpakai 0.002983774986681142 dari 0.0044 SepoliaETH
+  Varian 1 berkas 196/233: id 514, 1.594.683 gas
+transaksi 98 dikirim: account1 daftarBerkas hash=0x5e712ac41b4b259b5d4d0939e06546020744653fb99051e784620eb96a8add03 nonce 711 blok kirim 12229567 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 98 masuk: account1 daftarBerkas hash=0x5e712ac41b4b259b5d4d0939e06546020744653fb99051e784620eb96a8add03 blok 12229568 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00298425342151777 dari 0.0044 SepoliaETH
+  Varian 1 berkas 197/233: id 515, 1.594.719 gas
+transaksi 99 dikirim: account1 daftarBerkas hash=0x61de79d1a6d9f0bdcf1cd925a7e201395691e8787fe4c951bb4d0687caf61310 nonce 712 blok kirim 12229568 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 99 masuk: account1 daftarBerkas hash=0x61de79d1a6d9f0bdcf1cd925a7e201395691e8787fe4c951bb4d0687caf61310 blok 12229569 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002984731856354398 dari 0.0044 SepoliaETH
+  Varian 1 berkas 198/233: id 516, 1.594.719 gas
+transaksi 100 dikirim: account1 daftarBerkas hash=0x1e96b48cd59b578537e36c6069f2147a2360a95cf8ced11a26f1ae405c759cab nonce 713 blok kirim 12229569 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 100 masuk: account1 daftarBerkas hash=0x1e96b48cd59b578537e36c6069f2147a2360a95cf8ced11a26f1ae405c759cab blok 12229570 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002985210291191026 dari 0.0044 SepoliaETH
+  Varian 1 berkas 199/233: id 517, 1.594.719 gas
+transaksi 101 dikirim: account1 daftarBerkas hash=0x1507db1f3c90a9e73457345d078435464196ed2d789035eebe24d05e6f5fa410 nonce 714 blok kirim 12229570 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 101 masuk: account1 daftarBerkas hash=0x1507db1f3c90a9e73457345d078435464196ed2d789035eebe24d05e6f5fa410 blok 12229571 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002985688718827366 dari 0.0044 SepoliaETH
+  Varian 1 berkas 200/233: id 518, 1.594.695 gas
+transaksi 102 dikirim: account1 daftarBerkas hash=0xb14b6f3c9a52ea69f3c4d719921e4b78958ce543f6212c61581e013198a34345 nonce 715 blok kirim 12229571 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 102 masuk: account1 daftarBerkas hash=0xb14b6f3c9a52ea69f3c4d719921e4b78958ce543f6212c61581e013198a34345 blok 12229572 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002986167153663994 dari 0.0044 SepoliaETH
+  Varian 1 berkas 201/233: id 519, 1.594.719 gas
+transaksi 103 dikirim: account1 daftarBerkas hash=0xd3c8783017582d9f73f91dfaa4cfc9164f261c464d31f1b292e1e1ae427bee2b nonce 716 blok kirim 12229572 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 103 masuk: account1 daftarBerkas hash=0xd3c8783017582d9f73f91dfaa4cfc9164f261c464d31f1b292e1e1ae427bee2b blok 12229573 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002986645584900478 dari 0.0044 SepoliaETH
+  Varian 1 berkas 202/233: id 520, 1.594.707 gas
+transaksi 104 dikirim: account1 daftarBerkas hash=0xff611011b97c8147d8d59d610241e91ead4527317e8d65a7477c0a8511da207c nonce 717 blok kirim 12229573 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 104 masuk: account1 daftarBerkas hash=0xff611011b97c8147d8d59d610241e91ead4527317e8d65a7477c0a8511da207c blok 12229575 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002987124012536818 dari 0.0044 SepoliaETH
+  Varian 1 berkas 203/233: id 521, 1.594.695 gas
+transaksi 105 dikirim: account1 daftarBerkas hash=0x4d7020fa48bcec55e9d34a0bfffe72dbdca2c34297390e198448b68359d755c5 nonce 718 blok kirim 12229575 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 105 masuk: account1 daftarBerkas hash=0x4d7020fa48bcec55e9d34a0bfffe72dbdca2c34297390e198448b68359d755c5 blok 12229576 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002987602443773302 dari 0.0044 SepoliaETH
+  Varian 1 berkas 204/233: id 522, 1.594.707 gas
+transaksi 106 dikirim: account1 daftarBerkas hash=0x765be44b81cc10e24dfe3f1ec85e8826558232e9c58494417eb8cb2409cc0753 nonce 719 blok kirim 12229576 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 106 masuk: account1 daftarBerkas hash=0x765be44b81cc10e24dfe3f1ec85e8826558232e9c58494417eb8cb2409cc0753 blok 12229577 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002988080875009786 dari 0.0044 SepoliaETH
+  Varian 1 berkas 205/233: id 523, 1.594.707 gas
+transaksi 107 dikirim: account1 daftarBerkas hash=0x43f96fdd4baf1df980603de542a514a8c4778c0cf9fb62255bf87e5c88a9785b nonce 720 blok kirim 12229577 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 107 masuk: account1 daftarBerkas hash=0x43f96fdd4baf1df980603de542a514a8c4778c0cf9fb62255bf87e5c88a9785b blok 12229578 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002988559309846414 dari 0.0044 SepoliaETH
+  Varian 1 berkas 206/233: id 524, 1.594.719 gas
+transaksi 108 dikirim: account1 daftarBerkas hash=0xe9158392dbb1fbb1f345c4fd2f83c5f71531045620232d91e54895079cf7e8aa nonce 721 blok kirim 12229578 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 108 masuk: account1 daftarBerkas hash=0xe9158392dbb1fbb1f345c4fd2f83c5f71531045620232d91e54895079cf7e8aa blok 12229579 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002989037737482754 dari 0.0044 SepoliaETH
+  Varian 1 berkas 207/233: id 525, 1.594.695 gas
+transaksi 109 dikirim: account1 daftarBerkas hash=0xe7f6f2d18a97e776ab3cf21fa3dd7bf6504f3c6beb9a08efc99f33dd6873ff71 nonce 722 blok kirim 12229579 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 109 masuk: account1 daftarBerkas hash=0xe7f6f2d18a97e776ab3cf21fa3dd7bf6504f3c6beb9a08efc99f33dd6873ff71 blok 12229581 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002989516172319382 dari 0.0044 SepoliaETH
+  Varian 1 berkas 208/233: id 526, 1.594.719 gas
+transaksi 110 dikirim: account1 daftarBerkas hash=0x6d3a5ad65d2f8635e67afabd63adfc6a1e5c5fbfcf399b30a8709630f02ceae8 nonce 723 blok kirim 12229581 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 110 masuk: account1 daftarBerkas hash=0x6d3a5ad65d2f8635e67afabd63adfc6a1e5c5fbfcf399b30a8709630f02ceae8 blok 12229582 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594683; biaya 0.000000478424036196; terpakai 0.002989994596355578 dari 0.0044 SepoliaETH
+  Varian 1 berkas 209/233: id 527, 1.594.683 gas
+transaksi 111 dikirim: account1 daftarBerkas hash=0x2ffdf6e74fbaa893f4f4c5109c15b52030c07f3ba0abcd03f0046e6b3bcb620f nonce 724 blok kirim 12229582 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 111 masuk: account1 daftarBerkas hash=0x2ffdf6e74fbaa893f4f4c5109c15b52030c07f3ba0abcd03f0046e6b3bcb620f blok 12229583 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002990473027592062 dari 0.0044 SepoliaETH
+  Varian 1 berkas 210/233: id 528, 1.594.707 gas
+transaksi 112 dikirim: account1 daftarBerkas hash=0x7e107220f2690a8c345dfa5abaefea81d63847f836d99815b3d38fc3945ba907 nonce 725 blok kirim 12229583 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 112 masuk: account1 daftarBerkas hash=0x7e107220f2690a8c345dfa5abaefea81d63847f836d99815b3d38fc3945ba907 blok 12229584 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002990951458828546 dari 0.0044 SepoliaETH
+  Varian 1 berkas 211/233: id 529, 1.594.707 gas
+transaksi 113 dikirim: account1 daftarBerkas hash=0xff13de0cc752b649f675900b7a0451d24448fedc5f4740c711721b16cec974ce nonce 726 blok kirim 12229584 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 113 masuk: account1 daftarBerkas hash=0xff13de0cc752b649f675900b7a0451d24448fedc5f4740c711721b16cec974ce blok 12229586 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002991429893665174 dari 0.0044 SepoliaETH
+  Varian 1 berkas 212/233: id 530, 1.594.719 gas
+transaksi 114 dikirim: account1 daftarBerkas hash=0x00d01fa3d4b4212d3fd7d858be30d5e5d4b950cabc4785024594f36769e1be7b nonce 727 blok kirim 12229586 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 114 masuk: account1 daftarBerkas hash=0x00d01fa3d4b4212d3fd7d858be30d5e5d4b950cabc4785024594f36769e1be7b blok 12229587 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002991908328501802 dari 0.0044 SepoliaETH
+  Varian 1 berkas 213/233: id 531, 1.594.719 gas
+transaksi 115 dikirim: account1 daftarBerkas hash=0x2a883dbe74c13557162e574626f8d5216a5a94b1456f735e9714fd8e27e8343a nonce 728 blok kirim 12229587 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 115 masuk: account1 daftarBerkas hash=0x2a883dbe74c13557162e574626f8d5216a5a94b1456f735e9714fd8e27e8343a blok 12229588 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00299238676333843 dari 0.0044 SepoliaETH
+  Varian 1 berkas 214/233: id 532, 1.594.719 gas
+transaksi 116 dikirim: account1 daftarBerkas hash=0xd5f58b66f499e9f2bcd52fba990f9749f7bb8608d315a6a75c81f285ce5c8ab4 nonce 729 blok kirim 12229588 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 116 masuk: account1 daftarBerkas hash=0xd5f58b66f499e9f2bcd52fba990f9749f7bb8608d315a6a75c81f285ce5c8ab4 blok 12229590 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002992865194574914 dari 0.0044 SepoliaETH
+  Varian 1 berkas 215/233: id 533, 1.594.707 gas
+transaksi 117 dikirim: account1 daftarBerkas hash=0x887b1317bd17d877ad345842e221ee5fbc6fafe5fd5c12ec17e33c5ff4b31a18 nonce 730 blok kirim 12229590 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 117 masuk: account1 daftarBerkas hash=0x887b1317bd17d877ad345842e221ee5fbc6fafe5fd5c12ec17e33c5ff4b31a18 blok 12229592 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.002993343622211254 dari 0.0044 SepoliaETH
+  Varian 1 berkas 216/233: id 534, 1.594.695 gas
+transaksi 118 dikirim: account1 daftarBerkas hash=0x227da85a0ec118c4343e06a8d780c01787cee888c1b9dcbab717e2162759ef92 nonce 731 blok kirim 12229592 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 118 masuk: account1 daftarBerkas hash=0x227da85a0ec118c4343e06a8d780c01787cee888c1b9dcbab717e2162759ef92 blok 12229593 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002993822057047882 dari 0.0044 SepoliaETH
+  Varian 1 berkas 217/233: id 535, 1.594.719 gas
+transaksi 119 dikirim: account1 daftarBerkas hash=0x2c6a0624a7b4c161e5c262e344c0617303e1502cf18a9a284dfc7d3d22396d1c nonce 732 blok kirim 12229593 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 119 masuk: account1 daftarBerkas hash=0x2c6a0624a7b4c161e5c262e344c0617303e1502cf18a9a284dfc7d3d22396d1c blok 12229595 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00299430049188451 dari 0.0044 SepoliaETH
+  Varian 1 berkas 218/233: id 536, 1.594.719 gas
+transaksi 120 dikirim: account1 daftarBerkas hash=0xd9804b9ac49a4f530c2215aebbb4c0abb5d229c498bdfbd6ff3be73e8cebbf84 nonce 733 blok kirim 12229595 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 120 masuk: account1 daftarBerkas hash=0xd9804b9ac49a4f530c2215aebbb4c0abb5d229c498bdfbd6ff3be73e8cebbf84 blok 12229596 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002994778923120994 dari 0.0044 SepoliaETH
+  Varian 1 berkas 219/233: id 537, 1.594.707 gas
+transaksi 121 dikirim: account1 daftarBerkas hash=0xec91961735542fab4a4e9d3494cf5992b8d2ba5d7d2e2b2aa770109299431875 nonce 734 blok kirim 12229596 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 121 masuk: account1 daftarBerkas hash=0xec91961735542fab4a4e9d3494cf5992b8d2ba5d7d2e2b2aa770109299431875 blok 12229597 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002995257354357478 dari 0.0044 SepoliaETH
+  Varian 1 berkas 220/233: id 538, 1.594.707 gas
+transaksi 122 dikirim: account1 daftarBerkas hash=0x5f005489b46c725a8ed570a44139b9ca5e3a4d290c9b7aadafefc240236d5fce nonce 735 blok kirim 12229597 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 122 masuk: account1 daftarBerkas hash=0x5f005489b46c725a8ed570a44139b9ca5e3a4d290c9b7aadafefc240236d5fce blok 12229598 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002995735789194106 dari 0.0044 SepoliaETH
+  Varian 1 berkas 221/233: id 539, 1.594.719 gas
+transaksi 123 dikirim: account1 daftarBerkas hash=0x10bb7c6e796949c1aae462212fe2631a5ca84accbf078475d08c18e228658c5d nonce 736 blok kirim 12229598 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 123 masuk: account1 daftarBerkas hash=0x10bb7c6e796949c1aae462212fe2631a5ca84accbf078475d08c18e228658c5d blok 12229599 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002996214224030734 dari 0.0044 SepoliaETH
+  Varian 1 berkas 222/233: id 540, 1.594.719 gas
+transaksi 124 dikirim: account1 daftarBerkas hash=0xf3bf098f13db5694ce79b74a5c60408e252adc163fde1005538512f28ba11bca nonce 737 blok kirim 12229599 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 124 masuk: account1 daftarBerkas hash=0xf3bf098f13db5694ce79b74a5c60408e252adc163fde1005538512f28ba11bca blok 12229600 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.002996692658867362 dari 0.0044 SepoliaETH
+  Varian 1 berkas 223/233: id 541, 1.594.719 gas
+transaksi 125 dikirim: account1 daftarBerkas hash=0x1dafe6d863bac0de997e54b532b9e702e4ce5b565e69f9de0d71a93737a2ea15 nonce 738 blok kirim 12229600 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 125 masuk: account1 daftarBerkas hash=0x1dafe6d863bac0de997e54b532b9e702e4ce5b565e69f9de0d71a93737a2ea15 blok 12229601 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.00299717109370399 dari 0.0044 SepoliaETH
+  Varian 1 berkas 224/233: id 542, 1.594.719 gas
+transaksi 126 dikirim: account1 daftarBerkas hash=0x4bf2cae66b80acf355af0fc31b509dcf58fb7df701273b5526e91fdfd0eabcfb nonce 739 blok kirim 12229601 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 126 masuk: account1 daftarBerkas hash=0x4bf2cae66b80acf355af0fc31b509dcf58fb7df701273b5526e91fdfd0eabcfb blok 12229603 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594695; biaya 0.00000047842763634; terpakai 0.00299764952134033 dari 0.0044 SepoliaETH
+  Varian 1 berkas 225/233: id 543, 1.594.695 gas
+transaksi 127 dikirim: account1 daftarBerkas hash=0x3f29ae653ff683d61960005bfa8538428364d95b479dbe24daff243b42753fd6 nonce 740 blok kirim 12229603 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 127 masuk: account1 daftarBerkas hash=0x3f29ae653ff683d61960005bfa8538428364d95b479dbe24daff243b42753fd6 blok 12229604 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002998127952576814 dari 0.0044 SepoliaETH
+  Varian 1 berkas 226/233: id 544, 1.594.707 gas
+transaksi 128 dikirim: account1 daftarBerkas hash=0xa1846770a564187975428c30abdb193d5a497b01027d147b56756e6999bcd715 nonce 741 blok kirim 12229604 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 128 masuk: account1 daftarBerkas hash=0xa1846770a564187975428c30abdb193d5a497b01027d147b56756e6999bcd715 blok 12229605 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002998606383813298 dari 0.0044 SepoliaETH
+  Varian 1 berkas 227/233: id 545, 1.594.707 gas
+transaksi 129 dikirim: account1 daftarBerkas hash=0x64d8d1a290fad5046e6c670859fb45540c7cfc3ab428717490b56f040c520027 nonce 742 blok kirim 12229605 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 129 masuk: account1 daftarBerkas hash=0x64d8d1a290fad5046e6c670859fb45540c7cfc3ab428717490b56f040c520027 blok 12229607 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002999084815049782 dari 0.0044 SepoliaETH
+  Varian 1 berkas 228/233: id 546, 1.594.707 gas
+transaksi 130 dikirim: account1 daftarBerkas hash=0x2788305138e0f24bdb5759629c187b44ba91366e54217f0eb6aca78901f28cbe nonce 743 blok kirim 12229607 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 130 masuk: account1 daftarBerkas hash=0x2788305138e0f24bdb5759629c187b44ba91366e54217f0eb6aca78901f28cbe blok 12229609 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.002999563246286266 dari 0.0044 SepoliaETH
+  Varian 1 berkas 229/233: id 547, 1.594.707 gas
+transaksi 131 dikirim: account1 daftarBerkas hash=0xcec976d4afe577f629ec3d612d3f94e720626a46bbbea4090c319bef7c8a8724 nonce 744 blok kirim 12229609 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 131 masuk: account1 daftarBerkas hash=0xcec976d4afe577f629ec3d612d3f94e720626a46bbbea4090c319bef7c8a8724 blok 12229610 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.00300004167752275 dari 0.0044 SepoliaETH
+  Varian 1 berkas 230/233: id 548, 1.594.707 gas
+transaksi 132 dikirim: account1 daftarBerkas hash=0xf9b6156e73081dcbcce406e2a38c09aaabb797eb3657a29d1396cd1c1db8008d nonce 745 blok kirim 12229610 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 132 masuk: account1 daftarBerkas hash=0xf9b6156e73081dcbcce406e2a38c09aaabb797eb3657a29d1396cd1c1db8008d blok 12229611 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594719; biaya 0.000000478434836628; terpakai 0.003000520112359378 dari 0.0044 SepoliaETH
+  Varian 1 berkas 231/233: id 549, 1.594.719 gas
+transaksi 133 dikirim: account1 daftarBerkas hash=0xda522a1af335847e688062de9534083c6595988fb2fca2761c1827baf93f93bc nonce 746 blok kirim 12229611 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 133 masuk: account1 daftarBerkas hash=0xda522a1af335847e688062de9534083c6595988fb2fca2761c1827baf93f93bc blok 12229612 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.003000998543595862 dari 0.0044 SepoliaETH
+  Varian 1 berkas 232/233: id 550, 1.594.707 gas
+transaksi 134 dikirim: account1 daftarBerkas hash=0x4a35a8e9a12f6583efef65b1e073d32e4da562273a08b8a0745ef3a4f452fa08 nonce 747 blok kirim 12229612 tip 0.0003 gwei batas 0.003 gwei batas gas 1885415
+transaksi 134 masuk: account1 daftarBerkas hash=0x4a35a8e9a12f6583efef65b1e073d32e4da562273a08b8a0745ef3a4f452fa08 blok 12229613 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594707; biaya 0.000000478431236484; terpakai 0.003001476974832346 dari 0.0044 SepoliaETH
+  Varian 1 berkas 233/233: id 551, 1.594.707 gas
+== pencarian biner Varian 1: berikanIzin Account 1 → pasien-d1-r0, 1–233 berkas, hanya eth_estimateGas (tidak dikirim; daftar sebagian hanya untuk perkiraan ini, K23 kedua) ==
+Varian 1: 233 bungkusan untuk pasien-d1-r0 dibuat dari bungkusan Account 1 dan terbuka dengan kunci pasien-d1-r0 (cocok); 0 bungkusan berakhiran 0x00 dibuat ulang (sisi atas, sama dengan bagian 7.1)
+  Varian 1 periksa 1 berkas: berhasil, perkiraan 806.030 gas (blok 12229618)
+  Varian 1 pembanding 100 berkas: berhasil, perkiraan 67.324.560 gas (blok 12229618)
+  pembanding: perkiraan 100 berkas 67.324.560 gas; M2 n=100 terukur (31 ulangan) median 66.793.107, rentang 66.577.399–66.793.335; perkiraan − median +531.453 gas (0,80%)
+  Varian 1 periksa 233 berkas: gagal (-32003: out of gas: gas required exceeds: 200000000) (blok 12229618)
+  Varian 1 cari 117 berkas: berhasil, perkiraan 78.747.486 gas (blok 12229618)
+  Varian 1 cari 175 berkas: berhasil, perkiraan 117.718.758 gas (blok 12229618)
+  Varian 1 cari 204 berkas: berhasil, perkiraan 137.203.838 gas (blok 12229618)
+  Varian 1 cari 218 berkas: gagal (-32003: out of gas: gas required exceeds: 200000000) (blok 12229618)
+  Varian 1 cari 211 berkas: berhasil, perkiraan 141.907.892 gas (blok 12229618)
+  Varian 1 cari 214 berkas: gagal (-32003: out of gas: gas required exceeds: 200000000) (blok 12229618)
+  Varian 1 cari 212 berkas: gagal (-32003: out of gas: gas required exceeds: 200000000) (blok 12229618)
+  Varian 1 ulang 211 berkas: berhasil, perkiraan 141.907.892 gas (blok 12229618)
+  Varian 1 ulang 212 berkas: gagal (-32003: out of gas: gas required exceeds: 200000000) (blok 12229618)
+HASIL K39 nomor 9 Varian 1: berikanIzin kepada penerima baru paling banyak 211 berkas per transaksi di Sepolia (perkiraan 141.907.892 gas pada 211 berkas; 212 berkas gagal: out of gas: gas required exceeds: 200000000). Pembanding: perkiraan bagian 7.1 211, simulator EDR 196
+== persiapan Varian 2: Account 1 sampai 233 berkas ==
+transaksi 135 dikirim: account1 daftarBerkas hash=0x4ce50f284ea6d73edc974a31eb13332d077b0e19ba83f76e0985eededcc61eca nonce 748 blok kirim 12229618 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 135 masuk: account1 daftarBerkas hash=0x4ce50f284ea6d73edc974a31eb13332d077b0e19ba83f76e0985eededcc61eca blok 12229619 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003001955425869622 dari 0.0044 SepoliaETH
+  Varian 2 berkas 101/233: id 420, 1.594.773 gas
+transaksi 136 dikirim: account1 daftarBerkas hash=0x851202ffe2dface7d2e54e2e5bc706db9ef76701dcf80993e60815045f055258 nonce 749 blok kirim 12229619 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 136 masuk: account1 daftarBerkas hash=0x851202ffe2dface7d2e54e2e5bc706db9ef76701dcf80993e60815045f055258 blok 12229620 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594749; biaya 0.000000478443836988; terpakai 0.00300243386970661 dari 0.0044 SepoliaETH
+  Varian 2 berkas 102/233: id 421, 1.594.749 gas
+transaksi 137 dikirim: account1 daftarBerkas hash=0x3679b11e143fdd57853ae548aa2e831b37efc165d97c89ed37b479d6a4eaf02f nonce 750 blok kirim 12229620 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 137 masuk: account1 daftarBerkas hash=0x3679b11e143fdd57853ae548aa2e831b37efc165d97c89ed37b479d6a4eaf02f blok 12229621 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003002912320743886 dari 0.0044 SepoliaETH
+  Varian 2 berkas 103/233: id 422, 1.594.773 gas
+transaksi 138 dikirim: account1 daftarBerkas hash=0xf343bd571179f5bf1ce03c9c2049f77c3d521162071d2e3998b0fd4e77008314 nonce 751 blok kirim 12229621 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 138 masuk: account1 daftarBerkas hash=0xf343bd571179f5bf1ce03c9c2049f77c3d521162071d2e3998b0fd4e77008314 blok 12229622 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003003390771781162 dari 0.0044 SepoliaETH
+  Varian 2 berkas 104/233: id 423, 1.594.773 gas
+transaksi 139 dikirim: account1 daftarBerkas hash=0x5ab1febaa0f3db7815e565fe8932196886b498fcca3c5e0b39a4da470c0b98fc nonce 752 blok kirim 12229622 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 139 masuk: account1 daftarBerkas hash=0x5ab1febaa0f3db7815e565fe8932196886b498fcca3c5e0b39a4da470c0b98fc blok 12229623 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594749; biaya 0.000000478443836988; terpakai 0.00300386921561815 dari 0.0044 SepoliaETH
+  Varian 2 berkas 105/233: id 424, 1.594.749 gas
+transaksi 140 dikirim: account1 daftarBerkas hash=0x5c44f98d78db608fdf681c0def29a9b2259bc97fe724ecee12ed070daa3b3925 nonce 753 blok kirim 12229623 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 140 masuk: account1 daftarBerkas hash=0x5c44f98d78db608fdf681c0def29a9b2259bc97fe724ecee12ed070daa3b3925 blok 12229624 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594761; biaya 0.000000478447437132; terpakai 0.003004347663055282 dari 0.0044 SepoliaETH
+  Varian 2 berkas 106/233: id 425, 1.594.761 gas
+transaksi 141 dikirim: account1 daftarBerkas hash=0x9656172f82bc0d5504a53a1d8c993b41b1a06e5a954b661d740cffd49e3a5b28 nonce 754 blok kirim 12229624 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 141 masuk: account1 daftarBerkas hash=0x9656172f82bc0d5504a53a1d8c993b41b1a06e5a954b661d740cffd49e3a5b28 blok 12229625 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003004826114092558 dari 0.0044 SepoliaETH
+  Varian 2 berkas 107/233: id 426, 1.594.773 gas
+transaksi 142 dikirim: account1 daftarBerkas hash=0x05c3d783e2a4f6c6362fcc8e3a56f594ba6f5aceede0fb4a5ee2b481ac97d95e nonce 755 blok kirim 12229625 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 142 masuk: account1 daftarBerkas hash=0x05c3d783e2a4f6c6362fcc8e3a56f594ba6f5aceede0fb4a5ee2b481ac97d95e blok 12229626 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003005304565129834 dari 0.0044 SepoliaETH
+  Varian 2 berkas 108/233: id 427, 1.594.773 gas
+transaksi 143 dikirim: account1 daftarBerkas hash=0xf4f86fe5bc54355a1d7482b31fe3504127a4e912c5ada6ad6a7384290a6cb4de nonce 756 blok kirim 12229626 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 143 masuk: account1 daftarBerkas hash=0xf4f86fe5bc54355a1d7482b31fe3504127a4e912c5ada6ad6a7384290a6cb4de blok 12229627 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.00300578301616711 dari 0.0044 SepoliaETH
+  Varian 2 berkas 109/233: id 428, 1.594.773 gas
+transaksi 144 dikirim: account1 daftarBerkas hash=0xb1e9bfc1ab99ade7629250e5b0acef105516acc1f2a7571d347d5f7a58718cd2 nonce 757 blok kirim 12229627 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 144 masuk: account1 daftarBerkas hash=0xb1e9bfc1ab99ade7629250e5b0acef105516acc1f2a7571d347d5f7a58718cd2 blok 12229628 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594761; biaya 0.000000478447437132; terpakai 0.003006261463604242 dari 0.0044 SepoliaETH
+  Varian 2 berkas 110/233: id 429, 1.594.761 gas
+transaksi 145 dikirim: account1 daftarBerkas hash=0xe0d6c7b41d76c0b6c515cb08f8c1745405dc8f4ee68615347ffa3b5f8111cf59 nonce 758 blok kirim 12229628 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 145 masuk: account1 daftarBerkas hash=0xe0d6c7b41d76c0b6c515cb08f8c1745405dc8f4ee68615347ffa3b5f8111cf59 blok 12229629 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003006739914641518 dari 0.0044 SepoliaETH
+  Varian 2 berkas 111/233: id 430, 1.594.773 gas
+transaksi 146 dikirim: account1 daftarBerkas hash=0xdb156a81e8996e5ee6f7551eb5ba9448b320a458b3b536254ec53bc4ced0bf84 nonce 759 blok kirim 12229629 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 146 masuk: account1 daftarBerkas hash=0xdb156a81e8996e5ee6f7551eb5ba9448b320a458b3b536254ec53bc4ced0bf84 blok 12229631 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003007218365678794 dari 0.0044 SepoliaETH
+  Varian 2 berkas 112/233: id 431, 1.594.773 gas
+transaksi 147 dikirim: account1 daftarBerkas hash=0xfb9f01f338cf7c986db2b584f7d3c94d3529f736955a4a95f577e098668b2512 nonce 760 blok kirim 12229631 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 147 masuk: account1 daftarBerkas hash=0xfb9f01f338cf7c986db2b584f7d3c94d3529f736955a4a95f577e098668b2512 blok 12229633 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.00300769681671607 dari 0.0044 SepoliaETH
+  Varian 2 berkas 113/233: id 432, 1.594.773 gas
+transaksi 148 dikirim: account1 daftarBerkas hash=0xb2c4018407da8d8f18a97ab4ba4c3e1138df4ed4020813c4c577cff69ce098b5 nonce 761 blok kirim 12229633 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 148 masuk: account1 daftarBerkas hash=0xb2c4018407da8d8f18a97ab4ba4c3e1138df4ed4020813c4c577cff69ce098b5 blok 12229635 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003008175267753346 dari 0.0044 SepoliaETH
+  Varian 2 berkas 114/233: id 433, 1.594.773 gas
+transaksi 149 dikirim: account1 daftarBerkas hash=0x6d5e213820ea578e935cd5381999ba437908f49e55e7f0239bfc205e6d3184d9 nonce 762 blok kirim 12229635 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 149 masuk: account1 daftarBerkas hash=0x6d5e213820ea578e935cd5381999ba437908f49e55e7f0239bfc205e6d3184d9 blok 12229636 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594761; biaya 0.000000478447437132; terpakai 0.003008653715190478 dari 0.0044 SepoliaETH
+  Varian 2 berkas 115/233: id 434, 1.594.761 gas
+transaksi 150 dikirim: account1 daftarBerkas hash=0xb0f2eb27a55ccd342ac9ff432e1cf54967a4bd9bacb096eff33b36a9154b2f7e nonce 763 blok kirim 12229636 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 150 masuk: account1 daftarBerkas hash=0xb0f2eb27a55ccd342ac9ff432e1cf54967a4bd9bacb096eff33b36a9154b2f7e blok 12229637 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594761; biaya 0.000000478447437132; terpakai 0.00300913216262761 dari 0.0044 SepoliaETH
+  Varian 2 berkas 116/233: id 435, 1.594.761 gas
+transaksi 151 dikirim: account1 daftarBerkas hash=0x600f931d8cea58b0782092726674a4baf0d1f104c25697bc94746261cb0fe2d7 nonce 764 blok kirim 12229637 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 151 masuk: account1 daftarBerkas hash=0x600f931d8cea58b0782092726674a4baf0d1f104c25697bc94746261cb0fe2d7 blok 12229638 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594761; biaya 0.000000478447437132; terpakai 0.003009610610064742 dari 0.0044 SepoliaETH
+  Varian 2 berkas 117/233: id 436, 1.594.761 gas
+transaksi 152 dikirim: account1 daftarBerkas hash=0xc1d94582e5a683661e943467e5dea32b346073f62a766f7dc896233ffef311b2 nonce 765 blok kirim 12229638 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 152 masuk: account1 daftarBerkas hash=0xc1d94582e5a683661e943467e5dea32b346073f62a766f7dc896233ffef311b2 blok 12229639 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003010089061102018 dari 0.0044 SepoliaETH
+  Varian 2 berkas 118/233: id 437, 1.594.773 gas
+transaksi 153 dikirim: account1 daftarBerkas hash=0x197cf86be960131ec035ba0e9892fd6f20a8bb2765795c275cf7586fafd0d49f nonce 766 blok kirim 12229639 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 153 masuk: account1 daftarBerkas hash=0x197cf86be960131ec035ba0e9892fd6f20a8bb2765795c275cf7586fafd0d49f blok 12229640 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003010567512139294 dari 0.0044 SepoliaETH
+  Varian 2 berkas 119/233: id 438, 1.594.773 gas
+transaksi 154 dikirim: account1 daftarBerkas hash=0xd380d7d353ae6dc3fd8d9d4529da61d6c3bfa34e3ccb5ad82396e6add5bb05c1 nonce 767 blok kirim 12229640 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 154 masuk: account1 daftarBerkas hash=0xd380d7d353ae6dc3fd8d9d4529da61d6c3bfa34e3ccb5ad82396e6add5bb05c1 blok 12229641 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.00301104596317657 dari 0.0044 SepoliaETH
+  Varian 2 berkas 120/233: id 439, 1.594.773 gas
+transaksi 155 dikirim: account1 daftarBerkas hash=0x53a1a672e9e845d17e5b8063d7a76fa060d065fc6d54a95c8f31cf75a8753703 nonce 768 blok kirim 12229641 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 155 masuk: account1 daftarBerkas hash=0x53a1a672e9e845d17e5b8063d7a76fa060d065fc6d54a95c8f31cf75a8753703 blok 12229642 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003011524414213846 dari 0.0044 SepoliaETH
+  Varian 2 berkas 121/233: id 440, 1.594.773 gas
+transaksi 156 dikirim: account1 daftarBerkas hash=0x1895fa67a49b2f4b8cb6ee0a7d646bd0ca66f6899fb0b55c120074d6bf89571d nonce 769 blok kirim 12229642 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 156 masuk: account1 daftarBerkas hash=0x1895fa67a49b2f4b8cb6ee0a7d646bd0ca66f6899fb0b55c120074d6bf89571d blok 12229643 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003012002865251122 dari 0.0044 SepoliaETH
+  Varian 2 berkas 122/233: id 441, 1.594.773 gas
+transaksi 157 dikirim: account1 daftarBerkas hash=0x5bd719b8bcdbef53a0cc0824e2caa9f90ae4d8c703f41d1901cc61858c39cca5 nonce 770 blok kirim 12229643 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 157 masuk: account1 daftarBerkas hash=0x5bd719b8bcdbef53a0cc0824e2caa9f90ae4d8c703f41d1901cc61858c39cca5 blok 12229644 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594749; biaya 0.000000478443836988; terpakai 0.00301248130908811 dari 0.0044 SepoliaETH
+  Varian 2 berkas 123/233: id 442, 1.594.749 gas
+transaksi 158 dikirim: account1 daftarBerkas hash=0x232b18bb8a18fbded9251b4567a47ca6eb8bebc240629762748e7a2fe1ec1d7f nonce 771 blok kirim 12229644 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 158 masuk: account1 daftarBerkas hash=0x232b18bb8a18fbded9251b4567a47ca6eb8bebc240629762748e7a2fe1ec1d7f blok 12229645 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003012959761720159 dari 0.0044 SepoliaETH
+  Varian 2 berkas 124/233: id 443, 1.594.773 gas
+transaksi 159 dikirim: account1 daftarBerkas hash=0x025afb49f7ce1b96e180faa5d3c8d517de6503a3d62aec001120e2edcfe94897 nonce 772 blok kirim 12229645 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 159 masuk: account1 daftarBerkas hash=0x025afb49f7ce1b96e180faa5d3c8d517de6503a3d62aec001120e2edcfe94897 blok 12229646 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003013438214352208 dari 0.0044 SepoliaETH
+  Varian 2 berkas 125/233: id 444, 1.594.773 gas
+transaksi 160 dikirim: account1 daftarBerkas hash=0xbd45f53353b150c4c88867422dbe9e4765d2a2b0d5af0d33dceb87dd260bd1c3 nonce 773 blok kirim 12229646 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 160 masuk: account1 daftarBerkas hash=0xbd45f53353b150c4c88867422dbe9e4765d2a2b0d5af0d33dceb87dd260bd1c3 blok 12229647 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003013916666984257 dari 0.0044 SepoliaETH
+  Varian 2 berkas 126/233: id 445, 1.594.773 gas
+transaksi 161 dikirim: account1 daftarBerkas hash=0xc299bc6cb07735d2236ac45cc11882ec5bd14b741a107c8c5ba24719bea82228 nonce 774 blok kirim 12229647 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 161 masuk: account1 daftarBerkas hash=0xc299bc6cb07735d2236ac45cc11882ec5bd14b741a107c8c5ba24719bea82228 blok 12229648 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.00301439511601615 dari 0.0044 SepoliaETH
+  Varian 2 berkas 127/233: id 446, 1.594.761 gas
+transaksi 162 dikirim: account1 daftarBerkas hash=0xf6da5075c2c9fee770d428762b02f02a14bafc03694c5a629e60ee7473766943 nonce 775 blok kirim 12229648 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 162 masuk: account1 daftarBerkas hash=0xf6da5075c2c9fee770d428762b02f02a14bafc03694c5a629e60ee7473766943 blok 12229649 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003014873568648199 dari 0.0044 SepoliaETH
+  Varian 2 berkas 128/233: id 447, 1.594.773 gas
+transaksi 163 dikirim: account1 daftarBerkas hash=0x3d9ef4be1ef59a8dd0bf3bb4fd4b6edcfb32733fa30d309f5361923ee6595fea nonce 776 blok kirim 12229649 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 163 masuk: account1 daftarBerkas hash=0x3d9ef4be1ef59a8dd0bf3bb4fd4b6edcfb32733fa30d309f5361923ee6595fea blok 12229650 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003015352017680092 dari 0.0044 SepoliaETH
+  Varian 2 berkas 129/233: id 448, 1.594.761 gas
+transaksi 164 dikirim: account1 daftarBerkas hash=0x98fa8c59cad6b8f27bd7744409b319cf5fcfce57b76756b0a325ceacf4b89c60 nonce 777 blok kirim 12229650 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 164 masuk: account1 daftarBerkas hash=0x98fa8c59cad6b8f27bd7744409b319cf5fcfce57b76756b0a325ceacf4b89c60 blok 12229651 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003015830470312141 dari 0.0044 SepoliaETH
+  Varian 2 berkas 130/233: id 449, 1.594.773 gas
+transaksi 165 dikirim: account1 daftarBerkas hash=0x08b3b318b051e50d81d04d2a1e0d878082af819d6eb60e86c7fa446a5e8c7b26 nonce 778 blok kirim 12229651 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 165 masuk: account1 daftarBerkas hash=0x08b3b318b051e50d81d04d2a1e0d878082af819d6eb60e86c7fa446a5e8c7b26 blok 12229652 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594749; biaya 0.000000478445431737; terpakai 0.003016308915743878 dari 0.0044 SepoliaETH
+  Varian 2 berkas 131/233: id 450, 1.594.749 gas
+transaksi 166 dikirim: account1 daftarBerkas hash=0x33fe9240c20597236be9b60db2feb5e7ac2d08b268a903388baec9d134b0d632 nonce 779 blok kirim 12229652 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 166 masuk: account1 daftarBerkas hash=0x33fe9240c20597236be9b60db2feb5e7ac2d08b268a903388baec9d134b0d632 blok 12229653 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003016787368375927 dari 0.0044 SepoliaETH
+  Varian 2 berkas 132/233: id 451, 1.594.773 gas
+transaksi 167 dikirim: account1 daftarBerkas hash=0x320ca2ece006d6832c401baa7fd436c805f866332670cb276de600678a7890fe nonce 780 blok kirim 12229653 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 167 masuk: account1 daftarBerkas hash=0x320ca2ece006d6832c401baa7fd436c805f866332670cb276de600678a7890fe blok 12229654 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.00301726581740782 dari 0.0044 SepoliaETH
+  Varian 2 berkas 133/233: id 452, 1.594.761 gas
+transaksi 168 dikirim: account1 daftarBerkas hash=0x0ed6641a93f70592d4324ce6aab2257f6672fe7d21389834fccb8db25cfe12c9 nonce 781 blok kirim 12229654 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 168 masuk: account1 daftarBerkas hash=0x0ed6641a93f70592d4324ce6aab2257f6672fe7d21389834fccb8db25cfe12c9 blok 12229655 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003017744266439713 dari 0.0044 SepoliaETH
+  Varian 2 berkas 134/233: id 453, 1.594.761 gas
+transaksi 169 dikirim: account1 daftarBerkas hash=0xf5437d36811477ae03a84c88f1a269429a5f1c6d356aec2a609ae437d76bd66a nonce 782 blok kirim 12229655 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 169 masuk: account1 daftarBerkas hash=0xf5437d36811477ae03a84c88f1a269429a5f1c6d356aec2a609ae437d76bd66a blok 12229656 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003018222719071762 dari 0.0044 SepoliaETH
+  Varian 2 berkas 135/233: id 454, 1.594.773 gas
+transaksi 170 dikirim: account1 daftarBerkas hash=0x4d361fbe446282f57b2f49f449a7f2fbd8d779dea4bd729ae36ae8bd03b9658e nonce 783 blok kirim 12229656 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 170 masuk: account1 daftarBerkas hash=0x4d361fbe446282f57b2f49f449a7f2fbd8d779dea4bd729ae36ae8bd03b9658e blok 12229657 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003018701171703811 dari 0.0044 SepoliaETH
+  Varian 2 berkas 136/233: id 455, 1.594.773 gas
+transaksi 171 dikirim: account1 daftarBerkas hash=0xa7aeb9ddf18e6edb93a23572859477e8f57cd6a9e1f3bcdb63488c775957cd0c nonce 784 blok kirim 12229657 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 171 masuk: account1 daftarBerkas hash=0xa7aeb9ddf18e6edb93a23572859477e8f57cd6a9e1f3bcdb63488c775957cd0c blok 12229658 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.00301917962433586 dari 0.0044 SepoliaETH
+  Varian 2 berkas 137/233: id 456, 1.594.773 gas
+transaksi 172 dikirim: account1 daftarBerkas hash=0xc6d53303b9eb04b133d0ca6f43b570f99a9ad14c0e3c808160343894f8abb6ba nonce 785 blok kirim 12229658 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 172 masuk: account1 daftarBerkas hash=0xc6d53303b9eb04b133d0ca6f43b570f99a9ad14c0e3c808160343894f8abb6ba blok 12229659 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003019658076967909 dari 0.0044 SepoliaETH
+  Varian 2 berkas 138/233: id 457, 1.594.773 gas
+transaksi 173 dikirim: account1 daftarBerkas hash=0x8fbd8d0307fa04da55741bd174fd90839ad6ae62f3634676f0d1a59ad4161a95 nonce 786 blok kirim 12229659 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 173 masuk: account1 daftarBerkas hash=0x8fbd8d0307fa04da55741bd174fd90839ad6ae62f3634676f0d1a59ad4161a95 blok 12229660 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003020136525999802 dari 0.0044 SepoliaETH
+  Varian 2 berkas 139/233: id 458, 1.594.761 gas
+transaksi 174 dikirim: account1 daftarBerkas hash=0xb5dc1cd4f19c8dbc68224f096185981bf1f5b7ce4c5f8a9226cd4570cd3dd0db nonce 787 blok kirim 12229660 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 174 masuk: account1 daftarBerkas hash=0xb5dc1cd4f19c8dbc68224f096185981bf1f5b7ce4c5f8a9226cd4570cd3dd0db blok 12229661 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003020614978631851 dari 0.0044 SepoliaETH
+  Varian 2 berkas 140/233: id 459, 1.594.773 gas
+transaksi 175 dikirim: account1 daftarBerkas hash=0x7a7dca9621271905e484a124f9bc7127d613452ba3a911d85b26a2d4acd7f569 nonce 788 blok kirim 12229661 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 175 masuk: account1 daftarBerkas hash=0x7a7dca9621271905e484a124f9bc7127d613452ba3a911d85b26a2d4acd7f569 blok 12229662 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003021093427663744 dari 0.0044 SepoliaETH
+  Varian 2 berkas 141/233: id 460, 1.594.761 gas
+transaksi 176 dikirim: account1 daftarBerkas hash=0x069ea9e78625786beeb9e99ec0d6ff21d128295c3313084bdad2d05d26b63dc6 nonce 789 blok kirim 12229662 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 176 masuk: account1 daftarBerkas hash=0x069ea9e78625786beeb9e99ec0d6ff21d128295c3313084bdad2d05d26b63dc6 blok 12229663 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003021571876695637 dari 0.0044 SepoliaETH
+  Varian 2 berkas 142/233: id 461, 1.594.761 gas
+transaksi 177 dikirim: account1 daftarBerkas hash=0x998b7e6f710973130961db620173e46ba24be312c868f950a1bd09d5196c12a2 nonce 790 blok kirim 12229663 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 177 masuk: account1 daftarBerkas hash=0x998b7e6f710973130961db620173e46ba24be312c868f950a1bd09d5196c12a2 blok 12229664 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003022050329327686 dari 0.0044 SepoliaETH
+  Varian 2 berkas 143/233: id 462, 1.594.773 gas
+transaksi 178 dikirim: account1 daftarBerkas hash=0x697020570c37ec61f8f403b7bece68a6674f57992d4c68c5c8d814b79f69cb85 nonce 791 blok kirim 12229664 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 178 masuk: account1 daftarBerkas hash=0x697020570c37ec61f8f403b7bece68a6674f57992d4c68c5c8d814b79f69cb85 blok 12229665 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003022528781959735 dari 0.0044 SepoliaETH
+  Varian 2 berkas 144/233: id 463, 1.594.773 gas
+transaksi 179 dikirim: account1 daftarBerkas hash=0xd085d8c3440c5a58d35ee9fcaf047fc08927fb5d437ef8183de0b741a4305895 nonce 792 blok kirim 12229665 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 179 masuk: account1 daftarBerkas hash=0xd085d8c3440c5a58d35ee9fcaf047fc08927fb5d437ef8183de0b741a4305895 blok 12229666 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003023007234591784 dari 0.0044 SepoliaETH
+  Varian 2 berkas 145/233: id 464, 1.594.773 gas
+transaksi 180 dikirim: account1 daftarBerkas hash=0x650e1add9b001c794cf7ca0d3224799b1f7f146ac7149596025dd8b72065e989 nonce 793 blok kirim 12229666 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 180 masuk: account1 daftarBerkas hash=0x650e1add9b001c794cf7ca0d3224799b1f7f146ac7149596025dd8b72065e989 blok 12229667 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594725; biaya 0.000000478438231425; terpakai 0.003023485672823209 dari 0.0044 SepoliaETH
+  Varian 2 berkas 146/233: id 465, 1.594.725 gas
+transaksi 181 dikirim: account1 daftarBerkas hash=0x6568214f8560e1846f70d22431119d2191cd5c47ac7efe8986a18db118572332 nonce 794 blok kirim 12229667 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 181 masuk: account1 daftarBerkas hash=0x6568214f8560e1846f70d22431119d2191cd5c47ac7efe8986a18db118572332 blok 12229668 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003023964125455258 dari 0.0044 SepoliaETH
+  Varian 2 berkas 147/233: id 466, 1.594.773 gas
+transaksi 182 dikirim: account1 daftarBerkas hash=0x872cd4b4059c18640875e20d665ea9bf29139c110a56873abf8c7df602f78a88 nonce 795 blok kirim 12229668 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 182 masuk: account1 daftarBerkas hash=0x872cd4b4059c18640875e20d665ea9bf29139c110a56873abf8c7df602f78a88 blok 12229669 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003024442578087307 dari 0.0044 SepoliaETH
+  Varian 2 berkas 148/233: id 467, 1.594.773 gas
+transaksi 183 dikirim: account1 daftarBerkas hash=0x6f855a410c50d2d3e1dd9d0900bbd87fd744250758abf6064446867bfc78789a nonce 796 blok kirim 12229669 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 183 masuk: account1 daftarBerkas hash=0x6f855a410c50d2d3e1dd9d0900bbd87fd744250758abf6064446867bfc78789a blok 12229670 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.0030249210271192 dari 0.0044 SepoliaETH
+  Varian 2 berkas 149/233: id 468, 1.594.761 gas
+transaksi 184 dikirim: account1 daftarBerkas hash=0xe9da3b1cab09b899ae78f84c8d0e5173f2dfeea077dc9be4b35716d6df14be1f nonce 797 blok kirim 12229670 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 184 masuk: account1 daftarBerkas hash=0xe9da3b1cab09b899ae78f84c8d0e5173f2dfeea077dc9be4b35716d6df14be1f blok 12229671 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003025399479751249 dari 0.0044 SepoliaETH
+  Varian 2 berkas 150/233: id 469, 1.594.773 gas
+transaksi 185 dikirim: account1 daftarBerkas hash=0x51d0b8919938e09eb749d02935b13735b1bb50b5ad47dd1ff2bda5c0ef8cc5c6 nonce 798 blok kirim 12229671 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 185 masuk: account1 daftarBerkas hash=0x51d0b8919938e09eb749d02935b13735b1bb50b5ad47dd1ff2bda5c0ef8cc5c6 blok 12229672 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003025877932383298 dari 0.0044 SepoliaETH
+  Varian 2 berkas 151/233: id 470, 1.594.773 gas
+transaksi 186 dikirim: account1 daftarBerkas hash=0xd03867879f8aa43823674ec496a05cd810ca24378843a8e3c41bc356fd0c5340 nonce 799 blok kirim 12229672 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 186 masuk: account1 daftarBerkas hash=0xd03867879f8aa43823674ec496a05cd810ca24378843a8e3c41bc356fd0c5340 blok 12229673 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003026356381415191 dari 0.0044 SepoliaETH
+  Varian 2 berkas 152/233: id 471, 1.594.761 gas
+transaksi 187 dikirim: account1 daftarBerkas hash=0xbbd696e7230faa85c5468d9867af4e18292a1fc4a029329068b30cd417c5d534 nonce 800 blok kirim 12229673 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 187 masuk: account1 daftarBerkas hash=0xbbd696e7230faa85c5468d9867af4e18292a1fc4a029329068b30cd417c5d534 blok 12229674 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003026834830447084 dari 0.0044 SepoliaETH
+  Varian 2 berkas 153/233: id 472, 1.594.761 gas
+transaksi 188 dikirim: account1 daftarBerkas hash=0xc6a15791f047b53cf3a8185f2a01f7e7354cf13bdbe8b08f2351e768ab2eb0a5 nonce 801 blok kirim 12229674 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 188 masuk: account1 daftarBerkas hash=0xc6a15791f047b53cf3a8185f2a01f7e7354cf13bdbe8b08f2351e768ab2eb0a5 blok 12229675 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003027313283079133 dari 0.0044 SepoliaETH
+  Varian 2 berkas 154/233: id 473, 1.594.773 gas
+transaksi 189 dikirim: account1 daftarBerkas hash=0x327f353a3b2cacf9de006ab1d3d67696f2db8bea70b46f685a7024039b89f1b0 nonce 802 blok kirim 12229675 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 189 masuk: account1 daftarBerkas hash=0x327f353a3b2cacf9de006ab1d3d67696f2db8bea70b46f685a7024039b89f1b0 blok 12229676 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1486841; biaya 0.000000446071628933; terpakai 0.003027759354708066 dari 0.0044 SepoliaETH
+  Varian 2 berkas 155/233: id 474, 1.486.841 gas
+transaksi 190 dikirim: account1 daftarBerkas hash=0xf6ae0a23fd6315cd68fb27262c5e51e31289a370d980a5b50d1a11a05646e700 nonce 803 blok kirim 12229676 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 190 masuk: account1 daftarBerkas hash=0xf6ae0a23fd6315cd68fb27262c5e51e31289a370d980a5b50d1a11a05646e700 blok 12229677 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003028237807340115 dari 0.0044 SepoliaETH
+  Varian 2 berkas 156/233: id 475, 1.594.773 gas
+transaksi 191 dikirim: account1 daftarBerkas hash=0x048d7dd9d076bc70d45134072b8b2d1bfaefd1cb76e07335c2e444c0397b416d nonce 804 blok kirim 12229677 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 191 masuk: account1 daftarBerkas hash=0x048d7dd9d076bc70d45134072b8b2d1bfaefd1cb76e07335c2e444c0397b416d blok 12229678 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003028716259972164 dari 0.0044 SepoliaETH
+  Varian 2 berkas 157/233: id 476, 1.594.773 gas
+transaksi 192 dikirim: account1 daftarBerkas hash=0xb5d492b5e4ed8b0006c78bfbc2452aba289dbb9a37beb0ce0f38d4e465770319 nonce 805 blok kirim 12229678 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 192 masuk: account1 daftarBerkas hash=0xb5d492b5e4ed8b0006c78bfbc2452aba289dbb9a37beb0ce0f38d4e465770319 blok 12229679 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003029194712604213 dari 0.0044 SepoliaETH
+  Varian 2 berkas 158/233: id 477, 1.594.773 gas
+transaksi 193 dikirim: account1 daftarBerkas hash=0x048cdc9f2ddf4fa5fa50040ccc142674c541bb90206355c0c9ff790a9f15dd9b nonce 806 blok kirim 12229679 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 193 masuk: account1 daftarBerkas hash=0x048cdc9f2ddf4fa5fa50040ccc142674c541bb90206355c0c9ff790a9f15dd9b blok 12229682 (3 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003029673165236262 dari 0.0044 SepoliaETH
+  Varian 2 berkas 159/233: id 478, 1.594.773 gas
+transaksi 194 dikirim: account1 daftarBerkas hash=0xbe619810a55971e28ca4000ebda8e7e2b0a7a9fe58ec94b451729f41ba4c4cfa nonce 807 blok kirim 12229682 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 194 masuk: account1 daftarBerkas hash=0xbe619810a55971e28ca4000ebda8e7e2b0a7a9fe58ec94b451729f41ba4c4cfa blok 12229683 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003030151617868311 dari 0.0044 SepoliaETH
+  Varian 2 berkas 160/233: id 479, 1.594.773 gas
+transaksi 195 dikirim: account1 daftarBerkas hash=0x22529b9e1af87d98b585b844525d0a1ef3228d5b2b534dd042fd040c8596e8d2 nonce 808 blok kirim 12229683 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 195 masuk: account1 daftarBerkas hash=0x22529b9e1af87d98b585b844525d0a1ef3228d5b2b534dd042fd040c8596e8d2 blok 12229684 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.00303063007050036 dari 0.0044 SepoliaETH
+  Varian 2 berkas 161/233: id 480, 1.594.773 gas
+transaksi 196 dikirim: account1 daftarBerkas hash=0x3b0c88e245b0afcd208292544333614528efb00dc9dd245e156d5293b51e9a81 nonce 809 blok kirim 12229684 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 196 masuk: account1 daftarBerkas hash=0x3b0c88e245b0afcd208292544333614528efb00dc9dd245e156d5293b51e9a81 blok 12229685 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003031108519532253 dari 0.0044 SepoliaETH
+  Varian 2 berkas 162/233: id 481, 1.594.761 gas
+transaksi 197 dikirim: account1 daftarBerkas hash=0x9e405cede249fe39d39e447fbf66715ed982ff39f5bfb6148df5c5d5e54d1359 nonce 810 blok kirim 12229685 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 197 masuk: account1 daftarBerkas hash=0x9e405cede249fe39d39e447fbf66715ed982ff39f5bfb6148df5c5d5e54d1359 blok 12229686 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003031586972164302 dari 0.0044 SepoliaETH
+  Varian 2 berkas 163/233: id 482, 1.594.773 gas
+transaksi 198 dikirim: account1 daftarBerkas hash=0x11b14cc31c254a188872a566dbd14c9fe43dfc40a0a8fe6224c5f3e94a530797 nonce 811 blok kirim 12229686 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 198 masuk: account1 daftarBerkas hash=0x11b14cc31c254a188872a566dbd14c9fe43dfc40a0a8fe6224c5f3e94a530797 blok 12229687 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003032065421196195 dari 0.0044 SepoliaETH
+  Varian 2 berkas 164/233: id 483, 1.594.761 gas
+transaksi 199 dikirim: account1 daftarBerkas hash=0x83ca07c9cb91a30a20b553eccfd60a67cf0bc97f318edc9c352c4462c07137cc nonce 812 blok kirim 12229687 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 199 masuk: account1 daftarBerkas hash=0x83ca07c9cb91a30a20b553eccfd60a67cf0bc97f318edc9c352c4462c07137cc blok 12229688 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003032543873828244 dari 0.0044 SepoliaETH
+  Varian 2 berkas 165/233: id 484, 1.594.773 gas
+transaksi 200 dikirim: account1 daftarBerkas hash=0x37f05be70551a6e0787a34b7df244fe69e76c8b41aad0832aa7ba771d4a83115 nonce 813 blok kirim 12229688 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 200 masuk: account1 daftarBerkas hash=0x37f05be70551a6e0787a34b7df244fe69e76c8b41aad0832aa7ba771d4a83115 blok 12229690 (2 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003033022326460293 dari 0.0044 SepoliaETH
+  Varian 2 berkas 166/233: id 485, 1.594.773 gas
+transaksi 201 dikirim: account1 daftarBerkas hash=0xe54b29df652d30cd76a159ac84f3017490863a06f01b1226c8598356989a8999 nonce 814 blok kirim 12229690 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 201 masuk: account1 daftarBerkas hash=0xe54b29df652d30cd76a159ac84f3017490863a06f01b1226c8598356989a8999 blok 12229691 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003033500775492186 dari 0.0044 SepoliaETH
+  Varian 2 berkas 167/233: id 486, 1.594.761 gas
+transaksi 202 dikirim: account1 daftarBerkas hash=0x7b6b4288b2494089a2e575bbf57dbee66adf539ef8cb13bf7a1d1574dd378d25 nonce 815 blok kirim 12229691 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 202 masuk: account1 daftarBerkas hash=0x7b6b4288b2494089a2e575bbf57dbee66adf539ef8cb13bf7a1d1574dd378d25 blok 12229692 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003033979228124235 dari 0.0044 SepoliaETH
+  Varian 2 berkas 168/233: id 487, 1.594.773 gas
+transaksi 203 dikirim: account1 daftarBerkas hash=0x28686b71f50480c63cc43bdfea9c10b026410f428a09574d0e4e99c0ade8ba21 nonce 816 blok kirim 12229692 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 203 masuk: account1 daftarBerkas hash=0x28686b71f50480c63cc43bdfea9c10b026410f428a09574d0e4e99c0ade8ba21 blok 12229693 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003034457680756284 dari 0.0044 SepoliaETH
+  Varian 2 berkas 169/233: id 488, 1.594.773 gas
+transaksi 204 dikirim: account1 daftarBerkas hash=0x96100dc887c942d5fc278e08651573a2595bc92827a9f224b2a20ffda10c9fdf nonce 817 blok kirim 12229693 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 204 masuk: account1 daftarBerkas hash=0x96100dc887c942d5fc278e08651573a2595bc92827a9f224b2a20ffda10c9fdf blok 12229694 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003034936133388333 dari 0.0044 SepoliaETH
+  Varian 2 berkas 170/233: id 489, 1.594.773 gas
+transaksi 205 dikirim: account1 daftarBerkas hash=0xecdf4cf525c3a1d41872d8aa5510152bb37be0e99ac8461eb98147e533c7427d nonce 818 blok kirim 12229694 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 205 masuk: account1 daftarBerkas hash=0xecdf4cf525c3a1d41872d8aa5510152bb37be0e99ac8461eb98147e533c7427d blok 12229695 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003035414586020382 dari 0.0044 SepoliaETH
+  Varian 2 berkas 171/233: id 490, 1.594.773 gas
+transaksi 206 dikirim: account1 daftarBerkas hash=0x368cb581bc5e83d1122c723fd512a131ed7647f2bfcde002f1b98cf3d93df40d nonce 819 blok kirim 12229695 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 206 masuk: account1 daftarBerkas hash=0x368cb581bc5e83d1122c723fd512a131ed7647f2bfcde002f1b98cf3d93df40d blok 12229696 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003035893038652431 dari 0.0044 SepoliaETH
+  Varian 2 berkas 172/233: id 491, 1.594.773 gas
+transaksi 207 dikirim: account1 daftarBerkas hash=0xe5f3891d971ef5b102b00bb0d84e8c83eb9e70e75a5abcb216f4d2fe5cc61912 nonce 820 blok kirim 12229696 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 207 masuk: account1 daftarBerkas hash=0xe5f3891d971ef5b102b00bb0d84e8c83eb9e70e75a5abcb216f4d2fe5cc61912 blok 12229697 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.00303637149128448 dari 0.0044 SepoliaETH
+  Varian 2 berkas 173/233: id 492, 1.594.773 gas
+transaksi 208 dikirim: account1 daftarBerkas hash=0x84a737f4b9195cf1bbda2b1eaa9158af8725d7dca5c8e216ef553b5eed92aab5 nonce 821 blok kirim 12229697 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 208 masuk: account1 daftarBerkas hash=0x84a737f4b9195cf1bbda2b1eaa9158af8725d7dca5c8e216ef553b5eed92aab5 blok 12229698 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003036849943916529 dari 0.0044 SepoliaETH
+  Varian 2 berkas 174/233: id 493, 1.594.773 gas
+transaksi 209 dikirim: account1 daftarBerkas hash=0x943a38bade62a38e5a4d66c3f66bfa0e48e0b333cbb37e9987df1210a6e76acc nonce 822 blok kirim 12229698 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 209 masuk: account1 daftarBerkas hash=0x943a38bade62a38e5a4d66c3f66bfa0e48e0b333cbb37e9987df1210a6e76acc blok 12229699 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003037328392948422 dari 0.0044 SepoliaETH
+  Varian 2 berkas 175/233: id 494, 1.594.761 gas
+transaksi 210 dikirim: account1 daftarBerkas hash=0x81276352091ec6f3b67b7510a4867f8dffdf1190f6310b88d280340860691ec1 nonce 823 blok kirim 12229699 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 210 masuk: account1 daftarBerkas hash=0x81276352091ec6f3b67b7510a4867f8dffdf1190f6310b88d280340860691ec1 blok 12229700 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003037806841980315 dari 0.0044 SepoliaETH
+  Varian 2 berkas 176/233: id 495, 1.594.761 gas
+transaksi 211 dikirim: account1 daftarBerkas hash=0xfa4af149621da35e67ed0c5f682b01462663497351aa20386f27c62d1f1fc172 nonce 824 blok kirim 12229700 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 211 masuk: account1 daftarBerkas hash=0xfa4af149621da35e67ed0c5f682b01462663497351aa20386f27c62d1f1fc172 blok 12229701 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003038285294612364 dari 0.0044 SepoliaETH
+  Varian 2 berkas 177/233: id 496, 1.594.773 gas
+transaksi 212 dikirim: account1 daftarBerkas hash=0x1b61d5deec096040cec99de68258b5fe9d9417e8f1a1f508aee4a856ca744b51 nonce 825 blok kirim 12229701 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 212 masuk: account1 daftarBerkas hash=0x1b61d5deec096040cec99de68258b5fe9d9417e8f1a1f508aee4a856ca744b51 blok 12229702 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003038763743644257 dari 0.0044 SepoliaETH
+  Varian 2 berkas 178/233: id 497, 1.594.761 gas
+transaksi 213 dikirim: account1 daftarBerkas hash=0x51db2bedae08bea673528aee9da638f0965a341fd44ec39d7870b300cead69ee nonce 826 blok kirim 12229702 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 213 masuk: account1 daftarBerkas hash=0x51db2bedae08bea673528aee9da638f0965a341fd44ec39d7870b300cead69ee blok 12229703 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003039242196276306 dari 0.0044 SepoliaETH
+  Varian 2 berkas 179/233: id 498, 1.594.773 gas
+transaksi 214 dikirim: account1 daftarBerkas hash=0x79d9f4020f8cf9fbaf245131029f59abda7e889d480ef682a9ec3b8ef28c58ea nonce 827 blok kirim 12229703 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 214 masuk: account1 daftarBerkas hash=0x79d9f4020f8cf9fbaf245131029f59abda7e889d480ef682a9ec3b8ef28c58ea blok 12229704 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003039720648908355 dari 0.0044 SepoliaETH
+  Varian 2 berkas 180/233: id 499, 1.594.773 gas
+transaksi 215 dikirim: account1 daftarBerkas hash=0x507b0781e9b45798950fc80ab3d468a559d39365381fb45e5246d26ec26f17fc nonce 828 blok kirim 12229704 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 215 masuk: account1 daftarBerkas hash=0x507b0781e9b45798950fc80ab3d468a559d39365381fb45e5246d26ec26f17fc blok 12229705 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003040199101540404 dari 0.0044 SepoliaETH
+  Varian 2 berkas 181/233: id 500, 1.594.773 gas
+transaksi 216 dikirim: account1 daftarBerkas hash=0x28fdc42723b5ebb8aac9d08614c6c7dd931d9b2f36ea112e8af91e0a4b42e8ef nonce 829 blok kirim 12229705 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 216 masuk: account1 daftarBerkas hash=0x28fdc42723b5ebb8aac9d08614c6c7dd931d9b2f36ea112e8af91e0a4b42e8ef blok 12229706 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003040677554172453 dari 0.0044 SepoliaETH
+  Varian 2 berkas 182/233: id 501, 1.594.773 gas
+transaksi 217 dikirim: account1 daftarBerkas hash=0x70856cfff046f153af4b6002338bf17052e7e76ef03ab65817dac20578474896 nonce 830 blok kirim 12229706 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 217 masuk: account1 daftarBerkas hash=0x70856cfff046f153af4b6002338bf17052e7e76ef03ab65817dac20578474896 blok 12229707 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003041156003204346 dari 0.0044 SepoliaETH
+  Varian 2 berkas 183/233: id 502, 1.594.761 gas
+transaksi 218 dikirim: account1 daftarBerkas hash=0x2e6a1d6acb6f8edb1568bc81106148edde567ab5b40b911c081e5ccd5d50d01b nonce 831 blok kirim 12229707 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 218 masuk: account1 daftarBerkas hash=0x2e6a1d6acb6f8edb1568bc81106148edde567ab5b40b911c081e5ccd5d50d01b blok 12229708 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003041634452236239 dari 0.0044 SepoliaETH
+  Varian 2 berkas 184/233: id 503, 1.594.761 gas
+transaksi 219 dikirim: account1 daftarBerkas hash=0xb5e0ca626c4dd7d0646cf62996da41541990040828e507f4e78bf979db3e78c1 nonce 832 blok kirim 12229708 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 219 masuk: account1 daftarBerkas hash=0xb5e0ca626c4dd7d0646cf62996da41541990040828e507f4e78bf979db3e78c1 blok 12229709 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003042112904868288 dari 0.0044 SepoliaETH
+  Varian 2 berkas 185/233: id 504, 1.594.773 gas
+transaksi 220 dikirim: account1 daftarBerkas hash=0x6924977d67fb5ca94a9edcab98f9fc9403a7fd081eed4730b03f5edac63dab85 nonce 833 blok kirim 12229709 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 220 masuk: account1 daftarBerkas hash=0x6924977d67fb5ca94a9edcab98f9fc9403a7fd081eed4730b03f5edac63dab85 blok 12229710 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003042591353900181 dari 0.0044 SepoliaETH
+  Varian 2 berkas 186/233: id 505, 1.594.761 gas
+transaksi 221 dikirim: account1 daftarBerkas hash=0x9d12985d88f772e98d9c4b89ce82a43a37ab81e5cd40bc40d40536db757d0978 nonce 834 blok kirim 12229710 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 221 masuk: account1 daftarBerkas hash=0x9d12985d88f772e98d9c4b89ce82a43a37ab81e5cd40bc40d40536db757d0978 blok 12229711 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003043069802932074 dari 0.0044 SepoliaETH
+  Varian 2 berkas 187/233: id 506, 1.594.761 gas
+transaksi 222 dikirim: account1 daftarBerkas hash=0x96675905bde03c65bbfc1ba7261a679df4b09839c382ae3dc7df1655bbf0b93c nonce 835 blok kirim 12229711 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 222 masuk: account1 daftarBerkas hash=0x96675905bde03c65bbfc1ba7261a679df4b09839c382ae3dc7df1655bbf0b93c blok 12229712 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003043548255564123 dari 0.0044 SepoliaETH
+  Varian 2 berkas 188/233: id 507, 1.594.773 gas
+transaksi 223 dikirim: account1 daftarBerkas hash=0x899e8bd0816c2b2494f732ba5e9528d42659eb961f62df0b2d5e986dd410196a nonce 836 blok kirim 12229712 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 223 masuk: account1 daftarBerkas hash=0x899e8bd0816c2b2494f732ba5e9528d42659eb961f62df0b2d5e986dd410196a blok 12229713 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003044026704596016 dari 0.0044 SepoliaETH
+  Varian 2 berkas 189/233: id 508, 1.594.761 gas
+transaksi 224 dikirim: account1 daftarBerkas hash=0xec5dcbb63ac6858d052ed46cd47f1450778ed46dc56d49cd2000b2045ca34981 nonce 837 blok kirim 12229713 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 224 masuk: account1 daftarBerkas hash=0xec5dcbb63ac6858d052ed46cd47f1450778ed46dc56d49cd2000b2045ca34981 blok 12229714 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003044505157228065 dari 0.0044 SepoliaETH
+  Varian 2 berkas 190/233: id 509, 1.594.773 gas
+transaksi 225 dikirim: account1 daftarBerkas hash=0x82a4db6daf37d1152df1dd1b07701cf539d43081071f74ae59fe7eb8d1e7e36c nonce 838 blok kirim 12229714 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 225 masuk: account1 daftarBerkas hash=0x82a4db6daf37d1152df1dd1b07701cf539d43081071f74ae59fe7eb8d1e7e36c blok 12229715 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003044983609860114 dari 0.0044 SepoliaETH
+  Varian 2 berkas 191/233: id 510, 1.594.773 gas
+transaksi 226 dikirim: account1 daftarBerkas hash=0xdb3530015b9189056889e3b60dc120692bbf7df308ee010d61774e7d67488186 nonce 839 blok kirim 12229715 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 226 masuk: account1 daftarBerkas hash=0xdb3530015b9189056889e3b60dc120692bbf7df308ee010d61774e7d67488186 blok 12229716 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003045462058892007 dari 0.0044 SepoliaETH
+  Varian 2 berkas 192/233: id 511, 1.594.761 gas
+transaksi 227 dikirim: account1 daftarBerkas hash=0x3adb24f706ffc3ea97d90af3ccf7eb39436e20bfa387106f523f8b70c7db601a nonce 840 blok kirim 12229716 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 227 masuk: account1 daftarBerkas hash=0x3adb24f706ffc3ea97d90af3ccf7eb39436e20bfa387106f523f8b70c7db601a blok 12229717 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.0030459405079239 dari 0.0044 SepoliaETH
+  Varian 2 berkas 193/233: id 512, 1.594.761 gas
+transaksi 228 dikirim: account1 daftarBerkas hash=0xaf8b6a6d847305a1c87bcb7cc85deefd5d9eb86862f1ce3b582484562c09d218 nonce 841 blok kirim 12229717 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 228 masuk: account1 daftarBerkas hash=0xaf8b6a6d847305a1c87bcb7cc85deefd5d9eb86862f1ce3b582484562c09d218 blok 12229718 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003046418960555949 dari 0.0044 SepoliaETH
+  Varian 2 berkas 194/233: id 513, 1.594.773 gas
+transaksi 229 dikirim: account1 daftarBerkas hash=0x340d077bfd96cf2f2066ea7e4a2fccf3b8d5af27a5709df264b8f61df3ef0e1c nonce 842 blok kirim 12229718 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 229 masuk: account1 daftarBerkas hash=0x340d077bfd96cf2f2066ea7e4a2fccf3b8d5af27a5709df264b8f61df3ef0e1c blok 12229719 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003046897413187998 dari 0.0044 SepoliaETH
+  Varian 2 berkas 195/233: id 514, 1.594.773 gas
+transaksi 230 dikirim: account1 daftarBerkas hash=0x1e38e4be3c72afef23f924f48f6ba7505e4ecd04173a2babcd00594f36630e36 nonce 843 blok kirim 12229719 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 230 masuk: account1 daftarBerkas hash=0x1e38e4be3c72afef23f924f48f6ba7505e4ecd04173a2babcd00594f36630e36 blok 12229720 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003047375865820047 dari 0.0044 SepoliaETH
+  Varian 2 berkas 196/233: id 515, 1.594.773 gas
+transaksi 231 dikirim: account1 daftarBerkas hash=0x053db468c9b6dd6f56bcaeb611daa0d67423895e69daac8698d0c7caaab6d6c7 nonce 844 blok kirim 12229720 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 231 masuk: account1 daftarBerkas hash=0x053db468c9b6dd6f56bcaeb611daa0d67423895e69daac8698d0c7caaab6d6c7 blok 12229721 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003047854318452096 dari 0.0044 SepoliaETH
+  Varian 2 berkas 197/233: id 516, 1.594.773 gas
+transaksi 232 dikirim: account1 daftarBerkas hash=0xabd86a9a6a7ff15964697e8e574c777027423f3c01e1d3e4f65af8814a068e1d nonce 845 blok kirim 12229721 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 232 masuk: account1 daftarBerkas hash=0xabd86a9a6a7ff15964697e8e574c777027423f3c01e1d3e4f65af8814a068e1d blok 12229722 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003048332771084145 dari 0.0044 SepoliaETH
+  Varian 2 berkas 198/233: id 517, 1.594.773 gas
+transaksi 233 dikirim: account1 daftarBerkas hash=0x835faa12d21255ba709965216ebbc8d27a3a13a0cbc8cf70a201e3f179284b2a nonce 846 blok kirim 12229722 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 233 masuk: account1 daftarBerkas hash=0x835faa12d21255ba709965216ebbc8d27a3a13a0cbc8cf70a201e3f179284b2a blok 12229723 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003048811223716194 dari 0.0044 SepoliaETH
+  Varian 2 berkas 199/233: id 518, 1.594.773 gas
+transaksi 234 dikirim: account1 daftarBerkas hash=0x819532618ef00140035fd9588dd6f0c552a522e53645598bba3d3b855f2889e8 nonce 847 blok kirim 12229723 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 234 masuk: account1 daftarBerkas hash=0x819532618ef00140035fd9588dd6f0c552a522e53645598bba3d3b855f2889e8 blok 12229724 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594749; biaya 0.000000478445431737; terpakai 0.003049289669147931 dari 0.0044 SepoliaETH
+  Varian 2 berkas 200/233: id 519, 1.594.749 gas
+transaksi 235 dikirim: account1 daftarBerkas hash=0x8a6f34cf945077568a7ee829ddfa22b4e7ed410dc461d12dbfe7da9e1788275a nonce 848 blok kirim 12229724 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 235 masuk: account1 daftarBerkas hash=0x8a6f34cf945077568a7ee829ddfa22b4e7ed410dc461d12dbfe7da9e1788275a blok 12229725 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003049768118179824 dari 0.0044 SepoliaETH
+  Varian 2 berkas 201/233: id 520, 1.594.761 gas
+transaksi 236 dikirim: account1 daftarBerkas hash=0x0efc8d80b3d95ef59dd3e5531a1e402baa9f1418935926db866626a7c0e4d295 nonce 849 blok kirim 12229725 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 236 masuk: account1 daftarBerkas hash=0x0efc8d80b3d95ef59dd3e5531a1e402baa9f1418935926db866626a7c0e4d295 blok 12229726 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003050246567211717 dari 0.0044 SepoliaETH
+  Varian 2 berkas 202/233: id 521, 1.594.761 gas
+transaksi 237 dikirim: account1 daftarBerkas hash=0x7823ab60ce19517e09eb1132cbc778f6e1492d52e8b6f9c6e4ab731b1b9d2c75 nonce 850 blok kirim 12229726 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 237 masuk: account1 daftarBerkas hash=0x7823ab60ce19517e09eb1132cbc778f6e1492d52e8b6f9c6e4ab731b1b9d2c75 blok 12229727 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003050725019843766 dari 0.0044 SepoliaETH
+  Varian 2 berkas 203/233: id 522, 1.594.773 gas
+transaksi 238 dikirim: account1 daftarBerkas hash=0x96893ac7642876378d052cd7100814abd889a4b9fb327576139c4c09c4cc5199 nonce 851 blok kirim 12229727 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 238 masuk: account1 daftarBerkas hash=0x96893ac7642876378d052cd7100814abd889a4b9fb327576139c4c09c4cc5199 blok 12229729 (2 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003051203472475815 dari 0.0044 SepoliaETH
+  Varian 2 berkas 204/233: id 523, 1.594.773 gas
+transaksi 239 dikirim: account1 daftarBerkas hash=0xe91888c92ec22b1150f45ed6774b30dc692311f2553f51dd2875945b9a5a1fda nonce 852 blok kirim 12229729 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 239 masuk: account1 daftarBerkas hash=0xe91888c92ec22b1150f45ed6774b30dc692311f2553f51dd2875945b9a5a1fda blok 12229730 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003051681925107864 dari 0.0044 SepoliaETH
+  Varian 2 berkas 205/233: id 524, 1.594.773 gas
+transaksi 240 dikirim: account1 daftarBerkas hash=0xa2f6e5556c7036af460e672fcf149857c7f6107859a294397e40bcdec39447b9 nonce 853 blok kirim 12229730 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 240 masuk: account1 daftarBerkas hash=0xa2f6e5556c7036af460e672fcf149857c7f6107859a294397e40bcdec39447b9 blok 12229731 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003052160374139757 dari 0.0044 SepoliaETH
+  Varian 2 berkas 206/233: id 525, 1.594.761 gas
+transaksi 241 dikirim: account1 daftarBerkas hash=0x7fd01ff247146573d0926933fd74f7c244d1d7437be03c2290e0b879cf02b884 nonce 854 blok kirim 12229731 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 241 masuk: account1 daftarBerkas hash=0x7fd01ff247146573d0926933fd74f7c244d1d7437be03c2290e0b879cf02b884 blok 12229732 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.00305263882317165 dari 0.0044 SepoliaETH
+  Varian 2 berkas 207/233: id 526, 1.594.761 gas
+transaksi 242 dikirim: account1 daftarBerkas hash=0x7e1196e21c10358b101f8be50d9c1838248b7df8a5a28a0cf6560a04cbbde773 nonce 855 blok kirim 12229732 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 242 masuk: account1 daftarBerkas hash=0x7e1196e21c10358b101f8be50d9c1838248b7df8a5a28a0cf6560a04cbbde773 blok 12229733 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003053117275803699 dari 0.0044 SepoliaETH
+  Varian 2 berkas 208/233: id 527, 1.594.773 gas
+transaksi 243 dikirim: account1 daftarBerkas hash=0x010d015c8737a27f3daacb50dac5accc5dfdaf5cef1f8dfbf4031caf3f2de333 nonce 856 blok kirim 12229733 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 243 masuk: account1 daftarBerkas hash=0x010d015c8737a27f3daacb50dac5accc5dfdaf5cef1f8dfbf4031caf3f2de333 blok 12229734 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003053595724835592 dari 0.0044 SepoliaETH
+  Varian 2 berkas 209/233: id 528, 1.594.761 gas
+transaksi 244 dikirim: account1 daftarBerkas hash=0xb0bca166274c223b14c82f89b1e829aac3fe513f118d62445b726d38128ded55 nonce 857 blok kirim 12229734 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 244 masuk: account1 daftarBerkas hash=0xb0bca166274c223b14c82f89b1e829aac3fe513f118d62445b726d38128ded55 blok 12229735 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003054074177467641 dari 0.0044 SepoliaETH
+  Varian 2 berkas 210/233: id 529, 1.594.773 gas
+transaksi 245 dikirim: account1 daftarBerkas hash=0xe4c1b4ced557510c5c60741ea560d3fbe5b5e785dc50f41b9b96abac911fd214 nonce 858 blok kirim 12229735 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 245 masuk: account1 daftarBerkas hash=0xe4c1b4ced557510c5c60741ea560d3fbe5b5e785dc50f41b9b96abac911fd214 blok 12229736 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.00305455263009969 dari 0.0044 SepoliaETH
+  Varian 2 berkas 211/233: id 530, 1.594.773 gas
+transaksi 246 dikirim: account1 daftarBerkas hash=0x98598e73ca2bdcc7724d2468bb09a4ee27b3497bec37bdc1145eeebe0dcb155a nonce 859 blok kirim 12229736 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 246 masuk: account1 daftarBerkas hash=0x98598e73ca2bdcc7724d2468bb09a4ee27b3497bec37bdc1145eeebe0dcb155a blok 12229737 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003055031082731739 dari 0.0044 SepoliaETH
+  Varian 2 berkas 212/233: id 531, 1.594.773 gas
+transaksi 247 dikirim: account1 daftarBerkas hash=0x4d1ebb4452443f5a8ea5d26b5c12d3e80fb16f034ef65c95212e73d608c1da08 nonce 860 blok kirim 12229737 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 247 masuk: account1 daftarBerkas hash=0x4d1ebb4452443f5a8ea5d26b5c12d3e80fb16f034ef65c95212e73d608c1da08 blok 12229738 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003055509535363788 dari 0.0044 SepoliaETH
+  Varian 2 berkas 213/233: id 532, 1.594.773 gas
+transaksi 248 dikirim: account1 daftarBerkas hash=0x659104c7a8108a04be64791f9fb40654877970da3d0341cb5c56cc3fc499a66b nonce 861 blok kirim 12229738 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 248 masuk: account1 daftarBerkas hash=0x659104c7a8108a04be64791f9fb40654877970da3d0341cb5c56cc3fc499a66b blok 12229739 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003055987984395681 dari 0.0044 SepoliaETH
+  Varian 2 berkas 214/233: id 533, 1.594.761 gas
+transaksi 249 dikirim: account1 daftarBerkas hash=0x460b85c01998cd851a9f8d0d1e54e255832beb17f6a026e910cf0d1849776044 nonce 862 blok kirim 12229739 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 249 masuk: account1 daftarBerkas hash=0x460b85c01998cd851a9f8d0d1e54e255832beb17f6a026e910cf0d1849776044 blok 12229741 (2 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.00305646643702773 dari 0.0044 SepoliaETH
+  Varian 2 berkas 215/233: id 534, 1.594.773 gas
+transaksi 250 dikirim: account1 daftarBerkas hash=0x38d6c5a679b07e00a728e4f2af02d13f80b01223b558a0184c41ebaa85e163b8 nonce 863 blok kirim 12229741 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 250 masuk: account1 daftarBerkas hash=0x38d6c5a679b07e00a728e4f2af02d13f80b01223b558a0184c41ebaa85e163b8 blok 12229742 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003056944889659779 dari 0.0044 SepoliaETH
+  Varian 2 berkas 216/233: id 535, 1.594.773 gas
+transaksi 251 dikirim: account1 daftarBerkas hash=0x1077a9d2b45b9d8bbadeccc105120b42c1bcd50119786be083d6d8f647addc40 nonce 864 blok kirim 12229742 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 251 masuk: account1 daftarBerkas hash=0x1077a9d2b45b9d8bbadeccc105120b42c1bcd50119786be083d6d8f647addc40 blok 12229743 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003057423338691672 dari 0.0044 SepoliaETH
+  Varian 2 berkas 217/233: id 536, 1.594.761 gas
+transaksi 252 dikirim: account1 daftarBerkas hash=0x7981202d8cfb453d1a7c61091c832425d6f5aea0543234727ab9ee4fd9944a7c nonce 865 blok kirim 12229743 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 252 masuk: account1 daftarBerkas hash=0x7981202d8cfb453d1a7c61091c832425d6f5aea0543234727ab9ee4fd9944a7c blok 12229744 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003057901791323721 dari 0.0044 SepoliaETH
+  Varian 2 berkas 218/233: id 537, 1.594.773 gas
+transaksi 253 dikirim: account1 daftarBerkas hash=0x08139c416c7bbd02b0aef9651d7c88356161d197b565f5c80118824f01cb7081 nonce 866 blok kirim 12229744 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 253 masuk: account1 daftarBerkas hash=0x08139c416c7bbd02b0aef9651d7c88356161d197b565f5c80118824f01cb7081 blok 12229745 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594749; biaya 0.000000478445431737; terpakai 0.003058380236755458 dari 0.0044 SepoliaETH
+  Varian 2 berkas 219/233: id 538, 1.594.749 gas
+transaksi 254 dikirim: account1 daftarBerkas hash=0x75898923ea9b21e9227b802c7c5750708262cd5730dfa722639d6b83828d5426 nonce 867 blok kirim 12229745 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 254 masuk: account1 daftarBerkas hash=0x75898923ea9b21e9227b802c7c5750708262cd5730dfa722639d6b83828d5426 blok 12229746 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003058858685787351 dari 0.0044 SepoliaETH
+  Varian 2 berkas 220/233: id 539, 1.594.761 gas
+transaksi 255 dikirim: account1 daftarBerkas hash=0xe498ea85345368c9f997b988bcada952d455d9169f10cc9168ab49cc00dbf183 nonce 868 blok kirim 12229746 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 255 masuk: account1 daftarBerkas hash=0xe498ea85345368c9f997b988bcada952d455d9169f10cc9168ab49cc00dbf183 blok 12229747 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594749; biaya 0.000000478445431737; terpakai 0.003059337131219088 dari 0.0044 SepoliaETH
+  Varian 2 berkas 221/233: id 540, 1.594.749 gas
+transaksi 256 dikirim: account1 daftarBerkas hash=0x183d3cfd212ffa4a4757445649929be3682589b7c84ab8b37302b3b958e0a9a1 nonce 869 blok kirim 12229747 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 256 masuk: account1 daftarBerkas hash=0x183d3cfd212ffa4a4757445649929be3682589b7c84ab8b37302b3b958e0a9a1 blok 12229748 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594749; biaya 0.000000478445431737; terpakai 0.003059815576650825 dari 0.0044 SepoliaETH
+  Varian 2 berkas 222/233: id 541, 1.594.749 gas
+transaksi 257 dikirim: account1 daftarBerkas hash=0x17986739af922332c125e90d5194b2a32e9f26ea47b61f1714f8d4920ceb2f95 nonce 870 blok kirim 12229748 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 257 masuk: account1 daftarBerkas hash=0x17986739af922332c125e90d5194b2a32e9f26ea47b61f1714f8d4920ceb2f95 blok 12229749 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003060294029282874 dari 0.0044 SepoliaETH
+  Varian 2 berkas 223/233: id 542, 1.594.773 gas
+transaksi 258 dikirim: account1 daftarBerkas hash=0xcdd513c1e21f2186cdd1795f7318160238937c53626744300cc922b2176873d5 nonce 871 blok kirim 12229749 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 258 masuk: account1 daftarBerkas hash=0xcdd513c1e21f2186cdd1795f7318160238937c53626744300cc922b2176873d5 blok 12229750 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003060772481914923 dari 0.0044 SepoliaETH
+  Varian 2 berkas 224/233: id 543, 1.594.773 gas
+transaksi 259 dikirim: account1 daftarBerkas hash=0xe978ab5088228853a388afc80c5d9371b0019ed501a524b95272e5f2b9fb8630 nonce 872 blok kirim 12229750 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 259 masuk: account1 daftarBerkas hash=0xe978ab5088228853a388afc80c5d9371b0019ed501a524b95272e5f2b9fb8630 blok 12229751 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003061250930946816 dari 0.0044 SepoliaETH
+  Varian 2 berkas 225/233: id 544, 1.594.761 gas
+transaksi 260 dikirim: account1 daftarBerkas hash=0x9d938cb7edd42fe82bd9a223a26c4f592da6eaf28b798f07d81f5f0e2a915136 nonce 873 blok kirim 12229751 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 260 masuk: account1 daftarBerkas hash=0x9d938cb7edd42fe82bd9a223a26c4f592da6eaf28b798f07d81f5f0e2a915136 blok 12229752 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003061729379978709 dari 0.0044 SepoliaETH
+  Varian 2 berkas 226/233: id 545, 1.594.761 gas
+transaksi 261 dikirim: account1 daftarBerkas hash=0xbe4b9453eb0b0ef5ba90ae108595edbe7a9c0e470b59e45ecbf49dc2303a80f9 nonce 874 blok kirim 12229752 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 261 masuk: account1 daftarBerkas hash=0xbe4b9453eb0b0ef5ba90ae108595edbe7a9c0e470b59e45ecbf49dc2303a80f9 blok 12229753 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594749; biaya 0.000000478445431737; terpakai 0.003062207825410446 dari 0.0044 SepoliaETH
+  Varian 2 berkas 227/233: id 546, 1.594.749 gas
+transaksi 262 dikirim: account1 daftarBerkas hash=0xee58fa8d18e65d7fa89de9e71643ed562b42f6ffad11674e597b782c1dcda6a3 nonce 875 blok kirim 12229753 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 262 masuk: account1 daftarBerkas hash=0xee58fa8d18e65d7fa89de9e71643ed562b42f6ffad11674e597b782c1dcda6a3 blok 12229754 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594761; biaya 0.000000478449031893; terpakai 0.003062686274442339 dari 0.0044 SepoliaETH
+  Varian 2 berkas 228/233: id 547, 1.594.761 gas
+transaksi 263 dikirim: account1 daftarBerkas hash=0xcec104e3a1e38b9174bb570cd2f6454bb7978a75b0934e5bf43d71b237ce13ac nonce 876 blok kirim 12229754 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 263 masuk: account1 daftarBerkas hash=0xcec104e3a1e38b9174bb570cd2f6454bb7978a75b0934e5bf43d71b237ce13ac blok 12229755 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003063164727074388 dari 0.0044 SepoliaETH
+  Varian 2 berkas 229/233: id 548, 1.594.773 gas
+transaksi 264 dikirim: account1 daftarBerkas hash=0x297ef46e7cf993238f018a589a7b5924f736d341e9bc83f961ec4e61c7fb88fa nonce 877 blok kirim 12229755 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 264 masuk: account1 daftarBerkas hash=0x297ef46e7cf993238f018a589a7b5924f736d341e9bc83f961ec4e61c7fb88fa blok 12229756 (1 blok sesudah dikirim); base fee 0.000000013 gwei; harga efektif 0.000300013 gwei; gas 1594773; biaya 0.000000478452632049; terpakai 0.003063643179706437 dari 0.0044 SepoliaETH
+  Varian 2 berkas 230/233: id 549, 1.594.773 gas
+transaksi 265 dikirim: account1 daftarBerkas hash=0x649846e13d4b11a0312e078e18e3e39e1dc3b6175e676fd580d576a5434c5058 nonce 878 blok kirim 12229756 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 265 masuk: account1 daftarBerkas hash=0x649846e13d4b11a0312e078e18e3e39e1dc3b6175e676fd580d576a5434c5058 blok 12229757 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003064121630743713 dari 0.0044 SepoliaETH
+  Varian 2 berkas 231/233: id 550, 1.594.773 gas
+transaksi 266 dikirim: account1 daftarBerkas hash=0xfa007b166c0e4da661af223ef8ccdc825f13ad647efbc1dfaf03661caa2d5422 nonce 879 blok kirim 12229757 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 266 masuk: account1 daftarBerkas hash=0xfa007b166c0e4da661af223ef8ccdc825f13ad647efbc1dfaf03661caa2d5422 blok 12229758 (1 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003064600081780989 dari 0.0044 SepoliaETH
+  Varian 2 berkas 232/233: id 551, 1.594.773 gas
+transaksi 267 dikirim: account1 daftarBerkas hash=0xfc03e622a1b58f88117b4c312ad6c3e0404cd0c0f16faf57e16f51936570b1dc nonce 880 blok kirim 12229758 tip 0.0003 gwei batas 0.003 gwei batas gas 1885472
+transaksi 267 masuk: account1 daftarBerkas hash=0xfc03e622a1b58f88117b4c312ad6c3e0404cd0c0f16faf57e16f51936570b1dc blok 12229760 (2 blok sesudah dikirim); base fee 0.000000012 gwei; harga efektif 0.000300012 gwei; gas 1594773; biaya 0.000000478451037276; terpakai 0.003065078532818265 dari 0.0044 SepoliaETH
+  Varian 2 berkas 233/233: id 552, 1.594.773 gas
+== pencarian biner Varian 2: berikanIzin Account 1 → pasien-d1-r0, 1–233 berkas, hanya eth_estimateGas (tidak dikirim; daftar sebagian hanya untuk perkiraan ini, K23 kedua) ==
+Varian 2: 233 bungkusan untuk pasien-d1-r0 dibuat dari bungkusan Account 1 dan terbuka dengan kunci pasien-d1-r0 (cocok); 0 bungkusan berakhiran 0x00 dibuat ulang (sisi atas, sama dengan bagian 7.1)
+  Varian 2 periksa 1 berkas: berhasil, perkiraan 806.898 gas (blok 12229761)
+  Varian 2 pembanding 100 berkas: berhasil, perkiraan 67.350.416 gas (blok 12229761)
+  pembanding: perkiraan 100 berkas 67.350.416 gas; M2 n=100 terukur (31 ulangan) median 66.818.988, rentang 66.495.108–66.819.180; perkiraan − median +531.428 gas (0,80%)
+  Varian 2 periksa 233 berkas: gagal (-32003: out of gas: gas required exceeds: 199804689) (blok 12229761)
+  Varian 2 cari 117 berkas: berhasil, perkiraan 78.777.649 gas (blok 12229761)
+  Varian 2 cari 175 berkas: berhasil, perkiraan 117.763.677 gas (blok 12229761)
+  Varian 2 cari 204 berkas: berhasil, perkiraan 137.256.123 gas (blok 12229761)
+  Varian 2 cari 218 berkas: gagal (-32003: out of gas: gas required exceeds: 199804689) (blok 12229761)
+  Varian 2 cari 211 berkas: gagal (-32003: out of gas: gas required exceeds: 199804689) (blok 12229761)
+  Varian 2 cari 207 berkas: berhasil, perkiraan 139.273.264 gas (blok 12229761)
+  Varian 2 cari 209 berkas: berhasil, perkiraan 140.617.609 gas (blok 12229761)
+  Varian 2 cari 210 berkas: berhasil, perkiraan 141.289.135 gas (blok 12229761)
+  Varian 2 ulang 210 berkas: berhasil, perkiraan 141.289.135 gas (blok 12229761)
+  Varian 2 ulang 211 berkas: gagal (-32003: out of gas: gas required exceeds: 199804689) (blok 12229761)
+HASIL K39 nomor 9 Varian 2: berikanIzin kepada penerima baru paling banyak 210 berkas per transaksi di Sepolia (perkiraan 141.289.135 gas pada 210 berkas; 211 berkas gagal: out of gas: gas required exceeds: 199804689). Pembanding: perkiraan bagian 7.1 211, simulator EDR 195
+RINGKASAN K39 nomor 9: Varian 1 211 berkas, Varian 2 210 berkas per transaksi berikanIzin (pembanding: perkiraan bagian 7.1 211/211; simulator EDR 196/195); berkas: perkiraan_batas.csv, persiapan_batas.csv
+akhir sesi: saldo 39 peserta cocok dengan catatan pada blok 12229761: dasar 0.11735488583670975 − biaya pengukuran 0.002935451539552459 − biaya pasca 0.000127294428050606 − kalibrasi 6 wei = 0.114292139869106679 SepoliaETH
+batas keras: terpakai 0.003065078532818265 (pendanaan 0.0000023325652152, pengukuran 2312 transaksi 0.002935451539552459, pasca 267 transaksi 0.000127294428050606) dari 0.0044 SepoliaETH
+transaksi sesi ini 267; terpakai 0.003065078532818265 dari 0.0044 SepoliaETH; tertunda 0; lama 64.2 menit
+akhir sesi pasca 1: batas selesai

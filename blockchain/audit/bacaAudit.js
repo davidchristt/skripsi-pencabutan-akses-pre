@@ -5,6 +5,10 @@
 //
 // Dijalankan dari sistem\blockchain:   node audit\bacaAudit.js --varian 1 --commit 13a33f3
 //   --commit = commit kode yang diaudit (ditulis ke kolom catatan M7, K19 kedelapan)
+// Varian 2 dan 3 (Tahap 6, K29 tambahan versi 52):
+//   node audit\bacaAudit.js --varian 2 --commit e4b74f6 --commit-echidna e2cc83d
+//   --commit = commit tempat Slither dan Mythril dijalankan; --commit-echidna = commit jalan 1 Echidna.
+//   Dengan --commit-echidna, log memuat sidik bytecode dan bukti bahwa sumber kontrak sama di kedua commit.
 //
 // Tafsiran yang dipakai (disetujui peneliti 3 November 2026; diajukan ke chat utama lewat Laporan 4.7):
 //   1. satu baris per label asli perangkat: Slither 5, Mythril 3, Echidna 1; dikali mentah dan terkonfirmasi
@@ -12,7 +16,8 @@
 //   3. kolom jaringan dikosongkan, seperti empat kolom konteks M7 lain
 //   4. kolom waktu = saat pembacaan (diisi instrumentasi.js)
 //   5. nilai di kolom catatan huruf kecil, mengikuti contoh K19 kelima
-//   6. commit = commit yang dijalankan saat audit (argumen --commit)
+//   6. commit = commit yang dijalankan saat audit (argumen --commit); bila --commit-echidna diisi, baris
+//      Echidna memakai commit itu (K29 tambahan versi 52: commit per perangkat)
 //
 // Bila ada temuan: jalan pertama menulis tabel penelaahan dengan status kosong lalu berhenti (kode 2).
 // Peneliti mengisi status_penelaahan (terkonfirmasi atau ditolak; ditolak wajib beralasan) dengan
@@ -34,6 +39,7 @@ const SKALA = {
 };
 const URUTAN_SKALA = ["tinggi", "sedang", "rendah", "informasional"];
 const PROPERTI_ECHIDNA = ["I1", "I2", "I3", "I4", "I5"]; // invarian K26
+const KONTRAK_VARIAN = { 1: "VarianStatis", 2: "VarianRotasiKunci", 3: "VarianPRE" };
 const KOLOM_TELAAH = ["id", "perangkat", "detektor_atau_properti", "tingkat_asli", "skala", "lokasi", "status_penelaahan", "alasan"];
 const STATUS_TELAAH = ["terkonfirmasi", "ditolak"];
 
@@ -50,12 +56,14 @@ function gitBerhasil(...args) {
 function bacaArgumen(argv) {
   const a = {};
   for (let i = 0; i < argv.length; i += 2) {
-    if (!["--varian", "--commit"].includes(argv[i]) || argv[i + 1] === undefined) galat(`argumen tidak dikenal: ${argv.slice(i).join(" ")}`);
+    if (!["--varian", "--commit", "--commit-echidna"].includes(argv[i]) || argv[i + 1] === undefined) galat(`argumen tidak dikenal: ${argv.slice(i).join(" ")}`);
     a[argv[i].slice(2)] = argv[i + 1];
   }
   if (!/^[123]$/.test(a.varian ?? "")) galat("--varian harus 1, 2, atau 3");
   if (!/^[0-9a-f]{7,40}$/.test(a.commit ?? "")) galat("--commit harus hash commit (7–40 karakter heksadesimal)");
-  return { varian: Number(a.varian), commit: a.commit };
+  const ce = a["commit-echidna"];
+  if (ce !== undefined && !/^[0-9a-f]{7,40}$/.test(ce)) galat("--commit-echidna harus hash commit (7–40 karakter heksadesimal)");
+  return { varian: Number(a.varian), commit: a.commit, commitEchidna: ce };
 }
 
 // Berkas harus terlacak Git dan tanpa perubahan yang belum di-commit.
@@ -202,10 +210,66 @@ function tabelRingkas(temuan, keputusan) {
 
 const sha256 = (buf) => crypto.createHash("sha256").update(buf).digest("hex");
 
+// ---------- Sidik kontrak antar-commit (K29 tambahan versi 52) ----------
+
+// Blob Git atas teks sumber dengan akhir baris LF, sama dengan cara Git menyimpan berkas (core.autocrlf).
+function blobGit(teks) {
+  return execFileSync("git", ["-C", AKAR, "hash-object", "--no-filters", "--stdin"],
+    { input: Buffer.from(teks.replace(/\r\n/g, "\n"), "utf8"), encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] }).trim();
+}
+
+// Bukti bahwa kontrak yang diaudit Slither dan Mythril (commitA) sama dengan yang diuji Echidna (commitB):
+// sumber kontrak varian, kontrak induk, dan setelan kompilasi sama di kedua commit; harness ada di commitB;
+// artefak yang dibaca dikompilasi dari sumber itu; kode pemasangan kontrak tertanam di bytecode harness.
+function sidikKontrak(varian, commitA, commitB, harness) {
+  const nama = KONTRAK_VARIAN[varian];
+  const sumber = ["blockchain/contracts/RekamMedisBase.sol", `blockchain/contracts/${nama}.sol`];
+  const baris = [];
+  const blobDi = (c, rel) => { try { return git("rev-parse", `${c}:${rel}`); } catch { return galat(`${rel} tidak ada di commit ${c}`); } };
+  for (const rel of [...sumber, "blockchain/hardhat.config.js"]) {
+    const [a, b] = [blobDi(commitA, rel), blobDi(commitB, rel)];
+    if (a !== b) galat(`${rel} berbeda antara commit ${commitA} dan ${commitB}; kesamaan kontrak tidak terbukti`);
+    baris.push(`  ${rel.padEnd(66)} blob ${a} (sama di kedua commit)`);
+  }
+  const [berkasHarness, namaHarness] = harness.split(":");
+  const relHarness = `blockchain/${berkasHarness}`;
+  baris.push(`  ${relHarness.padEnd(66)} blob ${blobDi(commitB, relHarness)} (harness di commit Echidna)`);
+
+  const bacaJson = (p, apa) => {
+    try { return JSON.parse(fs.readFileSync(p, "utf8")); }
+    catch { return galat(`${apa} tidak terbaca: ${path.relative(AKAR, p)}; jalankan npx hardhat compile lalu ulangi`); }
+  };
+  const folderArtefak = path.join(AKAR, "blockchain", "artifacts", ...berkasHarness.split("/").slice(0, -1));
+  const dirKontrak = path.join(AKAR, "blockchain", "artifacts", "contracts", `${nama}.sol`);
+  const artefak = bacaJson(path.join(dirKontrak, `${nama}.json`), "artefak kontrak");
+  const dbg = bacaJson(path.join(dirKontrak, `${nama}.dbg.json`), "berkas dbg artefak");
+  const jalurBi = path.resolve(dirKontrak, String(dbg.buildInfo).replace(/\\/g, "/"));
+  const bi = bacaJson(jalurBi, "build-info artefak");
+  for (const rel of sumber) {
+    const isi = bi.input?.sources?.[rel.slice("blockchain/".length)]?.content;
+    if (typeof isi !== "string") galat(`build-info ${path.basename(jalurBi)} tidak memuat ${rel}`);
+    if (blobGit(isi) !== blobDi(commitA, rel)) galat(`artefak ${nama} tidak dikompilasi dari ${rel} pada commit itu; jalankan npx hardhat compile lalu ulangi`);
+  }
+  const s = bi.input?.settings ?? {};
+  baris.push(`  build-info ${path.basename(jalurBi)}: solc ${bi.solcLongVersion}, optimizer ${s.optimizer?.enabled ? `runs ${s.optimizer.runs}` : "mati"}, evmVersion ${s.evmVersion}; sumber kedua berkas = blob di atas`);
+  const bita = (hex) => Buffer.from(String(hex).replace(/^0x/, ""), "hex");
+  for (const k of ["bytecode", "deployedBytecode"]) {
+    const buf = bita(artefak[k]);
+    baris.push(`  ${nama} ${k.padEnd(16)} ${String(buf.length).padStart(5)} bita, SHA-256 ${sha256(buf)}`);
+  }
+  const artefakHarness = bacaJson(path.join(folderArtefak, path.basename(berkasHarness), `${namaHarness}.json`), "artefak harness");
+  const [hb, kb] = [bita(artefakHarness.bytecode), bita(artefak.bytecode)];
+  let kali = 0;
+  for (let i = hb.indexOf(kb); i !== -1; i = hb.indexOf(kb, i + 1)) kali++;
+  if (kali !== 1) galat(`kode pemasangan ${nama} tertanam ${kali} kali di bytecode ${namaHarness}, seharusnya tepat sekali`);
+  baris.push(`  kode pemasangan ${nama} tertanam utuh tepat sekali di bytecode ${namaHarness}`);
+  return baris;
+}
+
 // ---------- Utama ----------
 
 async function utama() {
-  const { varian, commit } = bacaArgumen(process.argv.slice(2));
+  const { varian, commit, commitEchidna } = bacaArgumen(process.argv.slice(2));
   const relFolder = `results/audit/varian${varian}`;
   const folder = path.join(AKAR, ...relFolder.split("/"));
   const masukan = { slither: `slither_varian${varian}.json`, mythril: `mythril_varian${varian}.json`, echidna: "echidna_jalan1.txt" };
@@ -217,6 +281,11 @@ async function utama() {
   for (const k of ["m7", "log"]) if (fs.existsSync(path.join(folder, keluar[k]))) galat(`${relFolder}/${keluar[k]} sudah ada; tidak ditimpa`);
   if (!gitBerhasil("cat-file", "-e", `${commit}^{commit}`)) galat(`commit ${commit} tidak ditemukan`);
   const commitAudit = git("rev-parse", "--short=7", `${commit}^{commit}`);
+  let commitEchidnaAudit = commitAudit; // tanpa --commit-echidna: satu commit untuk ketiga perangkat (seperti Varian 1)
+  if (commitEchidna !== undefined) {
+    if (!gitBerhasil("cat-file", "-e", `${commitEchidna}^{commit}`)) galat(`commit ${commitEchidna} tidak ditemukan`);
+    commitEchidnaAudit = git("rev-parse", "--short=7", `${commitEchidna}^{commit}`);
+  }
   wajibTercatat("blockchain/audit");
   wajibTercatat("shared/instrumentasi.js");
   for (const f of Object.values(masukan)) wajibTercatat(`${relFolder}/${f}`);
@@ -226,7 +295,8 @@ async function utama() {
   cetak(`=== Pembaca laporan audit, Varian ${varian} (M7 K19 kedelapan; tabel penelaahan K28 kelima) ===`);
   cetak(`waktu baca      : ${new Date().toISOString()}`);
   cetak(`commit skrip    : ${git("rev-parse", "HEAD")} (blockchain/audit dan shared/instrumentasi.js bersih)`);
-  cetak(`commit diaudit  : ${commitAudit} (ditulis ke kolom catatan M7)`);
+  if (commitEchidna === undefined) cetak(`commit diaudit  : ${commitAudit} (ditulis ke kolom catatan M7)`);
+  else cetak(`commit diaudit  : Slither dan Mythril ${commitAudit}, Echidna ${commitEchidnaAudit} (per perangkat, ditulis ke kolom catatan M7)`);
   cetak(`Node            : ${process.version}`);
   cetak("masukan (SHA-256 berkas di disk; blob di HEAD):");
   const isi = {};
@@ -248,6 +318,11 @@ async function utama() {
   cetak(`Mythril : ${mythril.temuan.length} temuan mentah (sourceList: ${mythril.sourceList.join(", ")})`);
   cetak(`Echidna : jalan 1, ${echidna.harness}, seed ${echidna.seed}, total calls ${echidna.panggilan}`);
   for (const h of echidna.hasil) cetak(`  ${h.nama.padEnd(44)} ${h.dilanggar ? "DILANGGAR" : "lulus"} (${h.status})`);
+  if (commitEchidna !== undefined) {
+    cetak();
+    cetak(`sidik kontrak (kesamaan antara ${commitAudit} dan ${commitEchidnaAudit}, K29 tambahan versi 52):`);
+    for (const b of sidikKontrak(varian, commitAudit, commitEchidnaAudit, echidna.harness)) cetak(b);
+  }
 
   // Tabel penelaahan
   let keputusan;
@@ -276,7 +351,8 @@ async function utama() {
       for (const [tingkat, skala] of Object.entries(SKALA[perangkat])) {
         const nilai = temuan.filter((t) => t.perangkat === perangkat && t.tingkat === tingkat
           && (status === "mentah" || keputusan.get(t.id) === "terkonfirmasi")).length;
-        pencatat.catat({ kode: "M7", nomor: 1, nilai, catatan: { perangkat, tingkat, skala, status, commit: commitAudit } });
+        const commitBaris = perangkat === "echidna" ? commitEchidnaAudit : commitAudit;
+        pencatat.catat({ kode: "M7", nomor: 1, nilai, catatan: { perangkat, tingkat, skala, status, commit: commitBaris } });
         jumlahBaris++;
       }
   fs.writeFileSync(path.join(folder, keluar.m7), pencatat.keCsv(), { flag: "wx" });

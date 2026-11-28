@@ -13,10 +13,18 @@
       "selesai": "2026-11-28T11:27:53.932Z",
       "alasan": "batas selesai",
       "commit": "c86959b9e9c7bc13f4834ea0be74bd6f97735547"
+    },
+    {
+      "k": 2,
+      "mode": "penutup",
+      "mulai": "2026-11-28T11:41:34.078Z",
+      "selesai": "2026-11-28T11:41:50.051Z",
+      "alasan": "kalibrasi penutup sesuai",
+      "commit": "6180b302116e5a65a2619d3e1888e8eeae575c14"
     }
   ],
   "nonce": {
-    "account1": 881,
+    "account1": 882,
     "pasien-d1-r0": 505,
     "pasien-d1-r1": 151,
     "pasien-d1-r5": 149,
@@ -56,7 +64,7 @@
     "penerima-30": 3,
     "penerima-31": 3
   },
-  "kalibrasiBerikut": 6,
+  "kalibrasiBerikut": 7,
   "kalibrasi": [
     {
       "sesi": 1,
@@ -65,6 +73,14 @@
       "hash": "0x966dec38c8821368923f073f6d20fa1da947b1ad78ef8d36059e1941d9408f1f",
       "gas": 204600,
       "blok": 12229463
+    },
+    {
+      "sesi": 2,
+      "peran": "penutup",
+      "indeks": 6,
+      "hash": "0xc96c88431fff4333ac79e3005cdb11d8cecd8b8da1fccbafa95486c18d86ac20",
+      "gas": 204600,
+      "blok": 12229826
     }
   ],
   "berjalan": null,
@@ -1436,9 +1452,15 @@
       }
     }
   },
-  "penutup": null,
+  "penutup": {
+    "sesi": 2,
+    "indeks": 6,
+    "hash": "0xc96c88431fff4333ac79e3005cdb11d8cecd8b8da1fccbafa95486c18d86ac20",
+    "blok": 12229826,
+    "waktu": "2026-11-28T11:41:48.987Z"
+  },
   "kembali": {
     "akun": {}
   },
-  "diperbarui": "2026-11-28T11:27:53.932Z"
+  "diperbarui": "2026-11-28T11:41:50.051Z"
 }

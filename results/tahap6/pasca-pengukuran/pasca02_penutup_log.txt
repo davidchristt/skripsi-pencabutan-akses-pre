@@ -1,0 +1,17 @@
+=== Pasca-pengukuran Tahap 6 Sepolia, sesi pasca 2, mode penutup — 2026-11-28T11:41:34.078Z ===
+commit 6180b302116e5a65a2619d3e1888e8eeae575c14
+chainId 11155111; keadaan pengukuran 7 sesi, terakhir "rencana selesai", SHA-256 7e2231c51a228a43… sama dengan saat sesi pasca pertama
+nonce 39 peserta cocok dengan catatan; tidak ada transaksi tertunda (Account 1 nonce 881)
+awal sesi: saldo 39 peserta cocok dengan catatan pada blok 12229825: dasar 0.11735488583670975 − biaya pengukuran 0.002935451539552459 − biaya pasca 0.000127294428050606 − kalibrasi 6 wei = 0.114292139869106679 SepoliaETH
+batas keras: terpakai 0.003065078532818265 (pendanaan 0.0000023325652152, pengukuran 2312 transaksi 0.002935451539552459, pasca 267 transaksi 0.000127294428050606) dari 0.0044 SepoliaETH
+blok 12229825: base fee 0.000000014 gwei; tip 0.0003 gwei, maxFeePerGas 0.003 gwei
+riwayat 20 blok (12229806–12229825), 0 blok kosong tidak dihitung: tip persentil 10/50/90 (median antar-blok) = 0.000000003 / 0.999999986 / 0.999999986 gwei; tip persentil 50 per blok berkisar 0.1–0.999999986 gwei; base fee berkisar 0.000000014–0.000000014 gwei
+K39 nomor 9: Varian 1 selesai (211 berkas); Varian 2 selesai (210 berkas)
+transaksi 1 dikirim: account1 kalibrasi ke kalibrasi-6 hash=0xc96c88431fff4333ac79e3005cdb11d8cecd8b8da1fccbafa95486c18d86ac20 nonce 881 blok kirim 12229825 tip 0.0003 gwei batas 0.003 gwei batas gas 300000 nilai 0.000000000000000001 SepoliaETH
+transaksi 1 masuk: account1 kalibrasi ke kalibrasi-6 hash=0xc96c88431fff4333ac79e3005cdb11d8cecd8b8da1fccbafa95486c18d86ac20 blok 12229826 (1 blok sesudah dikirim); base fee 0.000000014 gwei; harga efektif 0.000300014 gwei; gas 204600; biaya 0.0000000613828644; terpakai 0.003065139915682665 dari 0.0044 SepoliaETH
+kalibrasi penutup sesi pasca 2 sesuai: kiriman ke alamat kalibrasi 6 (0xd66C0…) terpakai 204600 gas (K39 nomor 6)
+Tahap 6 di Sepolia ditutup dengan kiriman ke akun baru (K39 nomor 6)
+akhir sesi: saldo 39 peserta cocok dengan catatan pada blok 12229826: dasar 0.11735488583670975 − biaya pengukuran 0.002935451539552459 − biaya pasca 0.000127355810915006 − kalibrasi 7 wei = 0.114292078486242278 SepoliaETH
+batas keras: terpakai 0.003065139915682665 (pendanaan 0.0000023325652152, pengukuran 2312 transaksi 0.002935451539552459, pasca 268 transaksi 0.000127355810915006) dari 0.0044 SepoliaETH
+transaksi sesi ini 1; terpakai 0.003065139915682665 dari 0.0044 SepoliaETH; tertunda 0; lama 0.3 menit
+akhir sesi pasca 2: kalibrasi penutup sesuai

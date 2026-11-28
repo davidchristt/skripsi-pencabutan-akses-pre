@@ -1,0 +1,40 @@
+=== Pembaca laporan audit, Varian 3 (M7 K19 kedelapan; tabel penelaahan K28 kelima) ===
+waktu baca      : 2026-11-28T08:58:29.137Z
+commit skrip    : 43acdf09cad5c969ca162ccd5421ce24afbfa1e5 (blockchain/audit dan shared/instrumentasi.js bersih)
+commit diaudit  : Slither dan Mythril e4b74f6, Echidna e2cc83d (per perangkat, ditulis ke kolom catatan M7)
+Node            : v22.18.0
+masukan (SHA-256 berkas di disk; blob di HEAD):
+  slither_varian3.json     58221e443233e71b0b8e76df489b483221faff4c83fb0d5e8e4b6b1631c484da  blob f8c07c1d83f6763e9bfad3a79d6f665df5fbedd9
+  mythril_varian3.json     06d76c1b068ae9e520d6a52a6d43718907d5bb5566e84c882510ec479bf254b1  blob 80ca1581c961ae5ee04be87a0a1b289e8b5de33e
+  echidna_jalan1.txt       0acafdb6e9f8b194329dfa2665b5d8fa95f0d44a884ce009db08d6c1f09d544a  blob 3fc0511b6b535d924bd16cb1bf661f5fb1ca7e47
+
+Slither : success=true, 0 temuan mentah
+Mythril : 0 temuan mentah (sourceList: #utility.yul, /src/contracts/RekamMedisBase.sol, /src/contracts/VarianPRE.sol)
+Echidna : jalan 1, contracts/uji/echidna/UjiInvarianVarianPRE.sol:UjiInvarianVarianPRE, seed 1, total calls 100228
+  echidna_I1_izin_hanya_diubah_pasien          lulus (passing)
+  echidna_I2_peralihan_izin_konsisten          lulus (passing)
+  echidna_I3_hanya_penulis_sah                 lulus (passing)
+  echidna_I4_riwayat_versi_tetap               lulus (passing)
+  echidna_I5_ambilVersi_menolak_tanpa_izin     lulus (passing)
+
+sidik kontrak (kesamaan antara e4b74f6 dan e2cc83d, K29 tambahan versi 52):
+  blockchain/contracts/RekamMedisBase.sol                            blob fcb92b16bc7a6a09badbade516e79cbe28e93e1b (sama di kedua commit)
+  blockchain/contracts/VarianPRE.sol                                 blob 0afa46433681937ef7d22b971a3ced401285bd6b (sama di kedua commit)
+  blockchain/hardhat.config.js                                       blob 0dbdb0b1a99a8b7997f5fcda80040630ae266193 (sama di kedua commit)
+  blockchain/contracts/uji/echidna/UjiInvarianVarianPRE.sol          blob d746a846fbee0f61e71d3ff3a845c9c2ffa9d06b (harness di commit Echidna)
+  build-info 2b7f54ddd0e0387b9c8a19f87d84bbfa.json: solc 0.8.24+commit.e11b9ed9, optimizer runs 200, evmVersion shanghai; sumber kedua berkas = blob di atas
+  VarianPRE bytecode          4945 bita, SHA-256 12ca0e54665ebfe28dad64bf00fdade292af3a49d042eac3ab6fa445cdae7440
+  VarianPRE deployedBytecode  4916 bita, SHA-256 5bf610d39225be451f3dd9084c22bba7c01a61ec526b90b3ccb2291c73faa1fe
+  kode pemasangan VarianPRE tertanam utuh tepat sekali di bytecode UjiInvarianVarianPRE
+
+tabel penelaahan ditulis: results/audit/varian3/audit_varian3_penelaahan.csv (0 temuan)
+
+Ringkasan M7 (terkonfirmasi, mentah dalam kurung; '-' = perangkat tidak punya tingkat itu):
+                 tinggi        sedang        rendah informasional
+Slither           0 (0)         0 (0)         0 (0)         0 (0)
+Mythril           0 (0)         0 (0)         0 (0)             -
+Echidna           0 (0)             -             -             -
+Jumlah            0 (0)         0 (0)         0 (0)         0 (0)
+
+M7 ditulis: results/audit/varian3/audit_varian3_m7.csv (18 baris)
+>> KESIMPULAN: M7 Varian 3 ditulis, 18 baris; temuan mentah 0, terkonfirmasi 0

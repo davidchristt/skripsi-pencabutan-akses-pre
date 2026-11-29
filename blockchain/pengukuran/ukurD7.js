@@ -15,6 +15,8 @@
 //                                         dipakai atas keputusan chat utama untuk sesi yang berhenti.
 //   node pengukuran/ukurD7.js kembali    sesudah penutup: sisa saldo 35 akun yang terlibat dikirim ke Account 1 sesudah
 //                                         ketikan "KEMBALIKAN <jumlah akun>" (K39 nomor 5), seperti pascaUkur6.js.
+//   node pengukuran/ukurD7.js periksa-skema  hanya membaca: skema daya aktif dan pergantian skema di log System 60
+//                                         menit terakhir (K40 tambahan versi 58). Tanpa .env, jaringan, dan keadaan.
 // Skrip menolak jalan bila lingkungan jendela masih memuat pengaturan skrip lain (TUNGGU, BAGIAN, KONEKSI, …): buka
 // jendela cmd baru. TUNGGU=tanda-terima dan BACA=berurutan dikunci, sama dengan data resmi (UD6).
 // Berhenti seperti ukur6.js (berkas BERHENTI, Ctrl+C, lebih dari tiga transaksi tertunda, galat fatal, RT13), ditambah
@@ -29,7 +31,7 @@ const path = require("path");
 const util = require("util");
 const crypto = require("crypto");
 const readline = require("readline");
-const { spawn } = require("child_process");
+const { spawn, execFileSync } = require("child_process");
 const { performance } = require("perf_hooks");
 const { ethers } = require("ethers");
 const s6 = require("./sepolia6");
@@ -61,7 +63,7 @@ const GAS_KIRIM_LAMA = 21_000n; // kiriman ke akun yang sudah ada (pendanaan ula
 const BATAS_PINDAI_BLOK = 900; // pencarian transaksi menurut nonce saat pemulihan (± 3 jam blok)
 // K40 keputusan pertama dan rincian UD1–UD13
 const SESI_UKUR_PERTAMA = 8;
-const MODE = ["persiapan", "ukur", "penutup", "kembali"];
+const MODE = ["persiapan", "ukur", "penutup", "kembali", "periksa-skema"];
 const AWALAN_SESI = { persiapan: "P", penutup: "T", kembali: "K" }; // label sesi selain sesi pengukuran bernomor // sesi 1–7 adalah data resmi; sesi pengukuran ulang memakai nomor baru (K40 "Sesi")
 const BATAS_KERAS_D7 = ethers.parseEther("0.0033"); // seluruh pengukuran ulang, biaya gas saja (K40; K39 nomor 7)
 const BATAS_PERKIRAAN = ethers.parseEther("0.0022"); // perkiraan di atas ini: berhenti dan lapor sebelum transaksi (K40)
@@ -92,13 +94,17 @@ const SISA_LAMA = ["TUNGGU", "BAGIAN", "BACA", "CALON_D6", "URUTAN", "KONEKSI", 
 const DAFTAR_PERIKSA = [
   "laptop tercolok listrik",
   "sleep pada kondisi tercolok \"Never\"",
-  "mode daya kinerja terbaik (Best performance)",
+  "mode daya sama dengan sesi 1–7: Legion Quiet Mode (K40 tambahan versi 58)",
+  "layar tidak mati selama tercolok (Never)",
   "hemat daya adaptor jaringan dimatikan",
   "Windows Update dijeda",
   "sinkronisasi awan dijeda (Google Drive, OneDrive, dan sejenisnya)",
   "pembaruan aplikasi lain dijeda",
   "tidak ada pekerjaan lain di laptop selama sesi, termasuk audit dan Sistem A",
 ];
+
+// Mode daya (K40 tambahan versi 58): skema Windows yang aktif sepanjang sesi 1–7
+const SKEMA_SESI = { guid: "16edbccd-dee9-4ec4-ace5-2f0b5f2a8975", nama: "Legion Quiet Mode" };
 
 class GalatFatal extends Error { constructor(m) { super(m); this.name = "GalatFatal"; } }
 let sensor = (t) => String(t); // diganti penyensor Tahap 6 sesudah .env dibaca
@@ -133,10 +139,34 @@ function bacaPengaturan(argv, env) {
   }
   const p = { mode, tunggu: "tanda-terima", baca: "berurutan", dilepas: dilepas === "1", uji: {} };
   for (const n of ["ULANGAN_UJI", "TINGKAT_N_UJI", "SELANG_TANYA_UJI_MS", "BATAS_TUNDA_UJI_MS", "FOLDER_HASIL_UJI",
-    "FOLDER_RESMI_UJI", "KEADAAN_PASCA_UJI", "JEDA_ULANG_UJI_MS", "BATAS_RTT_UJI_MS", "BATAS_BACA_UJI_MS", "RENTANG_M5_UJI"]) {
+    "FOLDER_RESMI_UJI", "KEADAAN_PASCA_UJI", "JEDA_ULANG_UJI_MS", "BATAS_RTT_UJI_MS", "BATAS_BACA_UJI_MS", "RENTANG_M5_UJI", "SKEMA_DAYA_UJI"]) {
     if (env[n]) p.uji[n] = env[n].trim();
   }
   return p;
+}
+
+/**
+ * Skema daya Windows yang aktif (powercfg /getactivescheme). Di sandbox (bukan Windows) hanya lewat SKEMA_DAYA_UJI.
+ * Mengembalikan { guid, nama, teks } atau null bila tidak tersedia.
+ */
+function bacaSkemaDaya(uji) {
+  const teks = uji.SKEMA_DAYA_UJI ?? (process.platform === "win32"
+    ? execFileSync("powercfg", ["/getactivescheme"], { encoding: "utf8", windowsHide: true }).trim() : null);
+  if (teks === null) return null;
+  const m = /([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*\(([^)]*)\)/i.exec(teks);
+  return { guid: m ? m[1].toLowerCase() : null, nama: m ? m[2].trim() : null, teks };
+}
+
+/** Pergantian skema daya yang tercatat di log System sejak `sejakMs` (Event ID 12, K40 tambahan versi 58). */
+function pergantianSkema(sejakMs) {
+  if (process.platform !== "win32") return null;
+  const detik = Math.ceil((Date.now() - sejakMs) / 1000) + 60;
+  const perintah = `$m = @(Get-WinEvent -FilterHashtable @{LogName='System'; Id=12; StartTime=(Get-Date).AddSeconds(-${detik})} ` +
+    "-ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'scheme' }); " +
+    "$m | ForEach-Object { $_.TimeCreated.ToString('yyyy-MM-dd HH:mm:ss') + ' ' + ($_.Message -replace '\\s+', ' ') }";
+  const keluaran = execFileSync("powershell", ["-NoProfile", "-NonInteractive", "-Command", perintah],
+    { encoding: "utf8", windowsHide: true, timeout: 60_000 });
+  return keluaran.split(/\r?\n/).map((b) => b.trim()).filter(Boolean);
 }
 
 /** Pertanyaan di jendela cmd; Ctrl+C selama bertanya diteruskan ke penangan Ctrl+C skrip. */
@@ -258,6 +288,16 @@ function susunRujukan(folderResmi, tingkat) {
 // ---------------------------------------------------------------------------------------------------------------
 async function main() {
   const p = bacaPengaturan(process.argv, process.env);
+  if (p.mode === "periksa-skema") {
+    const sk = bacaSkemaDaya(p.uji);
+    console.log(sk ? `skema daya aktif: ${sk.guid} (${sk.nama})` +
+      (sk.guid === SKEMA_SESI.guid ? ", sama dengan sesi 1–7" : `, BUKAN ${SKEMA_SESI.nama} (K40 tambahan versi 58)`)
+      : "skema daya tidak dapat dibaca");
+    const g = pergantianSkema(Date.now() - 60 * 60 * 1000);
+    console.log(g === null ? "pergantian skema: log System tidak tersedia (bukan Windows)"
+      : `pergantian skema daya 60 menit terakhir: ${g.length}${g.length ? `\n  ${g.join("\n  ")}` : ""}`);
+    return;
+  }
   const { benih, peserta: lama } = s6.muatPeserta();
   const baru = turunkanD7(benih);
   const peserta = [...lama, ...baru];
@@ -351,6 +391,19 @@ async function main() {
   }
   if (p.mode === "ukur" || p.mode === "penutup") penanya.tutup();
 
+  // Mode daya (K40 tambahan versi 58): diperiksa sebelum sesi dicatat; selain Legion Quiet Mode, sesi tidak dimulai
+  let skemaDaya = null;
+  if (p.mode === "ukur") {
+    skemaDaya = bacaSkemaDaya(p.uji);
+    if (!skemaDaya) {
+      throw new Error("skema daya tidak dapat dibaca (powercfg); sesi tidak dimulai (K40 tambahan versi 58)");
+    }
+    if (skemaDaya.guid !== SKEMA_SESI.guid) {
+      throw new Error(`skema daya aktif ${skemaDaya.guid ?? "?"} (${skemaDaya.nama ?? skemaDaya.teks}), bukan ${SKEMA_SESI.nama} ` +
+        `${SKEMA_SESI.guid}; pindahkan ke ${SKEMA_SESI.nama} (Fn+Q), lalu jalankan lagi. Sesi tidak dimulai (K40 tambahan versi 58)`);
+    }
+  }
+
   const urutanSesi = K6.sesi.filter((s) => s.mode === p.mode).length + 1;
   const sesi = p.mode === "ukur" ? SESI_UKUR_PERTAMA + urutanSesi - 1 : `${AWALAN_SESI[p.mode]}${urutanSesi}`;
   const namaSesi = p.mode === "ukur" ? `sesi ${sesi}` : `${p.mode} ${sesi}`;
@@ -359,7 +412,7 @@ async function main() {
   const catatanSesi = { k: sesi, mode: p.mode, mulai: sekarang(), selesai: null, alasan: null,
     pengaturan: { tunggu: p.tunggu, baca: p.baca, koneksi, dilepas: p.dilepas || undefined,
       uji: Object.keys(p.uji).length ? p.uji : undefined },
-    daftarPeriksa: jawaban.length ? jawaban : undefined };
+    daftarPeriksa: jawaban.length ? jawaban : undefined, skemaDaya: skemaDaya ? { guid: skemaDaya.guid, nama: skemaDaya.nama } : undefined };
   K6.sesi.push(catatanSesi);
   keadaan.simpan();
   const mulaiSesi = Date.now();
@@ -411,6 +464,7 @@ async function main() {
     `${path.relative(AKAR_REPO, FOLDER) || FOLDER}${p.dilepas ? "; RENCANA_DILEPAS=1 (keputusan chat utama)" : ""}` +
     `${Object.keys(p.uji).length ? `; UJI SANDBOX ${JSON.stringify(p.uji)}` : ""}`);
   if (jawaban.length) log(`daftar periksa K40 dijawab "ya": ${jawaban.map((b, i) => `(${i + 1}) ${b}`).join("; ")}`);
+  if (skemaDaya) log(`skema daya aktif: ${skemaDaya.guid} (${skemaDaya.nama}), sama dengan sesi 1–7 (K40 tambahan versi 58)`);
   if (fs.existsSync(BERHENTI)) {
     fs.rmSync(BERHENTI);
     log("berkas BERHENTI dari sesi sebelumnya dihapus");
@@ -1346,6 +1400,23 @@ async function main() {
     catatanSesi.selesai = sekarang();
     catatanSesi.alasan = alasanAkhir;
     keadaan.simpan();
+    if (p.mode === "ukur") {
+      try {
+        const ganti = pergantianSkema(mulaiSesi);
+        if (ganti === null) {
+          out.log("pergantian skema daya selama sesi: log System tidak tersedia (bukan Windows)");
+        } else {
+          catatanSesi.pergantianSkema = ganti;
+          out.log(ganti.length
+            ? `PERINGATAN: ${ganti.length} pergantian skema daya tercatat di log System selama sesi; laporkan ke chat utama ` +
+              `(K40 tambahan versi 58): ${ganti.join(" | ")}`
+            : "pergantian skema daya selama sesi: tidak ada di log System (K40 tambahan versi 58)");
+        }
+        keadaan.simpan();
+      } catch (e) {
+        out.log(`pergantian skema daya selama sesi: log System gagal dibaca (${e.message}); periksa manual dan laporkan`);
+      }
+    }
     out.log("=== ringkasan ===");
     if (p.mode === "ukur") {
       for (const u of SEL) {

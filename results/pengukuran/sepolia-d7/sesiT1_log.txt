@@ -1,0 +1,20 @@
+=== Pengukuran ulang D7 Sepolia (K40), penutup T1 — 2026-11-29T14:53:33.220Z ===
+pengaturan: KONEKSI=utama (diketik) TUNGGU=tanda-terima BACA=berurutan (dikunci, UD6); folder results\pengukuran\sepolia-d7
+commit 833ab8367b2a25b08a2d108ee9fc22c4c37bb404
+artefak ketiga kontrak cocok dengan sumber yang di-commit (build-info; solc 0.8.24, shanghai, optimizer 200)
+nonce 36 akun pengukuran ulang cocok dengan keadaan; tidak ada transaksi tertunda (Account 1 nonce 949)
+kontrak pengukuran sama dengan data resmi; berkas pasien: V1 pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, pasien-d7-n100 100; V2 pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, pasien-d7-n100 100; V3 pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, account1 100
+saldo 36 akun cocok dengan catatan: dasar 0.114289634085423278 − biaya 0.002117823913285357 − kalibrasi 1 wei = 0.11217181017213792 (blok 12237457)
+geser M2 n100 Varian 1 (pasien-d7-n100): bita bukan nol nomor berkas resmi Account 1 100; perkiraan geser 1200 gas dari nomor berkas di rantai, hanya untuk rencana biaya; pemeriksa memakai calldata sebenarnya per baris (K40 tambahan versi 57)
+geser M2 n100 Varian 2 (pasien-d7-n100): bita bukan nol nomor berkas resmi Account 1 100; perkiraan geser 1200 gas dari nomor berkas di rantai, hanya untuk rencana biaya; pemeriksa memakai calldata sebenarnya per baris (K40 tambahan versi 57)
+pembanding data resmi (UD10): V1 n1 D5 2 rpc 3 M2 798.501–798.525; V1 n10 D5 20 rpc 12 M2 6.797.991–6.798.099; V1 n50 D5 100 rpc 52 M2 33.462.487–33.462.703; V1 n100 D5 200 rpc 102 M2 66.793.059–66.793.359; V2 n1 D5 2 rpc 4 M2 799.350–799.386; V2 n10 D5 20 rpc 22 M2 6.801.120–6.801.216; V2 n50 D5 100 rpc 102 M2 33.475.576–33.475.864; V2 n100 D5 200 rpc 202 M2 66.818.868–66.819.180; V3 n1 D5 1 rpc 1/4 M2 130.727–130.751; V3 n10 D5 1 rpc 1/4 M2 130.727–130.751; V3 n50 D5 1 rpc 1/4 M2 130.727–130.751; V3 n100 D5 1 rpc 1/4 M2 130.727–130.751
+perkiraan biaya pengukuran ulang: terpakai 0.002117823913285357 + sisa 939.600 gas × 0.000300014 gwei = 0.002118105806439757 SepoliaETH (berhenti bila di atas 0.0022; batas keras 0.0033)
+rencana 12 sel lengkap
+transaksi 1 dikirim: account1 kalibrasi ke kalibrasi-8 hash=0x47db250442fc3021de30dfac3a6fec166693f544fc1aafb5d4b7766cacc15eeb nonce 949 blok kirim 12237457 tip 0.0003 gwei batas 0.003 gwei batas gas 300000 nilai 0.000000000000000001 SepoliaETH
+transaksi 1 masuk: account1 kalibrasi ke kalibrasi-8 hash=0x47db250442fc3021de30dfac3a6fec166693f544fc1aafb5d4b7766cacc15eeb blok 12237458 (1 blok sesudah dikirim); base fee 0.000000014 gwei; harga efektif 0.000300014 gwei; gas 204600; biaya 0.0000000613828644; terpakai 0.002117885296149757 dari 0.0033 SepoliaETH
+kalibrasi penutup T1 sesuai: kiriman ke alamat kalibrasi 8 (0xefeD6…) terpakai 204600 gas
+pengukuran ulang D7 di Sepolia ditutup dengan kiriman ke akun baru (K39 nomor 6; K40 "Peserta")
+=== ringkasan ===
+  penutup T1, alamat kalibrasi 8, blok 12237458; pengembalian 0 dari 35 akun
+transaksi sesi ini 1; terpakai 0.002117885296149757 dari 0.0033 SepoliaETH; tertunda 0; lama 0.00 jam
+akhir penutup T1: kalibrasi penutup sesuai

@@ -1,0 +1,692 @@
+INFO:     Started server process [7000]
+INFO:     Waiting for application startup.
+INFO:     proxy: jaringan sepolia, kontrak 0xB3A11…, kfrag tersimpan 16 (dikosongkan karena rantai baru 0, dihapus rekonsiliasi 0)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8601 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51336 - "GET /status HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xfCEeF… disimpan, sidik ba5319dd3d0f5faf
+INFO:     127.0.0.1:50151 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50155 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xfCEeF… disimpan, sidik 9d10e6d47e552e3a
+INFO:     127.0.0.1:56994 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56994 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56997 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56994 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56997 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56994 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56997 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56994 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56997 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56994 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56997 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xfCEeF… disimpan, sidik 04992348d97ae176
+INFO:     127.0.0.1:53884 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53884 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xfCEeF… disimpan, sidik 64f3cc6399266f20
+INFO:     127.0.0.1:64809 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64812 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64809 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xcf759… disimpan, sidik 1cb9a6786ec7a167
+INFO:     127.0.0.1:58784 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58784 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xcf759… disimpan, sidik c611b60612ca0b58
+INFO:     127.0.0.1:56369 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56369 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xcf759… disimpan, sidik 3856af4f4162d2bb
+INFO:     127.0.0.1:58077 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58077 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xcf759… disimpan, sidik 6562af4e37bff4bd
+INFO:     127.0.0.1:51360 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51360 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xA5F4C… disimpan, sidik 0c32d4bf0b2b6cf8
+INFO:     127.0.0.1:59992 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59992 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xA5F4C… disimpan, sidik 83e6bc62b8c38b9c
+INFO:     127.0.0.1:51790 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51790 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xA5F4C… disimpan, sidik 945570c20edcd711
+INFO:     127.0.0.1:60888 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60888 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xA5F4C… disimpan, sidik 5dd19cfbe079d40f
+INFO:     127.0.0.1:54781 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54781 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x6dd78… disimpan, sidik 2b91c438dfceaa59
+INFO:     127.0.0.1:49606 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49606 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x6dd78… disimpan, sidik a582a4b3a5d97be1
+INFO:     127.0.0.1:49616 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49616 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x6dd78… disimpan, sidik b5f10dc7142fb27c
+INFO:     127.0.0.1:55504 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55504 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x6dd78… disimpan, sidik 990c73fb62e3d945
+INFO:     127.0.0.1:60060 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60060 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x63E40… disimpan, sidik 9b2b096033b94598
+INFO:     127.0.0.1:53255 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53255 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x63E40… disimpan, sidik d074a856a249270f
+INFO:     127.0.0.1:53478 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x63E40… disimpan, sidik 8034186defccc7e9
+INFO:     127.0.0.1:65116 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65116 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x63E40… disimpan, sidik ab729b6887e302ed
+INFO:     127.0.0.1:54663 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54663 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x62987… disimpan, sidik 1de26fb45dfb352c
+INFO:     127.0.0.1:53563 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53563 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x62987… disimpan, sidik edb783ea925c634f
+INFO:     127.0.0.1:55459 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55459 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x62987… disimpan, sidik 9d238c661cea8f4c
+INFO:     127.0.0.1:57235 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57235 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x62987… disimpan, sidik 234339c1ace97659
+INFO:     127.0.0.1:51867 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51867 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x4aE78… disimpan, sidik 72777064728f688a
+INFO:     127.0.0.1:53892 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53892 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x4aE78… disimpan, sidik ea22021331dbfcaf
+INFO:     127.0.0.1:54456 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54456 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x4aE78… disimpan, sidik a84ae1641c4665dd
+INFO:     127.0.0.1:61777 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61777 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x4aE78… disimpan, sidik e730b4c064523bbb
+INFO:     127.0.0.1:63002 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63002 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x1B618… disimpan, sidik 9837eec222990590
+INFO:     127.0.0.1:65429 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65429 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x1B618… disimpan, sidik e36ed50b243db9af
+INFO:     127.0.0.1:55036 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55036 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x1B618… disimpan, sidik 43a517dbb0f1196b
+INFO:     127.0.0.1:50597 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50597 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x1B618… disimpan, sidik 1f35ca5889ba7e36
+INFO:     127.0.0.1:62428 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62428 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xd9Cc3… disimpan, sidik dc194865a1bc811e
+INFO:     127.0.0.1:52947 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52947 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xd9Cc3… disimpan, sidik 1ff2960670260418
+INFO:     127.0.0.1:50200 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50200 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xd9Cc3… disimpan, sidik 2553eeeb2383d03d
+INFO:     127.0.0.1:50306 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50306 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xd9Cc3… disimpan, sidik b539fd51fa8aa733
+INFO:     127.0.0.1:50762 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50762 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xA7697… disimpan, sidik 0182d9b89e00f7de
+INFO:     127.0.0.1:50287 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50287 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xA7697… disimpan, sidik b6bf1758814c0b71
+INFO:     127.0.0.1:49415 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49415 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xA7697… disimpan, sidik f564ad8f392600be
+INFO:     127.0.0.1:51664 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51664 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xA7697… disimpan, sidik 26c1421c57d541d9
+INFO:     127.0.0.1:54761 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54761 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x0cEE3… disimpan, sidik ca28896714d1e385
+INFO:     127.0.0.1:53094 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53094 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x0cEE3… disimpan, sidik b103f7a83e329088
+INFO:     127.0.0.1:65112 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65112 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x0cEE3… disimpan, sidik 9858414f4148c68c
+INFO:     127.0.0.1:57930 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57930 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x0cEE3… disimpan, sidik 13723b98cba90d53
+INFO:     127.0.0.1:52324 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52324 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xa445B… disimpan, sidik 8c6e032163970069
+INFO:     127.0.0.1:56031 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56031 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xa445B… disimpan, sidik 32d2596b939a2982
+INFO:     127.0.0.1:63261 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63261 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xa445B… disimpan, sidik d04aab13a2dae8be
+INFO:     127.0.0.1:58497 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58497 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xa445B… disimpan, sidik f2adae00c9722f9d
+INFO:     127.0.0.1:49457 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49457 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x65061… disimpan, sidik 4cf8e983bd98491d
+INFO:     127.0.0.1:60304 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60304 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x65061… disimpan, sidik d4c2b08a29fe3e05
+INFO:     127.0.0.1:50192 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50192 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x65061… disimpan, sidik 764676737b630a85
+INFO:     127.0.0.1:52817 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52817 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x65061… disimpan, sidik c41af671e411a826
+INFO:     127.0.0.1:60113 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60113 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xe679b… disimpan, sidik 23da645cf6aa0290
+INFO:     127.0.0.1:64033 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64033 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xe679b… disimpan, sidik 1485f2cad3a8e498
+INFO:     127.0.0.1:56340 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56340 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xe679b… disimpan, sidik c283ba3a4e98df6b
+INFO:     127.0.0.1:63744 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63744 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xe679b… disimpan, sidik 6c819e2bcd2a7b6d
+INFO:     127.0.0.1:63240 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63240 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x4EC97… disimpan, sidik afe45820efe85d23
+INFO:     127.0.0.1:58047 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58047 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x4EC97… disimpan, sidik feeeacc6b451139f
+INFO:     127.0.0.1:64156 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64156 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x4EC97… disimpan, sidik edfda5fa05c8a99c
+INFO:     127.0.0.1:60113 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60113 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x4EC97… disimpan, sidik cb91735dfd957bd1
+INFO:     127.0.0.1:60631 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60631 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x80b75… disimpan, sidik 08392d8a1d9bc2cd
+INFO:     127.0.0.1:55126 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x80b75… disimpan, sidik 7ff9a25e2e53e284
+INFO:     127.0.0.1:61836 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61836 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x80b75… disimpan, sidik 28f582de83ececaf
+INFO:     127.0.0.1:64833 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64833 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x80b75… disimpan, sidik e3793801918914fc
+INFO:     127.0.0.1:60905 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60905 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xC7C0E… disimpan, sidik 908d9245463a550b
+INFO:     127.0.0.1:60908 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60908 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xC7C0E… disimpan, sidik 06bef833b0dfc3bc
+INFO:     127.0.0.1:56174 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56174 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xC7C0E… disimpan, sidik 623ac141cac8bac3
+INFO:     127.0.0.1:61766 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61766 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xC7C0E… disimpan, sidik cb8442ae49045b64
+INFO:     127.0.0.1:55749 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55749 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x177f8… disimpan, sidik 169959bb82b23e7b
+INFO:     127.0.0.1:60341 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60341 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x177f8… disimpan, sidik ab3f9214b99c6ca2
+INFO:     127.0.0.1:53607 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53607 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x177f8… disimpan, sidik fad6ef212945ab0d
+INFO:     127.0.0.1:64262 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64262 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x177f8… disimpan, sidik 98caa8c10faafd41
+INFO:     127.0.0.1:50143 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50143 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x44450… disimpan, sidik 564e47820ce6b4d5
+INFO:     127.0.0.1:51259 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51259 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x44450… disimpan, sidik 8c86298c8d8c19f0
+INFO:     127.0.0.1:49632 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49632 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x44450… disimpan, sidik daadd3ffb5b2acd8
+INFO:     127.0.0.1:50065 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50065 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x44450… disimpan, sidik cc8d63695a5e68db
+INFO:     127.0.0.1:56360 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56360 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x941aC… disimpan, sidik f76d48aa19d4d981
+INFO:     127.0.0.1:51659 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51659 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x941aC… disimpan, sidik 02bb5d3f36bd76ef
+INFO:     127.0.0.1:59457 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59457 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x941aC… disimpan, sidik c41af7504d6197c2
+INFO:     127.0.0.1:54415 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54415 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x941aC… disimpan, sidik bc2daa355cac3cb3
+INFO:     127.0.0.1:54420 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54420 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x27a68… disimpan, sidik bcecd50b13c6eb60
+INFO:     127.0.0.1:49405 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49405 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x27a68… disimpan, sidik 8d4bb361c4d8a3e2
+INFO:     127.0.0.1:60151 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60151 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x27a68… disimpan, sidik 734714272d0778c7
+INFO:     127.0.0.1:54852 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54852 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x27a68… disimpan, sidik a21d7f64757f8bc8
+INFO:     127.0.0.1:54861 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54861 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x78581… disimpan, sidik 6f66524a114e10cd
+INFO:     127.0.0.1:60036 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60036 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x78581… disimpan, sidik 4b3bbbb6cc9a0842
+INFO:     127.0.0.1:62992 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62992 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x78581… disimpan, sidik 485bfaba149ff342
+INFO:     127.0.0.1:54230 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54230 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x78581… disimpan, sidik 0da4ae5a85d40b42
+INFO:     127.0.0.1:52861 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52861 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x6B69f… disimpan, sidik 6e80818047f7070c
+INFO:     127.0.0.1:57783 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57783 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x6B69f… disimpan, sidik e2f588e5fb367d45
+INFO:     127.0.0.1:50613 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50613 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x6B69f… disimpan, sidik 121e9d2322c06ac9
+INFO:     127.0.0.1:54951 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54951 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x6B69f… disimpan, sidik c14f3f377c1a7770
+INFO:     127.0.0.1:59674 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59674 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x7D489… disimpan, sidik cdade30f90a12900
+INFO:     127.0.0.1:63547 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63547 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x7D489… disimpan, sidik 764ce5a3969daffe
+INFO:     127.0.0.1:53095 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53095 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x7D489… disimpan, sidik 4ce3385bc811d1f1
+INFO:     127.0.0.1:55435 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55435 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x7D489… disimpan, sidik 0c34fccf443d7de4
+INFO:     127.0.0.1:64955 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64955 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x54AE8… disimpan, sidik d5136f39f7de34a9
+INFO:     127.0.0.1:52509 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52509 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x54AE8… disimpan, sidik 78f7b3173876138f
+INFO:     127.0.0.1:65477 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65477 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x54AE8… disimpan, sidik 65d66d7e9f04f3b8
+INFO:     127.0.0.1:53403 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53403 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x54AE8… disimpan, sidik 6edfdbac72336c39
+INFO:     127.0.0.1:52140 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52140 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xBD030… disimpan, sidik 5edc9d5a8f77d134
+INFO:     127.0.0.1:54273 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54273 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xBD030… disimpan, sidik a65664b7eb276598
+INFO:     127.0.0.1:50411 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50411 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xBD030… disimpan, sidik f9e56a0719b34013
+INFO:     127.0.0.1:63869 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63869 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xBD030… disimpan, sidik 701137beb5f9850d
+INFO:     127.0.0.1:59762 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59762 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x49AD7… disimpan, sidik 2f4ac3472fb2c166
+INFO:     127.0.0.1:56239 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56239 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x49AD7… disimpan, sidik ef6f656de205cd73
+INFO:     127.0.0.1:50875 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50875 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x49AD7… disimpan, sidik c9e3ee1474be47af
+INFO:     127.0.0.1:58536 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58536 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x49AD7… disimpan, sidik 7657a910267d17d5
+INFO:     127.0.0.1:51256 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51256 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xCe5BE… disimpan, sidik ab435ba5f41880f3
+INFO:     127.0.0.1:60912 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60912 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xCe5BE… disimpan, sidik 52c32ce72150c4bf
+INFO:     127.0.0.1:62307 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62307 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xCe5BE… disimpan, sidik 329150e004aa7ba4
+INFO:     127.0.0.1:50863 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50863 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xCe5BE… disimpan, sidik e32a48cf3d0b7776
+INFO:     127.0.0.1:61625 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61625 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x2fDA1… disimpan, sidik 8822b91b71f4cf40
+INFO:     127.0.0.1:49403 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49403 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x2fDA1… disimpan, sidik 72ec85b06e384ddf
+INFO:     127.0.0.1:53203 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53203 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x2fDA1… disimpan, sidik 9cacef44b67ad4cc
+INFO:     127.0.0.1:60667 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60667 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x2fDA1… disimpan, sidik 5c4d119705045dd2
+INFO:     127.0.0.1:52645 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52645 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0xa4a10… disimpan, sidik 3a2a0c723459c277
+INFO:     127.0.0.1:55337 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55337 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0xa4a10… disimpan, sidik a6edc4aeaae1c167
+INFO:     127.0.0.1:54277 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54277 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0xa4a10… disimpan, sidik ce156275dcb9184d
+INFO:     127.0.0.1:54286 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54286 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0xa4a10… disimpan, sidik d7fcdd8177dfaf48
+INFO:     127.0.0.1:56387 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56387 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x88406…/0x240E1… disimpan, sidik 411d1b8d77b7d34c
+INFO:     127.0.0.1:50257 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50257 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xE949b…/0x240E1… disimpan, sidik 63ece6e63714beea
+INFO:     127.0.0.1:49414 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58022 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49414 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0xF9581…/0x240E1… disimpan, sidik bcf131c9c8e21b85
+INFO:     127.0.0.1:54828 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54831 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54828 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     proxy: kfrag 0x0CEcD…/0x240E1… disimpan, sidik fa43c79ab0a51d44
+INFO:     127.0.0.1:54352 - "POST /kfrag HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54352 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54352 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54352 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54352 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54356 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54352 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54356 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54352 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54356 - "POST /transformasi HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54352 - "POST /transformasi HTTP/1.1" 200 OK

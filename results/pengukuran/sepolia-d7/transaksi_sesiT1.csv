@@ -1,0 +1,2 @@
+urutan,akun,fungsi,ke,nilai_wei,hash,nonce,blok_kirim,blok_masuk,tip_wei,maks_wei,base_fee_wei,harga_efektif_wei,batas_gas,gas_terpakai,biaya_wei,status,varian,sel,nomor
+1,account1,kalibrasi,kalibrasi-8,1,0x47db250442fc3021de30dfac3a6fec166693f544fc1aafb5d4b7766cacc15eeb,949,12237457,12237458,300000,3000000,14,300014,300000,204600,61382864400,1,,kalibrasi,

@@ -1,0 +1,55 @@
+=== Pengukuran ulang D7 Sepolia (K40), persiapan P1 — 2026-11-29T07:29:46.521Z ===
+pengaturan: KONEKSI=utama (diketik) TUNGGU=tanda-terima BACA=berurutan (dikunci, UD6); folder results\pengukuran\sepolia-d7
+commit 833ab8367b2a25b08a2d108ee9fc22c4c37bb404
+berkas pengukuran K30: fhir_10KB.json, fhir_100KB.json, fhir_1MB.json, fhir_5MB.json, fhir_10MB.json cocok dengan SHA256SUMS.txt
+artefak ketiga kontrak cocok dengan sumber yang di-commit (build-info; solc 0.8.24, shanghai, optimizer 200)
+IPFS: objek uji 49 bita kembali utuh
+klien-umbral menyala: python 3.12.4, umbral 0.3.0
+nonce 36 akun pengukuran ulang cocok dengan keadaan; tidak ada transaksi tertunda (Account 1 nonce 882)
+kontrak pengukuran sama dengan data resmi; berkas pasien: V1 pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, pasien-d7-n100 0; V2 pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, pasien-d7-n100 0; V3 pasien-m2-n1 1, pasien-m2-n10 10, pasien-m2-n50 50, account1 100
+saldo dasar 36 akun dicatat: 0.114289634085423278 SepoliaETH pada blok 12235384; 32 akun baru belum pernah bertransaksi
+geser M2 n100 Varian 1 (pasien-d7-n100): bita bukan nol nomor berkas resmi Account 1 100; perkiraan geser 1200 gas (berkas belum lengkap), hanya untuk rencana biaya; pemeriksa memakai calldata sebenarnya per baris (K40 tambahan versi 57)
+geser M2 n100 Varian 2 (pasien-d7-n100): bita bukan nol nomor berkas resmi Account 1 100; perkiraan geser 1200 gas (berkas belum lengkap), hanya untuk rencana biaya; pemeriksa memakai calldata sebenarnya per baris (K40 tambahan versi 57)
+pembanding data resmi (UD10): V1 n1 D5 2 rpc 3 M2 798.501–798.525; V1 n10 D5 20 rpc 12 M2 6.797.991–6.798.099; V1 n50 D5 100 rpc 52 M2 33.462.487–33.462.703; V1 n100 D5 200 rpc 102 M2 66.793.059–66.793.359; V2 n1 D5 2 rpc 4 M2 799.350–799.386; V2 n10 D5 20 rpc 22 M2 6.801.120–6.801.216; V2 n50 D5 100 rpc 102 M2 33.475.576–33.475.864; V2 n100 D5 200 rpc 202 M2 66.818.868–66.819.180; V3 n1 D5 1 rpc 1/4 M2 130.727–130.751; V3 n10 D5 1 rpc 1/4 M2 130.727–130.751; V3 n50 D5 1 rpc 1/4 M2 130.727–130.751; V3 n100 D5 1 rpc 1/4 M2 130.727–130.751
+perkiraan biaya pengukuran ulang: terpakai 0.0 + sisa 7.087.114.452 gas × 0.000300012 gwei = 0.002126219380973424 SepoliaETH (berhenti bila di atas 0.0022; batas keras 0.0033)
+rencana pendanaan dari Account 1 (UD2): 35 kiriman, nilai 0.023756875179819 SepoliaETH (32 ke akun baru, 3 ke pasien lama); dihitung pada maxFeePerGas 0.003 gwei, sisanya dikembalikan sesudah pengukuran ulang (K39 nomor 5)
+  pasien-m2-n1 0x88406… 0.000181502703273
+  pasien-m2-n10 0x0CEcD… 0.001440823986273
+  pasien-m2-n50 0xF9581… 0.007037807994273
+  penerima-d7-01 0xfCEeF… 0.000003330768 (akun baru)
+  penerima-d7-02 0xcf759… 0.000003330768 (akun baru)
+  penerima-d7-03 0xA5F4C… 0.000003330768 (akun baru)
+  penerima-d7-04 0x6dd78… 0.000003330768 (akun baru)
+  penerima-d7-05 0x63E40… 0.000003330768 (akun baru)
+  penerima-d7-06 0x62987… 0.000003330768 (akun baru)
+  penerima-d7-07 0x4aE78… 0.000003330768 (akun baru)
+  penerima-d7-08 0x1B618… 0.000003330768 (akun baru)
+  penerima-d7-09 0xd9Cc3… 0.000003330768 (akun baru)
+  penerima-d7-10 0xA7697… 0.000003330768 (akun baru)
+  penerima-d7-11 0x0cEE3… 0.000003330768 (akun baru)
+  penerima-d7-12 0xa445B… 0.000003330768 (akun baru)
+  penerima-d7-13 0x65061… 0.000003330768 (akun baru)
+  penerima-d7-14 0xe679b… 0.000003330768 (akun baru)
+  penerima-d7-15 0x4EC97… 0.000003330768 (akun baru)
+  penerima-d7-16 0x80b75… 0.000003330768 (akun baru)
+  penerima-d7-17 0xC7C0E… 0.000003330768 (akun baru)
+  penerima-d7-18 0x177f8… 0.000003330768 (akun baru)
+  penerima-d7-19 0x44450… 0.000003330768 (akun baru)
+  penerima-d7-20 0x941aC… 0.000003330768 (akun baru)
+  penerima-d7-21 0x27a68… 0.000003330768 (akun baru)
+  penerima-d7-22 0x78581… 0.000003330768 (akun baru)
+  penerima-d7-23 0x6B69f… 0.000003330768 (akun baru)
+  penerima-d7-24 0x7D489… 0.000003330768 (akun baru)
+  penerima-d7-25 0x54AE8… 0.000003330768 (akun baru)
+  penerima-d7-26 0xBD030… 0.000003330768 (akun baru)
+  penerima-d7-27 0x49AD7… 0.000003330768 (akun baru)
+  penerima-d7-28 0xCe5BE… 0.000003330768 (akun baru)
+  penerima-d7-29 0x2fDA1… 0.000003330768 (akun baru)
+  penerima-d7-30 0xa4a10… 0.000003330768 (akun baru)
+  penerima-d7-31 0x240E1… 0.000003330768 (akun baru)
+  pasien-d7-n100 0x32417… 0.014993486688 (akun baru)
+pendanaan tidak dikonfirmasi (jawaban "")
+=== ringkasan ===
+  pendanaan 0 akun; persiapan V1 belum, V2 belum, V3 belum
+transaksi sesi ini 0; terpakai 0.0 dari 0.0033 SepoliaETH; tertunda 0; lama 0.03 jam
+akhir persiapan P1: pendanaan tidak dikonfirmasi

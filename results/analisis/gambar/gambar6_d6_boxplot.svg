@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16cm" height="12.48cm" viewBox="0 0 800 624" data-gambar="6">
+<rect x="0" y="0" width="800" height="624" fill="#ffffff"/>
+<text x="30.00" y="34.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="start" font-weight="bold">(a) Sel 10 KB menurut <tspan font-style="italic">r</tspan>, sesi 4</text>
+<text x="14.00" y="160.50" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" transform="rotate(-90 14.00 160.50)">Latensi D6 (ms)</text>
+<g data-panel="a1" data-jenis="kotak" data-x-min="0" data-x-max="3" data-px-min="82.00" data-px-max="214.50" data-y-min="0" data-y-max="1500" data-py-min="243.00" data-py-max="78.00" data-skala="1">
+<text x="75.00" y="247.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="82.00" y1="188.00" x2="214.50" y2="188.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="500"/>
+<text x="75.00" y="192.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="500">500</text>
+<line x1="82.00" y1="133.00" x2="214.50" y2="133.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="1000"/>
+<text x="75.00" y="137.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="1000">1.000</text>
+<line x1="82.00" y1="78.00" x2="214.50" y2="78.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="1500"/>
+<text x="75.00" y="82.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="1500">1.500</text>
+<line x1="82.00" y1="243.00" x2="214.50" y2="243.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="82.00" y1="243.00" x2="82.00" y2="78.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<text x="148.25" y="68.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">10 KB, <tspan font-style="italic">r</tspan> = 0</text>
+<line x1="104.08" y1="233.35" x2="104.08" y2="232.46" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="whisker-bawah" data-nilai="87.743000"/>
+<line x1="104.08" y1="228.46" x2="104.08" y2="225.09" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="whisker-atas" data-nilai="162.779000"/>
+<line x1="98.34" y1="233.35" x2="109.82" y2="233.35" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="ujung-bawah" data-nilai="87.743000"/>
+<line x1="98.34" y1="225.09" x2="109.82" y2="225.09" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="ujung-atas" data-nilai="162.779000"/>
+<rect x="92.60" y="228.46" width="22.97" height="4.00" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="kotak" data-q1="95.803250" data-q3="132.143000"/>
+<line x1="92.60" y1="231.22" x2="115.57" y2="231.22" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="median" data-nilai="107.052000"/>
+<circle cx="104.08" cy="216.75" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="8" data-nilai="238.618000"/>
+<circle cx="104.08" cy="128.74" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="15" data-nilai="1038.692000"/>
+<circle cx="104.08" cy="217.43" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="24" data-nilai="232.488000"/>
+<circle cx="104.08" cy="217.84" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="27" data-nilai="228.752000"/>
+<circle cx="104.08" cy="226.24" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="1" data-sel="d1:10KB:r0" data-peran="rerata" data-nilai="152.332100"/>
+<text x="104.08" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="1">V1</text>
+<line x1="148.25" y1="232.92" x2="148.25" y2="232.08" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="whisker-bawah" data-nilai="91.665000"/>
+<line x1="148.25" y1="230.37" x2="148.25" y2="228.65" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="whisker-atas" data-nilai="130.413000"/>
+<line x1="142.51" y1="232.92" x2="153.99" y2="232.92" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="ujung-bawah" data-nilai="91.665000"/>
+<line x1="142.51" y1="228.65" x2="153.99" y2="228.65" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="ujung-atas" data-nilai="130.413000"/>
+<rect x="136.77" y="230.37" width="22.97" height="1.71" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="kotak" data-q1="99.271500" data-q3="114.847500"/>
+<line x1="136.77" y1="231.25" x2="159.73" y2="231.25" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="median" data-nilai="106.787500"/>
+<circle cx="148.25" cy="222.61" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="1" data-nilai="185.394000"/>
+<circle cx="148.25" cy="219.26" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="12" data-nilai="215.778000"/>
+<circle cx="148.25" cy="150.73" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="18" data-nilai="838.816000"/>
+<rect x="143.75" y="223.47" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-kode="D6" data-varian="2" data-sel="d1:10KB:r0" data-peran="rerata" data-nilai="136.639000"/>
+<text x="148.25" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="2">V2</text>
+<line x1="192.42" y1="233.73" x2="192.42" y2="232.25" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="whisker-bawah" data-nilai="84.310000"/>
+<line x1="192.42" y1="229.57" x2="192.42" y2="226.62" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="whisker-atas" data-nilai="148.954000"/>
+<line x1="186.67" y1="233.73" x2="198.16" y2="233.73" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="ujung-bawah" data-nilai="84.310000"/>
+<line x1="186.67" y1="226.62" x2="198.16" y2="226.62" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="ujung-atas" data-nilai="148.954000"/>
+<rect x="180.93" y="229.57" width="22.97" height="2.68" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="kotak" data-q1="97.748000" data-q3="122.094750"/>
+<line x1="180.93" y1="231.19" x2="203.90" y2="231.19" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="median" data-nilai="107.370500"/>
+<circle cx="192.42" cy="156.04" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="14" data-nilai="790.524000"/>
+<circle cx="192.42" cy="224.56" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="pencilan" data-nomor="27" data-nilai="167.598000"/>
+<polygon points="192.42,223.11 187.92,230.91 196.92,230.91" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="3" data-sel="d1:10KB:r0" data-peran="rerata" data-nilai="133.570500"/>
+<text x="192.42" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="3">V3</text>
+</g>
+<g data-panel="a2" data-jenis="kotak" data-x-min="0" data-x-max="3" data-px-min="274.50" data-px-max="407.00" data-y-min="0" data-y-max="600" data-py-min="243.00" data-py-max="78.00" data-skala="1">
+<text x="267.50" y="247.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="274.50" y1="188.00" x2="407.00" y2="188.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="200"/>
+<text x="267.50" y="192.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="200">200</text>
+<line x1="274.50" y1="133.00" x2="407.00" y2="133.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="400"/>
+<text x="267.50" y="137.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="400">400</text>
+<line x1="274.50" y1="78.00" x2="407.00" y2="78.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="600"/>
+<text x="267.50" y="82.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="600">600</text>
+<line x1="274.50" y1="243.00" x2="407.00" y2="243.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="274.50" y1="243.00" x2="274.50" y2="78.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<text x="340.75" y="68.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">10 KB, <tspan font-style="italic">r</tspan> = 1</text>
+<line x1="296.58" y1="202.71" x2="296.58" y2="199.26" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="whisker-bawah" data-nilai="146.519000"/>
+<line x1="296.58" y1="186.04" x2="296.58" y2="177.63" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="whisker-atas" data-nilai="237.697000"/>
+<line x1="290.84" y1="202.71" x2="302.32" y2="202.71" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="ujung-bawah" data-nilai="146.519000"/>
+<line x1="290.84" y1="177.63" x2="302.32" y2="177.63" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="ujung-atas" data-nilai="237.697000"/>
+<rect x="285.10" y="186.04" width="22.97" height="13.22" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="kotak" data-q1="159.056500" data-q3="207.114750"/>
+<line x1="285.10" y1="191.20" x2="308.07" y2="191.20" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="median" data-nilai="188.347500"/>
+<circle cx="296.58" cy="157.12" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="2" data-nilai="312.307000"/>
+<circle cx="296.58" cy="158.64" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="4" data-nilai="306.747000"/>
+<circle cx="296.58" cy="82.88" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="17" data-nilai="582.253000"/>
+<circle cx="296.58" cy="139.39" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="19" data-nilai="376.747000"/>
+<circle cx="296.58" cy="165.95" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="27" data-nilai="280.171000"/>
+<circle cx="296.58" cy="184.90" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="1" data-sel="d1:10KB:r1" data-peran="rerata" data-nilai="211.286267"/>
+<text x="296.58" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="1">V1</text>
+<line x1="340.75" y1="203.84" x2="340.75" y2="196.69" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="whisker-bawah" data-nilai="142.395000"/>
+<line x1="340.75" y1="184.76" x2="340.75" y2="177.77" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="whisker-atas" data-nilai="237.216000"/>
+<line x1="335.01" y1="203.84" x2="346.49" y2="203.84" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="ujung-bawah" data-nilai="142.395000"/>
+<line x1="335.01" y1="177.77" x2="346.49" y2="177.77" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="ujung-atas" data-nilai="237.216000"/>
+<rect x="329.27" y="184.76" width="22.97" height="11.92" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="kotak" data-q1="168.408250" data-q3="211.765500"/>
+<line x1="329.27" y1="191.35" x2="352.23" y2="191.35" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="median" data-nilai="187.821000"/>
+<circle cx="340.75" cy="155.01" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="17" data-nilai="319.959000"/>
+<circle cx="340.75" cy="166.04" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="30" data-nilai="279.863000"/>
+<rect x="336.25" y="185.07" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-kode="D6" data-varian="2" data-sel="d1:10KB:r1" data-peran="rerata" data-nilai="194.283200"/>
+<text x="340.75" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="2">V2</text>
+<line x1="384.92" y1="220.68" x2="384.92" y2="216.66" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="whisker-bawah" data-nilai="81.177000"/>
+<line x1="384.92" y1="202.73" x2="384.92" y2="183.99" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="whisker-atas" data-nilai="214.592000"/>
+<line x1="379.17" y1="220.68" x2="390.66" y2="220.68" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="ujung-bawah" data-nilai="81.177000"/>
+<line x1="379.17" y1="183.99" x2="390.66" y2="183.99" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="ujung-atas" data-nilai="214.592000"/>
+<rect x="373.43" y="202.73" width="22.97" height="13.93" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="kotak" data-q1="95.782000" data-q3="146.422500"/>
+<line x1="373.43" y1="213.40" x2="396.40" y2="213.40" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="median" data-nilai="107.627000"/>
+<circle cx="384.92" cy="142.28" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="28" data-nilai="366.248000"/>
+<circle cx="384.92" cy="91.54" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="pencilan" data-nomor="30" data-nilai="550.774000"/>
+<polygon points="384.92,199.72 380.42,207.51 389.42,207.51" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="3" data-sel="d1:10KB:r1" data-peran="rerata" data-nilai="138.497000"/>
+<text x="384.92" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="3">V3</text>
+</g>
+<g data-panel="a3" data-jenis="kotak" data-x-min="0" data-x-max="3" data-px-min="467.00" data-px-max="599.50" data-y-min="0" data-y-max="1000" data-py-min="243.00" data-py-max="78.00" data-skala="1">
+<text x="460.00" y="247.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="467.00" y1="201.75" x2="599.50" y2="201.75" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="250"/>
+<text x="460.00" y="206.30" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="250">250</text>
+<line x1="467.00" y1="160.50" x2="599.50" y2="160.50" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="500"/>
+<text x="460.00" y="165.05" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="500">500</text>
+<line x1="467.00" y1="119.25" x2="599.50" y2="119.25" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="750"/>
+<text x="460.00" y="123.80" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="750">750</text>
+<line x1="467.00" y1="78.00" x2="599.50" y2="78.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="1000"/>
+<text x="460.00" y="82.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="1000">1.000</text>
+<line x1="467.00" y1="243.00" x2="599.50" y2="243.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="467.00" y1="243.00" x2="467.00" y2="78.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<text x="533.25" y="68.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">10 KB, <tspan font-style="italic">r</tspan> = 5</text>
+<line x1="489.08" y1="182.19" x2="489.08" y2="175.32" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="whisker-bawah" data-nilai="368.572000"/>
+<line x1="489.08" y1="165.40" x2="489.08" y2="163.90" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="whisker-atas" data-nilai="479.395000"/>
+<line x1="483.34" y1="182.19" x2="494.82" y2="182.19" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="ujung-bawah" data-nilai="368.572000"/>
+<line x1="483.34" y1="163.90" x2="494.82" y2="163.90" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="ujung-atas" data-nilai="479.395000"/>
+<rect x="477.60" y="165.40" width="22.97" height="9.93" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="kotak" data-q1="410.163000" data-q3="470.322500"/>
+<line x1="477.60" y1="170.95" x2="500.57" y2="170.95" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="median" data-nilai="436.665000"/>
+<circle cx="489.08" cy="136.71" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="1" data-nilai="644.155000"/>
+<circle cx="489.08" cy="113.20" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="11" data-nilai="786.669000"/>
+<circle cx="489.08" cy="113.25" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="14" data-nilai="786.344000"/>
+<circle cx="489.08" cy="145.28" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="17" data-nilai="592.246000"/>
+<circle cx="489.08" cy="135.08" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="26" data-nilai="654.088000"/>
+<circle cx="489.08" cy="165.68" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="1" data-sel="d1:10KB:r5" data-peran="rerata" data-nilai="468.622433"/>
+<text x="489.08" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="1">V1</text>
+<line x1="533.25" y1="184.15" x2="533.25" y2="176.14" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="whisker-bawah" data-nilai="356.660000"/>
+<line x1="533.25" y1="153.87" x2="533.25" y2="129.94" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="whisker-atas" data-nilai="685.204000"/>
+<line x1="527.51" y1="184.15" x2="538.99" y2="184.15" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="ujung-bawah" data-nilai="356.660000"/>
+<line x1="527.51" y1="129.94" x2="538.99" y2="129.94" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="ujung-atas" data-nilai="685.204000"/>
+<rect x="521.77" y="153.87" width="22.97" height="22.27" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="kotak" data-q1="405.231000" data-q3="540.180750"/>
+<line x1="521.77" y1="171.71" x2="544.73" y2="171.71" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="median" data-nilai="432.030500"/>
+<circle cx="533.25" cy="91.60" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="10" data-nilai="917.576000"/>
+<circle cx="533.25" cy="100.18" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="26" data-nilai="865.578000"/>
+<rect x="528.75" y="156.03" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-kode="D6" data-varian="2" data-sel="d1:10KB:r5" data-peran="rerata" data-nilai="499.792633"/>
+<text x="533.25" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="2">V2</text>
+<line x1="577.42" y1="228.70" x2="577.42" y2="227.47" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="whisker-bawah" data-nilai="86.658000"/>
+<line x1="577.42" y1="222.99" x2="577.42" y2="217.17" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="whisker-atas" data-nilai="156.566000"/>
+<line x1="571.67" y1="228.70" x2="583.16" y2="228.70" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="ujung-bawah" data-nilai="86.658000"/>
+<line x1="571.67" y1="217.17" x2="583.16" y2="217.17" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="ujung-atas" data-nilai="156.566000"/>
+<rect x="565.93" y="222.99" width="22.97" height="4.48" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="kotak" data-q1="94.093750" data-q3="121.264500"/>
+<line x1="565.93" y1="225.81" x2="588.90" y2="225.81" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="median" data-nilai="104.161500"/>
+<circle cx="577.42" cy="203.82" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="2" data-nilai="237.483000"/>
+<circle cx="577.42" cy="208.72" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="12" data-nilai="207.740000"/>
+<circle cx="577.42" cy="215.05" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="13" data-nilai="169.416000"/>
+<circle cx="577.42" cy="128.04" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="16" data-nilai="696.735000"/>
+<circle cx="577.42" cy="208.28" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="pencilan" data-nomor="17" data-nilai="210.450000"/>
+<polygon points="577.42,215.04 572.92,222.84 581.92,222.84" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="3" data-sel="d1:10KB:r5" data-peran="rerata" data-nilai="137.955433"/>
+<text x="577.42" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="3">V3</text>
+</g>
+<g data-panel="a4" data-jenis="kotak" data-x-min="0" data-x-max="3" data-px-min="659.50" data-px-max="792.00" data-y-min="0" data-y-max="5000" data-py-min="243.00" data-py-max="78.00" data-skala="1">
+<text x="652.50" y="247.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="659.50" y1="210.00" x2="792.00" y2="210.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="1000"/>
+<text x="652.50" y="214.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="1000">1.000</text>
+<line x1="659.50" y1="177.00" x2="792.00" y2="177.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="2000"/>
+<text x="652.50" y="181.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="2000">2.000</text>
+<line x1="659.50" y1="144.00" x2="792.00" y2="144.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="3000"/>
+<text x="652.50" y="148.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="3000">3.000</text>
+<line x1="659.50" y1="111.00" x2="792.00" y2="111.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="4000"/>
+<text x="652.50" y="115.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="4000">4.000</text>
+<line x1="659.50" y1="78.00" x2="792.00" y2="78.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="5000"/>
+<text x="652.50" y="82.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="5000">5.000</text>
+<line x1="659.50" y1="243.00" x2="792.00" y2="243.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="659.50" y1="243.00" x2="659.50" y2="78.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<text x="725.75" y="68.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">10 KB, <tspan font-style="italic">r</tspan> = 10</text>
+<line x1="681.58" y1="221.96" x2="681.58" y2="221.11" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="whisker-bawah" data-nilai="637.622000"/>
+<line x1="681.58" y1="218.69" x2="681.58" y2="216.31" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="whisker-atas" data-nilai="808.684000"/>
+<line x1="675.84" y1="221.96" x2="687.33" y2="221.96" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="ujung-bawah" data-nilai="637.622000"/>
+<line x1="675.84" y1="216.31" x2="687.33" y2="216.31" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="ujung-atas" data-nilai="808.684000"/>
+<rect x="670.10" y="218.69" width="22.97" height="2.42" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="kotak" data-q1="663.484500" data-q3="736.676000"/>
+<line x1="670.10" y1="220.40" x2="693.07" y2="220.40" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="median" data-nilai="684.819500"/>
+<circle cx="681.58" cy="211.49" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="pencilan" data-nomor="17" data-nilai="954.920000"/>
+<circle cx="681.58" cy="201.43" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="pencilan" data-nomor="21" data-nilai="1259.797000"/>
+<circle cx="681.58" cy="213.85" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="pencilan" data-nomor="23" data-nilai="883.386000"/>
+<circle cx="681.58" cy="213.19" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="pencilan" data-nomor="28" data-nilai="903.476000"/>
+<circle cx="681.58" cy="218.92" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="1" data-sel="d1:10KB:r10" data-peran="rerata" data-nilai="729.546300"/>
+<text x="681.58" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="1">V1</text>
+<line x1="725.75" y1="222.85" x2="725.75" y2="220.96" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="whisker-bawah" data-nilai="610.667000"/>
+<line x1="725.75" y1="217.48" x2="725.75" y2="214.89" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="whisker-atas" data-nilai="851.875000"/>
+<line x1="720.01" y1="222.85" x2="731.49" y2="222.85" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="ujung-bawah" data-nilai="610.667000"/>
+<line x1="720.01" y1="214.89" x2="731.49" y2="214.89" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="ujung-atas" data-nilai="851.875000"/>
+<rect x="714.27" y="217.48" width="22.97" height="3.48" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="kotak" data-q1="667.931750" data-q3="773.397500"/>
+<line x1="714.27" y1="219.99" x2="737.23" y2="219.99" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="median" data-nilai="697.285000"/>
+<circle cx="725.75" cy="111.72" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="pencilan" data-nomor="26" data-nilai="3978.043000"/>
+<circle cx="725.75" cy="206.40" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="pencilan" data-nomor="29" data-nilai="1108.940000"/>
+<rect x="721.25" y="211.25" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-kode="D6" data-varian="2" data-sel="d1:10KB:r10" data-peran="rerata" data-nilai="825.851500"/>
+<text x="725.75" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="2">V2</text>
+<line x1="769.92" y1="240.24" x2="769.92" y2="239.89" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r10" data-peran="whisker-bawah" data-nilai="83.783000"/>
+<line x1="769.92" y1="239.35" x2="769.92" y2="238.80" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r10" data-peran="whisker-atas" data-nilai="127.303000"/>
+<line x1="764.17" y1="240.24" x2="775.66" y2="240.24" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r10" data-peran="ujung-bawah" data-nilai="83.783000"/>
+<line x1="764.17" y1="238.80" x2="775.66" y2="238.80" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10KB:r10" data-peran="ujung-atas" data-nilai="127.303000"/>
+<rect x="758.43" y="239.35" width="22.97" height="0.54" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="3" data-sel="d1:10KB:r10" data-peran="kotak" data-q1="94.214750" data-q3="110.549500"/>
+<line x1="758.43" y1="239.59" x2="781.40" y2="239.59" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="3" data-sel="d1:10KB:r10" data-peran="median" data-nilai="103.332500"/>
+<circle cx="769.92" cy="236.71" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10KB:r10" data-peran="pencilan" data-nomor="27" data-nilai="190.675000"/>
+<polygon points="769.92,234.33 765.42,242.13 774.42,242.13" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="3" data-sel="d1:10KB:r10" data-peran="rerata" data-nilai="105.214833"/>
+<text x="769.92" y="261.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="3">V3</text>
+</g>
+<text x="30.00" y="296.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="start" font-weight="bold">(b) <tspan font-style="italic">r</tspan> = 0 menurut ukuran berkas, sesi 4</text>
+<text x="14.00" y="422.50" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" transform="rotate(-90 14.00 422.50)">Latensi D6 (ms)</text>
+<g data-panel="b1" data-jenis="kotak" data-x-min="0" data-x-max="3" data-px-min="82.00" data-px-max="214.50" data-y-min="0" data-y-max="600" data-py-min="505.00" data-py-max="340.00" data-skala="1">
+<text x="75.00" y="509.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="82.00" y1="450.00" x2="214.50" y2="450.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="200"/>
+<text x="75.00" y="454.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="200">200</text>
+<line x1="82.00" y1="395.00" x2="214.50" y2="395.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="400"/>
+<text x="75.00" y="399.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="400">400</text>
+<line x1="82.00" y1="340.00" x2="214.50" y2="340.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="600"/>
+<text x="75.00" y="344.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="600">600</text>
+<line x1="82.00" y1="505.00" x2="214.50" y2="505.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="82.00" y1="505.00" x2="82.00" y2="340.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<text x="148.25" y="330.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">100 KB, <tspan font-style="italic">r</tspan> = 0</text>
+<line x1="104.08" y1="482.07" x2="104.08" y2="478.27" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="whisker-bawah" data-nilai="83.382000"/>
+<line x1="104.08" y1="472.52" x2="104.08" y2="469.33" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="whisker-atas" data-nilai="129.712000"/>
+<line x1="98.34" y1="482.07" x2="109.82" y2="482.07" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="ujung-bawah" data-nilai="83.382000"/>
+<line x1="98.34" y1="469.33" x2="109.82" y2="469.33" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="ujung-atas" data-nilai="129.712000"/>
+<rect x="92.60" y="472.52" width="22.97" height="5.75" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="kotak" data-q1="97.216750" data-q3="118.118750"/>
+<line x1="92.60" y1="475.49" x2="115.57" y2="475.49" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="median" data-nilai="107.310500"/>
+<circle cx="104.08" cy="460.89" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="pencilan" data-nomor="12" data-nilai="160.397000"/>
+<circle cx="104.08" cy="461.97" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="pencilan" data-nomor="28" data-nilai="156.469000"/>
+<circle cx="104.08" cy="474.92" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="1" data-sel="d1:100KB:r0" data-peran="rerata" data-nilai="109.366600"/>
+<text x="104.08" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="1">V1</text>
+<line x1="148.25" y1="480.32" x2="148.25" y2="476.48" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:100KB:r0" data-peran="whisker-bawah" data-nilai="89.762000"/>
+<line x1="148.25" y1="472.01" x2="148.25" y2="466.91" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:100KB:r0" data-peran="whisker-atas" data-nilai="138.492000"/>
+<line x1="142.51" y1="480.32" x2="153.99" y2="480.32" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:100KB:r0" data-peran="ujung-bawah" data-nilai="89.762000"/>
+<line x1="142.51" y1="466.91" x2="153.99" y2="466.91" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:100KB:r0" data-peran="ujung-atas" data-nilai="138.492000"/>
+<rect x="136.77" y="472.01" width="22.97" height="4.47" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="2" data-sel="d1:100KB:r0" data-peran="kotak" data-q1="103.713000" data-q3="119.962750"/>
+<line x1="136.77" y1="474.83" x2="159.73" y2="474.83" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="2" data-sel="d1:100KB:r0" data-peran="median" data-nilai="109.697000"/>
+<circle cx="148.25" cy="439.49" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:100KB:r0" data-peran="pencilan" data-nomor="12" data-nilai="238.221000"/>
+<rect x="143.75" y="468.69" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-kode="D6" data-varian="2" data-sel="d1:100KB:r0" data-peran="rerata" data-nilai="115.676633"/>
+<text x="148.25" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="2">V2</text>
+<line x1="192.42" y1="481.10" x2="192.42" y2="477.73" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="whisker-bawah" data-nilai="86.907000"/>
+<line x1="192.42" y1="470.72" x2="192.42" y2="465.69" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="whisker-atas" data-nilai="142.959000"/>
+<line x1="186.67" y1="481.10" x2="198.16" y2="481.10" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="ujung-bawah" data-nilai="86.907000"/>
+<line x1="186.67" y1="465.69" x2="198.16" y2="465.69" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="ujung-atas" data-nilai="142.959000"/>
+<rect x="180.93" y="470.72" width="22.97" height="7.01" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="kotak" data-q1="99.170750" data-q3="124.651250"/>
+<line x1="180.93" y1="475.17" x2="203.90" y2="475.17" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="median" data-nilai="108.484500"/>
+<circle cx="192.42" cy="380.24" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="pencilan" data-nomor="4" data-nilai="453.673000"/>
+<circle cx="192.42" cy="449.66" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="pencilan" data-nomor="5" data-nilai="201.229000"/>
+<circle cx="192.42" cy="433.94" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="pencilan" data-nomor="13" data-nilai="258.399000"/>
+<polygon points="192.42,464.32 187.92,472.11 196.92,472.11" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="3" data-sel="d1:100KB:r0" data-peran="rerata" data-nilai="129.040400"/>
+<text x="192.42" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="3">V3</text>
+</g>
+<g data-panel="b2" data-jenis="kotak" data-x-min="0" data-x-max="3" data-px-min="274.50" data-px-max="407.00" data-y-min="0" data-y-max="1500" data-py-min="505.00" data-py-max="340.00" data-skala="1">
+<text x="267.50" y="509.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="274.50" y1="450.00" x2="407.00" y2="450.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="500"/>
+<text x="267.50" y="454.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="500">500</text>
+<line x1="274.50" y1="395.00" x2="407.00" y2="395.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="1000"/>
+<text x="267.50" y="399.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="1000">1.000</text>
+<line x1="274.50" y1="340.00" x2="407.00" y2="340.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="1500"/>
+<text x="267.50" y="344.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="1500">1.500</text>
+<line x1="274.50" y1="505.00" x2="407.00" y2="505.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="274.50" y1="505.00" x2="274.50" y2="340.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<text x="340.75" y="330.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">1 MB, <tspan font-style="italic">r</tspan> = 0</text>
+<line x1="296.58" y1="491.29" x2="296.58" y2="488.52" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="whisker-bawah" data-nilai="124.660000"/>
+<line x1="296.58" y1="484.70" x2="296.58" y2="480.36" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="whisker-atas" data-nilai="223.974000"/>
+<line x1="290.84" y1="491.29" x2="302.32" y2="491.29" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="ujung-bawah" data-nilai="124.660000"/>
+<line x1="290.84" y1="480.36" x2="302.32" y2="480.36" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="ujung-atas" data-nilai="223.974000"/>
+<rect x="285.10" y="484.70" width="22.97" height="3.82" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="kotak" data-q1="149.788000" data-q3="184.560500"/>
+<line x1="285.10" y1="486.16" x2="308.07" y2="486.16" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="median" data-nilai="171.265500"/>
+<circle cx="296.58" cy="476.76" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="13" data-nilai="256.767000"/>
+<circle cx="296.58" cy="447.54" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="14" data-nilai="522.361000"/>
+<circle cx="296.58" cy="442.94" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="22" data-nilai="564.151000"/>
+<circle cx="296.58" cy="483.93" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="1" data-sel="d1:1MB:r0" data-peran="rerata" data-nilai="191.543467"/>
+<text x="296.58" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="1">V1</text>
+<line x1="340.75" y1="490.68" x2="340.75" y2="487.89" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="whisker-bawah" data-nilai="130.188000"/>
+<line x1="340.75" y1="484.52" x2="340.75" y2="482.29" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="whisker-atas" data-nilai="206.478000"/>
+<line x1="335.01" y1="490.68" x2="346.49" y2="490.68" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="ujung-bawah" data-nilai="130.188000"/>
+<line x1="335.01" y1="482.29" x2="346.49" y2="482.29" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="ujung-atas" data-nilai="206.478000"/>
+<rect x="329.27" y="484.52" width="22.97" height="3.38" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="kotak" data-q1="155.534250" data-q3="186.223500"/>
+<line x1="329.27" y1="486.17" x2="352.23" y2="486.17" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="median" data-nilai="171.149000"/>
+<circle cx="340.75" cy="470.95" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="19" data-nilai="309.535000"/>
+<circle cx="340.75" cy="467.15" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="22" data-nilai="344.101000"/>
+<circle cx="340.75" cy="478.50" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="24" data-nilai="240.877000"/>
+<rect x="336.25" y="480.71" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-kode="D6" data-varian="2" data-sel="d1:1MB:r0" data-peran="rerata" data-nilai="179.867000"/>
+<text x="340.75" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="2">V2</text>
+<line x1="384.92" y1="491.58" x2="384.92" y2="489.25" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="whisker-bawah" data-nilai="122.028000"/>
+<line x1="384.92" y1="482.76" x2="384.92" y2="473.73" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="whisker-atas" data-nilai="284.309000"/>
+<line x1="379.17" y1="491.58" x2="390.66" y2="491.58" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="ujung-bawah" data-nilai="122.028000"/>
+<line x1="379.17" y1="473.73" x2="390.66" y2="473.73" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="ujung-atas" data-nilai="284.309000"/>
+<rect x="373.43" y="482.76" width="22.97" height="6.49" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="kotak" data-q1="143.184750" data-q3="202.142000"/>
+<line x1="373.43" y1="487.45" x2="396.40" y2="487.45" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="median" data-nilai="159.575500"/>
+<circle cx="384.92" cy="467.23" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="21" data-nilai="343.405000"/>
+<circle cx="384.92" cy="356.87" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="25" data-nilai="1346.627000"/>
+<circle cx="384.92" cy="442.07" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="pencilan" data-nomor="26" data-nilai="572.088000"/>
+<polygon points="384.92,474.74 380.42,482.54 389.42,482.54" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="3" data-sel="d1:1MB:r0" data-peran="rerata" data-nilai="227.824267"/>
+<text x="384.92" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="3">V3</text>
+</g>
+<g data-panel="b3" data-jenis="kotak" data-x-min="0" data-x-max="3" data-px-min="467.00" data-px-max="599.50" data-y-min="0" data-y-max="6000" data-py-min="505.00" data-py-max="340.00" data-skala="1">
+<text x="460.00" y="509.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="467.00" y1="450.00" x2="599.50" y2="450.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="2000"/>
+<text x="460.00" y="454.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="2000">2.000</text>
+<line x1="467.00" y1="395.00" x2="599.50" y2="395.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="4000"/>
+<text x="460.00" y="399.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="4000">4.000</text>
+<line x1="467.00" y1="340.00" x2="599.50" y2="340.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="6000"/>
+<text x="460.00" y="344.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="6000">6.000</text>
+<line x1="467.00" y1="505.00" x2="599.50" y2="505.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="467.00" y1="505.00" x2="467.00" y2="340.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<text x="533.25" y="330.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">5 MB, <tspan font-style="italic">r</tspan> = 0</text>
+<line x1="489.08" y1="497.42" x2="489.08" y2="495.44" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="whisker-bawah" data-nilai="275.748000"/>
+<line x1="489.08" y1="488.29" x2="489.08" y2="484.69" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="whisker-atas" data-nilai="738.596000"/>
+<line x1="483.34" y1="497.42" x2="494.82" y2="497.42" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="ujung-bawah" data-nilai="275.748000"/>
+<line x1="483.34" y1="484.69" x2="494.82" y2="484.69" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="ujung-atas" data-nilai="738.596000"/>
+<rect x="477.60" y="488.29" width="22.97" height="7.16" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="kotak" data-q1="347.509250" data-q3="607.751500"/>
+<line x1="477.60" y1="493.91" x2="500.57" y2="493.91" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="median" data-nilai="403.263000"/>
+<circle cx="489.08" cy="351.72" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="pencilan" data-nomor="10" data-nilai="5573.998000"/>
+<circle cx="489.08" cy="473.81" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="pencilan" data-nomor="11" data-nilai="1134.126000"/>
+<circle cx="489.08" cy="487.35" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="1" data-sel="d1:5MB:r0" data-peran="rerata" data-nilai="641.898700"/>
+<text x="489.08" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="1">V1</text>
+<line x1="533.25" y1="497.47" x2="533.25" y2="496.64" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="whisker-bawah" data-nilai="273.657000"/>
+<line x1="533.25" y1="490.00" x2="533.25" y2="481.37" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="whisker-atas" data-nilai="859.222000"/>
+<line x1="527.51" y1="497.47" x2="538.99" y2="497.47" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="ujung-bawah" data-nilai="273.657000"/>
+<line x1="527.51" y1="481.37" x2="538.99" y2="481.37" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="ujung-atas" data-nilai="859.222000"/>
+<rect x="521.77" y="490.00" width="22.97" height="6.65" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="kotak" data-q1="303.827250" data-q3="545.545750"/>
+<line x1="521.77" y1="494.59" x2="544.73" y2="494.59" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="median" data-nilai="378.524000"/>
+<circle cx="533.25" cy="469.93" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="pencilan" data-nomor="17" data-nilai="1275.438000"/>
+<circle cx="533.25" cy="385.06" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="pencilan" data-nomor="24" data-nilai="4361.451000"/>
+<circle cx="533.25" cy="471.91" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="pencilan" data-nomor="26" data-nilai="1203.235000"/>
+<rect x="528.75" y="483.81" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-kode="D6" data-varian="2" data-sel="d1:5MB:r0" data-peran="rerata" data-nilai="606.987567"/>
+<text x="533.25" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="2">V2</text>
+<line x1="577.42" y1="497.40" x2="577.42" y2="495.36" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="whisker-bawah" data-nilai="276.499000"/>
+<line x1="577.42" y1="490.74" x2="577.42" y2="485.23" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="whisker-atas" data-nilai="718.774000"/>
+<line x1="571.67" y1="497.40" x2="583.16" y2="497.40" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="ujung-bawah" data-nilai="276.499000"/>
+<line x1="571.67" y1="485.23" x2="583.16" y2="485.23" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="ujung-atas" data-nilai="718.774000"/>
+<rect x="565.93" y="490.74" width="22.97" height="4.62" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="kotak" data-q1="350.431250" data-q3="518.386750"/>
+<line x1="565.93" y1="494.50" x2="588.90" y2="494.50" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="median" data-nilai="381.852500"/>
+<circle cx="577.42" cy="461.05" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="pencilan" data-nomor="9" data-nilai="1598.205000"/>
+<circle cx="577.42" cy="469.48" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="pencilan" data-nomor="10" data-nilai="1291.605000"/>
+<circle cx="577.42" cy="483.72" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="pencilan" data-nomor="23" data-nilai="773.699000"/>
+<polygon points="577.42,486.01 572.92,493.80 581.92,493.80" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="3" data-sel="d1:5MB:r0" data-peran="rerata" data-nilai="501.627433"/>
+<text x="577.42" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="3">V3</text>
+</g>
+<g data-panel="b4" data-jenis="kotak" data-x-min="0" data-x-max="3" data-px-min="659.50" data-px-max="792.00" data-y-min="0" data-y-max="8000" data-py-min="505.00" data-py-max="340.00" data-skala="1">
+<text x="652.50" y="509.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="659.50" y1="463.75" x2="792.00" y2="463.75" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="2000"/>
+<text x="652.50" y="468.30" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="2000">2.000</text>
+<line x1="659.50" y1="422.50" x2="792.00" y2="422.50" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="4000"/>
+<text x="652.50" y="427.05" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="4000">4.000</text>
+<line x1="659.50" y1="381.25" x2="792.00" y2="381.25" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="6000"/>
+<text x="652.50" y="385.80" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="6000">6.000</text>
+<line x1="659.50" y1="340.00" x2="792.00" y2="340.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="8000"/>
+<text x="652.50" y="344.55" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="8000">8.000</text>
+<line x1="659.50" y1="505.00" x2="792.00" y2="505.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="659.50" y1="505.00" x2="659.50" y2="340.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<text x="725.75" y="330.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="middle">10 MB, <tspan font-style="italic">r</tspan> = 0</text>
+<line x1="681.58" y1="495.78" x2="681.58" y2="488.67" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10MB:r0" data-peran="whisker-bawah" data-nilai="446.980000"/>
+<line x1="681.58" y1="465.65" x2="681.58" y2="435.52" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10MB:r0" data-peran="whisker-atas" data-nilai="3368.512000"/>
+<line x1="675.84" y1="495.78" x2="687.33" y2="495.78" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10MB:r0" data-peran="ujung-bawah" data-nilai="446.980000"/>
+<line x1="675.84" y1="435.52" x2="687.33" y2="435.52" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="1" data-sel="d1:10MB:r0" data-peran="ujung-atas" data-nilai="3368.512000"/>
+<rect x="670.10" y="465.65" width="22.97" height="23.02" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="1" data-sel="d1:10MB:r0" data-peran="kotak" data-q1="791.619000" data-q3="1907.729250"/>
+<line x1="670.10" y1="477.61" x2="693.07" y2="477.61" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="1" data-sel="d1:10MB:r0" data-peran="median" data-nilai="1328.237500"/>
+<circle cx="681.58" cy="474.88" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="1" data-sel="d1:10MB:r0" data-peran="rerata" data-nilai="1460.241267"/>
+<text x="681.58" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="1">V1</text>
+<line x1="725.75" y1="494.88" x2="725.75" y2="490.13" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10MB:r0" data-peran="whisker-bawah" data-nilai="490.662000"/>
+<line x1="725.75" y1="471.35" x2="725.75" y2="446.86" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10MB:r0" data-peran="whisker-atas" data-nilai="2818.880000"/>
+<line x1="720.01" y1="494.88" x2="731.49" y2="494.88" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10MB:r0" data-peran="ujung-bawah" data-nilai="490.662000"/>
+<line x1="720.01" y1="446.86" x2="731.49" y2="446.86" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="2" data-sel="d1:10MB:r0" data-peran="ujung-atas" data-nilai="2818.880000"/>
+<rect x="714.27" y="471.35" width="22.97" height="18.78" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="2" data-sel="d1:10MB:r0" data-peran="kotak" data-q1="721.011000" data-q3="1631.348750"/>
+<line x1="714.27" y1="480.08" x2="737.23" y2="480.08" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="2" data-sel="d1:10MB:r0" data-peran="median" data-nilai="1208.375500"/>
+<circle cx="725.75" cy="371.20" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="2" data-sel="d1:10MB:r0" data-peran="pencilan" data-nomor="21" data-nilai="6487.368000"/>
+<rect x="721.25" y="471.52" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-kode="D6" data-varian="2" data-sel="d1:10MB:r0" data-peran="rerata" data-nilai="1404.867400"/>
+<text x="725.75" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="2">V2</text>
+<line x1="769.92" y1="495.16" x2="769.92" y2="487.88" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10MB:r0" data-peran="whisker-bawah" data-nilai="476.973000"/>
+<line x1="769.92" y1="472.51" x2="769.92" y2="452.98" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10MB:r0" data-peran="whisker-atas" data-nilai="2522.110000"/>
+<line x1="764.17" y1="495.16" x2="775.66" y2="495.16" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10MB:r0" data-peran="ujung-bawah" data-nilai="476.973000"/>
+<line x1="764.17" y1="452.98" x2="775.66" y2="452.98" stroke="#000000" stroke-width="1.0" data-kode="D6" data-varian="3" data-sel="d1:10MB:r0" data-peran="ujung-atas" data-nilai="2522.110000"/>
+<rect x="758.43" y="472.51" width="22.97" height="15.37" fill="#ffffff" stroke="#000000" stroke-width="1.2" data-kode="D6" data-varian="3" data-sel="d1:10MB:r0" data-peran="kotak" data-q1="830.137250" data-q3="1575.258250"/>
+<line x1="758.43" y1="480.32" x2="781.40" y2="480.32" stroke="#000000" stroke-width="2.4" data-kode="D6" data-varian="3" data-sel="d1:10MB:r0" data-peran="median" data-nilai="1196.821500"/>
+<circle cx="769.92" cy="367.12" r="2.6" fill="none" stroke="#000000" stroke-width="1" data-kode="D6" data-varian="3" data-sel="d1:10MB:r0" data-peran="pencilan" data-nomor="7" data-nilai="6685.217000"/>
+<polygon points="769.92,471.38 765.42,479.17 774.42,479.17" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-kode="D6" data-varian="3" data-sel="d1:10MB:r0" data-peran="rerata" data-nilai="1378.244967"/>
+<text x="769.92" y="523.00" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#000000" text-anchor="middle" data-peran="label-x" data-varian="3">V3</text>
+</g>
+<line x1="50.00" y1="561.00" x2="50.00" y2="567.00" stroke="#000000" stroke-width="1.0"/>
+<line x1="50.00" y1="581.00" x2="50.00" y2="587.00" stroke="#000000" stroke-width="1.0"/>
+<line x1="45.00" y1="561.00" x2="55.00" y2="561.00" stroke="#000000" stroke-width="1.0"/>
+<line x1="45.00" y1="587.00" x2="55.00" y2="587.00" stroke="#000000" stroke-width="1.0"/>
+<rect x="40" y="567" width="20" height="14" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<line x1="40.00" y1="575.00" x2="60.00" y2="575.00" stroke="#000000" stroke-width="2.4"/>
+<text x="70.00" y="579.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="start">Kotak: Q1–Q3 (<tspan font-style="italic">inclusive</tspan>); garis tebal: median; <tspan font-style="italic">whisker</tspan>: data terjauh dalam 1,5 × IQR</text>
+<circle cx="50.00" cy="604.00" r="3.45" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="legenda" data-varian="1"/>
+<text x="61.00" y="609.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="start">rata-rata Varian 1</text>
+<rect x="195.50" y="599.50" width="9.00" height="9.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-peran="legenda" data-varian="2"/>
+<text x="211.00" y="609.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="start">rata-rata Varian 2</text>
+<polygon points="350.00,598.80 345.50,606.60 354.50,606.60" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="legenda" data-varian="3"/>
+<text x="361.00" y="609.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="start">rata-rata Varian 3</text>
+<circle cx="500.00" cy="604.00" r="2.6" fill="none" stroke="#000000" stroke-width="1"/>
+<text x="510.00" y="609.00" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#000000" text-anchor="start">titik di luar <tspan font-style="italic">whisker</tspan> (tidak dibuang)</text>
+</svg>

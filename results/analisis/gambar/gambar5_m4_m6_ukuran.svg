@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16cm" height="9cm" viewBox="0 0 800 450" data-gambar="5">
+<rect x="0" y="0" width="800" height="450" fill="#ffffff"/>
+<g data-panel="a" data-jenis="garis" data-x-min="0" data-x-max="10" data-px-min="95.00" data-px-max="378.00" data-y-min="0" data-y-max="600" data-py-min="340.00" data-py-max="40.00" data-skala="1">
+<text x="88.00" y="345.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="95.00" y1="240.00" x2="378.00" y2="240.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="200"/>
+<text x="88.00" y="245.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="200">200</text>
+<line x1="95.00" y1="140.00" x2="378.00" y2="140.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="400"/>
+<text x="88.00" y="145.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="400">400</text>
+<line x1="95.00" y1="40.00" x2="378.00" y2="40.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="600"/>
+<text x="88.00" y="45.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="600">600</text>
+<line x1="95.00" y1="340.00" x2="378.00" y2="340.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="95.00" y1="340.00" x2="95.00" y2="40.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<line x1="95.00" y1="340.00" x2="95.00" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="0"/>
+<text x="95.00" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="0">0</text>
+<line x1="151.60" y1="340.00" x2="151.60" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="2"/>
+<text x="151.60" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="2">2</text>
+<line x1="208.20" y1="340.00" x2="208.20" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="4"/>
+<text x="208.20" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="4">4</text>
+<line x1="264.80" y1="340.00" x2="264.80" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="6"/>
+<text x="264.80" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="6">6</text>
+<line x1="321.40" y1="340.00" x2="321.40" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="8"/>
+<text x="321.40" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="8">8</text>
+<line x1="378.00" y1="340.00" x2="378.00" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="10"/>
+<text x="378.00" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="10">10</text>
+<text x="236.50" y="390.00" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000" text-anchor="middle">Ukuran berkas (MB)</text>
+<text x="24.00" y="190.00" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000" text-anchor="middle" transform="rotate(-90 24.00 190.00)">Latensi menyeluruh, M4 (ms)</text>
+<text x="95.00" y="26.00" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000" text-anchor="start" font-weight="bold">(a) M4</text>
+<polyline points="95.28,303.79 97.76,304.58 123.30,292.43 236.50,244.96 378.00,186.92" fill="none" stroke="#000000" stroke-width="2" stroke-linejoin="round" data-peran="garis" data-kode="M4" data-varian="1"/>
+<polyline points="95.28,304.32 97.76,303.22 123.30,293.24 236.50,248.30 378.00,189.87" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="8 4" stroke-linejoin="round" data-peran="garis" data-kode="M4" data-varian="2"/>
+<polyline points="95.28,223.21 97.76,217.85 123.30,216.47 236.50,176.85 378.00,77.36" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="2 3" stroke-linejoin="round" data-peran="garis" data-kode="M4" data-varian="3"/>
+<polygon points="95.28,216.29 89.28,226.68 101.28,226.68" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="3" data-sel="m4:10KB" data-x="0.009766" data-nilai="233.571133"/>
+<polygon points="97.76,210.92 91.76,221.32 103.76,221.32" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="3" data-sel="m4:100KB" data-x="0.097656" data-nilai="244.294067"/>
+<polygon points="123.30,209.54 117.30,219.93 129.30,219.93" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="3" data-sel="m4:1MB" data-x="1.000000" data-nilai="247.061700"/>
+<polygon points="236.50,169.92 230.50,180.31 242.50,180.31" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="3" data-sel="m4:5MB" data-x="5.000000" data-nilai="326.304467"/>
+<polygon points="378.00,70.43 372.00,80.82 384.00,80.82" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="3" data-sel="m4:10MB" data-x="10.000000" data-nilai="525.289667"/>
+<rect x="89.28" y="298.32" width="12.00" height="12.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-peran="rerata" data-kode="M4" data-varian="2" data-sel="m4:10KB" data-x="0.009766" data-nilai="71.360633"/>
+<rect x="91.76" y="297.22" width="12.00" height="12.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-peran="rerata" data-kode="M4" data-varian="2" data-sel="m4:100KB" data-x="0.097656" data-nilai="73.566000"/>
+<rect x="117.30" y="287.24" width="12.00" height="12.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-peran="rerata" data-kode="M4" data-varian="2" data-sel="m4:1MB" data-x="1.000000" data-nilai="93.515500"/>
+<rect x="230.50" y="242.30" width="12.00" height="12.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-peran="rerata" data-kode="M4" data-varian="2" data-sel="m4:5MB" data-x="5.000000" data-nilai="183.392133"/>
+<rect x="372.00" y="183.87" width="12.00" height="12.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-peran="rerata" data-kode="M4" data-varian="2" data-sel="m4:10MB" data-x="10.000000" data-nilai="300.255533"/>
+<circle cx="95.28" cy="303.79" r="4.6" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="1" data-sel="m4:10KB" data-x="0.009766" data-nilai="72.421533"/>
+<circle cx="97.76" cy="304.58" r="4.6" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="1" data-sel="m4:100KB" data-x="0.097656" data-nilai="70.841867"/>
+<circle cx="123.30" cy="292.43" r="4.6" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="1" data-sel="m4:1MB" data-x="1.000000" data-nilai="95.149333"/>
+<circle cx="236.50" cy="244.96" r="4.6" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="1" data-sel="m4:5MB" data-x="5.000000" data-nilai="190.086533"/>
+<circle cx="378.00" cy="186.92" r="4.6" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M4" data-varian="1" data-sel="m4:10MB" data-x="10.000000" data-nilai="306.164467"/>
+</g>
+<g data-panel="b" data-jenis="garis" data-x-min="0" data-x-max="10" data-px-min="495.00" data-px-max="778.00" data-y-min="0" data-y-max="8" data-py-min="340.00" data-py-max="40.00" data-skala="1">
+<text x="488.00" y="345.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="0">0</text>
+<line x1="495.00" y1="265.00" x2="778.00" y2="265.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="2"/>
+<text x="488.00" y="270.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="2">2</text>
+<line x1="495.00" y1="190.00" x2="778.00" y2="190.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="4"/>
+<text x="488.00" y="195.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="4">4</text>
+<line x1="495.00" y1="115.00" x2="778.00" y2="115.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="6"/>
+<text x="488.00" y="120.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="6">6</text>
+<line x1="495.00" y1="40.00" x2="778.00" y2="40.00" stroke="#d9d9d9" stroke-width="1.0" data-peran="grid" data-nilai="8"/>
+<text x="488.00" y="45.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="end" data-peran="label-y" data-nilai="8">8</text>
+<line x1="495.00" y1="340.00" x2="778.00" y2="340.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-x"/>
+<line x1="495.00" y1="340.00" x2="495.00" y2="40.00" stroke="#737373" stroke-width="1.2" data-peran="sumbu-y"/>
+<line x1="495.00" y1="340.00" x2="495.00" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="0"/>
+<text x="495.00" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="0">0</text>
+<line x1="551.60" y1="340.00" x2="551.60" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="2"/>
+<text x="551.60" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="2">2</text>
+<line x1="608.20" y1="340.00" x2="608.20" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="4"/>
+<text x="608.20" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="4">4</text>
+<line x1="664.80" y1="340.00" x2="664.80" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="6"/>
+<text x="664.80" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="6">6</text>
+<line x1="721.40" y1="340.00" x2="721.40" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="8"/>
+<text x="721.40" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="8">8</text>
+<line x1="778.00" y1="340.00" x2="778.00" y2="345.00" stroke="#737373" stroke-width="1.2" data-peran="tick-x" data-nilai="10"/>
+<text x="778.00" y="362.00" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="middle" data-peran="label-x" data-nilai="10">10</text>
+<text x="636.50" y="390.00" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000" text-anchor="middle">Ukuran berkas (MB)</text>
+<text x="424.00" y="190.00" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000" text-anchor="middle" transform="rotate(-90 424.00 190.00)">Transformasi oleh <tspan font-style="italic">proxy</tspan>, M6 (ms)</text>
+<text x="495.00" y="26.00" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#000000" text-anchor="start" font-weight="bold">(b) M6, Varian 3</text>
+<polyline points="495.28,89.00 497.76,77.60 523.30,87.14 636.50,97.83 778.00,93.88" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="2 3" stroke-linejoin="round" data-peran="garis" data-kode="M6" data-varian="3"/>
+<polygon points="495.28,82.07 489.28,92.47 501.28,92.47" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M6" data-varian="3" data-sel="m4:10KB" data-x="0.009766" data-nilai="6.693267"/>
+<polygon points="497.76,70.67 491.76,81.06 503.76,81.06" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M6" data-varian="3" data-sel="m4:100KB" data-x="0.097656" data-nilai="6.997433"/>
+<polygon points="523.30,80.22 517.30,90.61 529.30,90.61" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M6" data-varian="3" data-sel="m4:1MB" data-x="1.000000" data-nilai="6.742833"/>
+<polygon points="636.50,90.90 630.50,101.30 642.50,101.30" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M6" data-varian="3" data-sel="m4:5MB" data-x="5.000000" data-nilai="6.457833"/>
+<polygon points="778.00,86.95 772.00,97.34 784.00,97.34" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="rerata" data-kode="M6" data-varian="3" data-sel="m4:10MB" data-x="10.000000" data-nilai="6.563333"/>
+</g>
+<line x1="182.00" y1="428.00" x2="228.00" y2="428.00" stroke="#000000" stroke-width="2.0" data-peran="legenda" data-varian="1"/>
+<circle cx="205.00" cy="428.00" r="4.6" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="legenda" data-varian="1"/>
+<text x="236.00" y="433.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="start">Varian 1</text>
+<line x1="336.00" y1="428.00" x2="382.00" y2="428.00" stroke="#000000" stroke-width="2.0" stroke-dasharray="8 4" data-peran="legenda" data-varian="2"/>
+<rect x="353.00" y="422.00" width="12.00" height="12.00" fill="#ffffff" stroke="#000000" stroke-width="1.6" data-peran="legenda" data-varian="2"/>
+<text x="390.00" y="433.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="start">Varian 2</text>
+<line x1="490.00" y1="428.00" x2="536.00" y2="428.00" stroke="#000000" stroke-width="2.0" stroke-dasharray="2 3" data-peran="legenda" data-varian="3"/>
+<polygon points="513.00,421.07 507.00,431.46 519.00,431.46" fill="#000000" stroke="#ffffff" stroke-width="1.5" data-peran="legenda" data-varian="3"/>
+<text x="544.00" y="433.25" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#000000" text-anchor="start">Varian 3</text>
+</svg>

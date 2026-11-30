@@ -1,0 +1,7 @@
+varian,kontrak,kode,instruksi_tercakup,instruksi_total,persen_instruksi,cabang_tercakup,cabang_total,persen_cabang,detik_95persen_instruksi,durasi_analisis_s,temuan
+1,VarianStatis,terpasang,2666,3801,70.139437,147,164,89.634146,169.845742,1803.887131,0
+1,VarianStatis,pembuatan,20,3822,0.523286,2,2,100.000000,1.027740,1803.887131,0
+2,VarianRotasiKunci,terpasang,2776,4121,67.362291,153,170,90.000000,189.327146,1803.453302,0
+2,VarianRotasiKunci,pembuatan,20,4142,0.482859,2,2,100.000000,0.923872,1803.453302,0
+3,VarianPRE,terpasang,2266,3439,65.891247,123,138,89.130435,44.430857,1802.960681,0
+3,VarianPRE,pembuatan,20,3460,0.578035,2,2,100.000000,0.717627,1802.960681,0

@@ -1,0 +1,7 @@
+varian,jalan,peran,harness,I1,I2,I3,I4,I5,panggilan,instruksi_unik,codehash_unik,korpus,seed
+1,1,data M7,UjiInvarianVarianStatis,lulus,lulus,lulus,lulus,lulus,100178,8532,3,5,1
+1,2,keterulangan,UjiInvarianVarianStatis,lulus,lulus,lulus,lulus,lulus,100178,8532,3,5,1
+2,1,data M7,UjiInvarianVarianRotasiKunci,lulus,lulus,lulus,lulus,lulus,100147,9587,3,5,1
+2,2,keterulangan,UjiInvarianVarianRotasiKunci,lulus,lulus,lulus,lulus,lulus,100220,9587,3,5,1
+3,1,data M7,UjiInvarianVarianPRE,lulus,lulus,lulus,lulus,lulus,100228,6386,3,4,1
+3,2,keterulangan,UjiInvarianVarianPRE,lulus,lulus,lulus,lulus,lulus,100234,6386,3,5,1

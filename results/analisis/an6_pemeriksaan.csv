@@ -1,0 +1,282 @@
+butir,uraian,harapan,hasil,status
+echidna:V1:j1:properti,tepat I1-I5,I1|I2|I3|I4|I5,I1|I2|I3|I4|I5,sesuai
+echidna:V1:j1:ringkasan,ringkasan lengkap,codehash|instruksi|korpus|panggilan|seed,codehash|instruksi|korpus|panggilan|seed,sesuai
+echidna:V1:j1:harness,harness varian (K29 tambahan versi 52),UjiInvarianVarianStatis,UjiInvarianVarianStatis,sesuai
+echidna:V1:j1:batas,batas panggilan K29,100000,100000,sesuai
+echidna:V1:j1:seed,seed K29,1,1,sesuai
+echidna:V1:j1:worker,4 worker (K29),0|1|2|3,0|1|2|3,sesuai
+echidna:V1:j1:korpus,jumlah berkas korpus = Corpus size,5,5,sesuai
+echidna:V1:j2:properti,tepat I1-I5,I1|I2|I3|I4|I5,I1|I2|I3|I4|I5,sesuai
+echidna:V1:j2:ringkasan,ringkasan lengkap,codehash|instruksi|korpus|panggilan|seed,codehash|instruksi|korpus|panggilan|seed,sesuai
+echidna:V1:j2:harness,harness varian (K29 tambahan versi 52),UjiInvarianVarianStatis,UjiInvarianVarianStatis,sesuai
+echidna:V1:j2:batas,batas panggilan K29,100000,100000,sesuai
+echidna:V1:j2:seed,seed K29,1,1,sesuai
+echidna:V1:j2:worker,4 worker (K29),0|1|2|3,0|1|2|3,sesuai
+echidna:V1:j2:korpus,jumlah berkas korpus = Corpus size,5,5,sesuai
+kolom:results/audit/varian1/audit_varian1_m7.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+m7:V1:baris,18 baris: 9 tingkat asli x 2 status (K19 kedelapan),"('echidna', 'properti_dilanggar', 'mentah')|('echidna', 'properti_dilanggar', 'terkonfirmasi')|('mythril', 'high', 'mentah')|('mythril', 'high', 'terkonfirmasi')|('mythril', 'low', 'mentah')|('mythril', 'low', 'terkonfirmasi')|('mythril', 'medium', 'mentah')|('mythril', 'medium', 'terkonfirmasi')|('slither', 'high', 'mentah')|('slither', 'high', 'terkonfirmasi')|('slither', 'informational', 'mentah')|('slither', 'informational', 'terkonfirmasi')|('slither', 'low', 'mentah')|('slither', 'low', 'terkonfirmasi')|('slither', 'medium', 'mentah')|('slither', 'medium', 'terkonfirmasi')|('slither', 'optimization', 'mentah')|('slither', 'optimization', 'terkonfirmasi')","('echidna', 'properti_dilanggar', 'mentah')|('echidna', 'properti_dilanggar', 'terkonfirmasi')|('mythril', 'high', 'mentah')|('mythril', 'high', 'terkonfirmasi')|('mythril', 'low', 'mentah')|('mythril', 'low', 'terkonfirmasi')|('mythril', 'medium', 'mentah')|('mythril', 'medium', 'terkonfirmasi')|('slither', 'high', 'mentah')|('slither', 'high', 'terkonfirmasi')|('slither', 'informational', 'mentah')|('slither', 'informational', 'terkonfirmasi')|('slither', 'low', 'mentah')|('slither', 'low', 'terkonfirmasi')|('slither', 'medium', 'mentah')|('slither', 'medium', 'terkonfirmasi')|('slither', 'optimization', 'mentah')|('slither', 'optimization', 'terkonfirmasi')",sesuai
+m7:V1:commit:slither,satu commit per perangkat,1,1,sesuai
+m7:V1:commit:mythril,satu commit per perangkat,1,1,sesuai
+m7:V1:commit:echidna,satu commit per perangkat,1,1,sesuai
+slither:V1:jalan,success=true dan error=null,True None,True None,sesuai
+slither:V1:dampak,dampak temuan Slither dikenal,0,0,sesuai
+mythril:V1:tingkat,tingkat temuan Mythril dikenal,0,0,sesuai
+m7:V1:mentah:echidna:properti_dilanggar,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V1:mentah:mythril:high,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V1:mentah:mythril:low,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V1:mentah:mythril:medium,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V1:mentah:slither:high,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V1:mentah:slither:informational,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V1:mentah:slither:low,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V1:mentah:slither:medium,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V1:mentah:slither:optimization,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+kolom:results/audit/varian1/audit_varian1_penelaahan.csv,kepala kolom sesuai,"id,perangkat,detektor_atau_properti,tingkat_asli,skala,lokasi,status_penelaahan,alasan","id,perangkat,detektor_atau_properti,tingkat_asli,skala,lokasi,status_penelaahan,alasan",sesuai
+m7:V1:telaah,baris penelaahan = jumlah temuan mentah,0,0,sesuai
+m7:V1:telaah:slither:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V1:telaah:slither:sedang,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V1:telaah:slither:rendah,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V1:telaah:slither:informasional,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V1:telaah:mythril:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V1:telaah:mythril:sedang,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V1:telaah:mythril:rendah,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V1:telaah:echidna:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+mythril:V1:sumber,laporan memuat kontrak varian,ya,ya,sesuai
+mythril:V1:urut,cuplikan cakupan berurutan menurut waktu,ya,ya,sesuai
+mythril:V1:kode,"dua kode dalam daftar cakupan (pembuatan, terpasang)",2,2,sesuai
+mythril:V1:pembuatan:naik,cakupan instruksi dan cabang tidak pernah turun,ya,ya,sesuai
+mythril:V1:pembuatan:total,jumlah instruksi kode tetap,1,1,sesuai
+mythril:V1:terpasang:naik,cakupan instruksi dan cabang tidak pernah turun,ya,ya,sesuai
+mythril:V1:terpasang:total,jumlah instruksi kode tetap,1,1,sesuai
+echidna:V1:hasil_cakupan_sama,"hasil properti, instruksi unik, dan laporan .txt/.lcov sama antarjalan",ya,ya,sesuai
+kolom:results/skenario/varian1/sepolia/skenario_varian1_sepolia_jalan1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V1:sepolia,"baris Sepolia: M1 dan M8 untuk setiap S1-S2 varian ini, tanpa yang lain",S1a:M1|S1a:M8|S1b:M1|S1b:M8|S2:M1|S2:M8,S1a:M1|S1a:M8|S1b:M1|S1b:M8|S2:M1|S2:M8,sesuai
+kolom:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V1:j1:nomor,nomor_pengulangan = nomor jalan,1,1,sesuai
+log:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan1_log.txt:S4,baris percobaan S4 = jumlah percobaan,6,6,sesuai
+log:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan1_log.txt:S6:kontrak,kontrak yang dipindai,VarianStatis,VarianStatis,sesuai
+kolom:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan2.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V1:j2:nomor,nomor_pengulangan = nomor jalan,2,2,sesuai
+log:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan2_log.txt:S4,baris percobaan S4 = jumlah percobaan,6,6,sesuai
+log:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan2_log.txt:S6:kontrak,kontrak yang dipindai,VarianStatis,VarianStatis,sesuai
+kolom:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan3.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V1:j3:nomor,nomor_pengulangan = nomor jalan,3,3,sesuai
+log:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan3_log.txt:S4,baris percobaan S4 = jumlah percobaan,6,6,sesuai
+log:results/skenario/varian1/hardhat-lokal/skenario_varian1_hardhat-lokal_jalan3_log.txt:S6:kontrak,kontrak yang dipindai,VarianStatis,VarianStatis,sesuai
+skenario:V1:lokal,"baris Hardhat lokal: S1-S2 (M1, M8) dan S3-S5 (M8); tanpa S6","('S1a', 'M1')|('S1a', 'M8')|('S1b', 'M1')|('S1b', 'M8')|('S2', 'M1')|('S2', 'M8')|('S3', 'M8')|('S4', 'M8')|('S5', 'M8')","('S1a', 'M1')|('S1a', 'M8')|('S1b', 'M1')|('S1b', 'M8')|('S2', 'M1')|('S2', 'M8')|('S3', 'M8')|('S4', 'M8')|('S5', 'M8')",sesuai
+skenario:V1:j2=j1,jalan lokal identik dengan jalan 1 di luar waktu dan nomor,ya,ya,sesuai
+log:V1:j2=j1,bukti log jalan lokal sama dengan jalan 1,ya,ya,sesuai
+skenario:V1:j3=j1,jalan lokal identik dengan jalan 1 di luar waktu dan nomor,ya,ya,sesuai
+log:V1:j3=j1,bukti log jalan lokal sama dengan jalan 1,ya,ya,sesuai
+skenario:V1:S1a:M1=M8,M1 sama dengan M8,berhasil,berhasil,sesuai
+skenario:V1:S1a:log,hasil CSV = baris bukti log Sepolia,berhasil,berhasil,sesuai
+skenario:V1:S1a:lokal,pembanding lokal (3 jalan) = hasil Sepolia,berhasil,berhasil,sesuai
+skenario:V1:S1b:M1=M8,M1 sama dengan M8,berhasil,berhasil,sesuai
+skenario:V1:S1b:log,hasil CSV = baris bukti log Sepolia,berhasil,berhasil,sesuai
+skenario:V1:S1b:lokal,pembanding lokal (3 jalan) = hasil Sepolia,berhasil,berhasil,sesuai
+skenario:V1:S2:M1=M8,M1 sama dengan M8,berhasil,berhasil,sesuai
+skenario:V1:S2:log,hasil CSV = baris bukti log Sepolia,berhasil,berhasil,sesuai
+skenario:V1:S2:lokal,pembanding lokal (3 jalan) = hasil Sepolia,berhasil,berhasil,sesuai
+skenario:V1:S3:log,hasil CSV = baris bukti log lokal,berhasil,berhasil,sesuai
+skenario:V1:S4:log,hasil CSV = baris bukti log lokal,gagal,gagal,sesuai
+skenario:V1:S5:log,hasil CSV = baris bukti log lokal,gagal,gagal,sesuai
+skenario:V1:S3:pembanding,pembanding S3 ditolak BukanPenulis (K26 versi 31),BukanPenulis,BukanPenulis,sesuai
+skenario:V1:S4:percobaan,jumlah percobaan S4 (K38 keputusan kedua),6,6,sesuai
+skenario:V1:S5:lapisan,"S5 lapisan protokol (K26), CSV dan log",protokol|protokol,protokol|protokol,sesuai
+skenario:V1:S1a:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V1:S1b:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V1:S2:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V1:S3:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V1:S4:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V1:S5:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V1:S6:harap,hasil sesuai ekspektasi,tidak berlaku,tidak berlaku,sesuai
+echidna:V2:j1:properti,tepat I1-I5,I1|I2|I3|I4|I5,I1|I2|I3|I4|I5,sesuai
+echidna:V2:j1:ringkasan,ringkasan lengkap,codehash|instruksi|korpus|panggilan|seed,codehash|instruksi|korpus|panggilan|seed,sesuai
+echidna:V2:j1:harness,harness varian (K29 tambahan versi 52),UjiInvarianVarianRotasiKunci,UjiInvarianVarianRotasiKunci,sesuai
+echidna:V2:j1:batas,batas panggilan K29,100000,100000,sesuai
+echidna:V2:j1:seed,seed K29,1,1,sesuai
+echidna:V2:j1:worker,4 worker (K29),0|1|2|3,0|1|2|3,sesuai
+echidna:V2:j1:korpus,jumlah berkas korpus = Corpus size,5,5,sesuai
+echidna:V2:j2:properti,tepat I1-I5,I1|I2|I3|I4|I5,I1|I2|I3|I4|I5,sesuai
+echidna:V2:j2:ringkasan,ringkasan lengkap,codehash|instruksi|korpus|panggilan|seed,codehash|instruksi|korpus|panggilan|seed,sesuai
+echidna:V2:j2:harness,harness varian (K29 tambahan versi 52),UjiInvarianVarianRotasiKunci,UjiInvarianVarianRotasiKunci,sesuai
+echidna:V2:j2:batas,batas panggilan K29,100000,100000,sesuai
+echidna:V2:j2:seed,seed K29,1,1,sesuai
+echidna:V2:j2:worker,4 worker (K29),0|1|2|3,0|1|2|3,sesuai
+echidna:V2:j2:korpus,jumlah berkas korpus = Corpus size,5,5,sesuai
+kolom:results/audit/varian2/audit_varian2_m7.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+m7:V2:baris,18 baris: 9 tingkat asli x 2 status (K19 kedelapan),"('echidna', 'properti_dilanggar', 'mentah')|('echidna', 'properti_dilanggar', 'terkonfirmasi')|('mythril', 'high', 'mentah')|('mythril', 'high', 'terkonfirmasi')|('mythril', 'low', 'mentah')|('mythril', 'low', 'terkonfirmasi')|('mythril', 'medium', 'mentah')|('mythril', 'medium', 'terkonfirmasi')|('slither', 'high', 'mentah')|('slither', 'high', 'terkonfirmasi')|('slither', 'informational', 'mentah')|('slither', 'informational', 'terkonfirmasi')|('slither', 'low', 'mentah')|('slither', 'low', 'terkonfirmasi')|('slither', 'medium', 'mentah')|('slither', 'medium', 'terkonfirmasi')|('slither', 'optimization', 'mentah')|('slither', 'optimization', 'terkonfirmasi')","('echidna', 'properti_dilanggar', 'mentah')|('echidna', 'properti_dilanggar', 'terkonfirmasi')|('mythril', 'high', 'mentah')|('mythril', 'high', 'terkonfirmasi')|('mythril', 'low', 'mentah')|('mythril', 'low', 'terkonfirmasi')|('mythril', 'medium', 'mentah')|('mythril', 'medium', 'terkonfirmasi')|('slither', 'high', 'mentah')|('slither', 'high', 'terkonfirmasi')|('slither', 'informational', 'mentah')|('slither', 'informational', 'terkonfirmasi')|('slither', 'low', 'mentah')|('slither', 'low', 'terkonfirmasi')|('slither', 'medium', 'mentah')|('slither', 'medium', 'terkonfirmasi')|('slither', 'optimization', 'mentah')|('slither', 'optimization', 'terkonfirmasi')",sesuai
+m7:V2:commit:slither,satu commit per perangkat,1,1,sesuai
+m7:V2:commit:mythril,satu commit per perangkat,1,1,sesuai
+m7:V2:commit:echidna,satu commit per perangkat,1,1,sesuai
+slither:V2:jalan,success=true dan error=null,True None,True None,sesuai
+slither:V2:dampak,dampak temuan Slither dikenal,0,0,sesuai
+mythril:V2:tingkat,tingkat temuan Mythril dikenal,0,0,sesuai
+m7:V2:mentah:echidna:properti_dilanggar,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V2:mentah:mythril:high,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V2:mentah:mythril:low,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V2:mentah:mythril:medium,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V2:mentah:slither:high,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V2:mentah:slither:informational,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V2:mentah:slither:low,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V2:mentah:slither:medium,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V2:mentah:slither:optimization,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+kolom:results/audit/varian2/audit_varian2_penelaahan.csv,kepala kolom sesuai,"id,perangkat,detektor_atau_properti,tingkat_asli,skala,lokasi,status_penelaahan,alasan","id,perangkat,detektor_atau_properti,tingkat_asli,skala,lokasi,status_penelaahan,alasan",sesuai
+m7:V2:telaah,baris penelaahan = jumlah temuan mentah,0,0,sesuai
+m7:V2:telaah:slither:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V2:telaah:slither:sedang,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V2:telaah:slither:rendah,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V2:telaah:slither:informasional,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V2:telaah:mythril:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V2:telaah:mythril:sedang,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V2:telaah:mythril:rendah,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V2:telaah:echidna:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+mythril:V2:sumber,laporan memuat kontrak varian,ya,ya,sesuai
+mythril:V2:urut,cuplikan cakupan berurutan menurut waktu,ya,ya,sesuai
+mythril:V2:kode,"dua kode dalam daftar cakupan (pembuatan, terpasang)",2,2,sesuai
+mythril:V2:pembuatan:naik,cakupan instruksi dan cabang tidak pernah turun,ya,ya,sesuai
+mythril:V2:pembuatan:total,jumlah instruksi kode tetap,1,1,sesuai
+mythril:V2:terpasang:naik,cakupan instruksi dan cabang tidak pernah turun,ya,ya,sesuai
+mythril:V2:terpasang:total,jumlah instruksi kode tetap,1,1,sesuai
+echidna:V2:hasil_cakupan_sama,"hasil properti, instruksi unik, dan laporan .txt/.lcov sama antarjalan",ya,ya,sesuai
+kolom:results/skenario/varian2/sepolia/skenario_varian2_sepolia_jalan1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V2:sepolia,"baris Sepolia: M1 dan M8 untuk setiap S1-S2 varian ini, tanpa yang lain",S1a:M1|S1a:M8|S1b:M1|S1b:M8|S2:M1|S2:M8,S1a:M1|S1a:M8|S1b:M1|S1b:M8|S2:M1|S2:M8,sesuai
+kolom:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V2:j1:nomor,nomor_pengulangan = nomor jalan,1,1,sesuai
+log:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan1_log.txt:S4,baris percobaan S4 = jumlah percobaan,6,6,sesuai
+log:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan1_log.txt:S6:kontrak,kontrak yang dipindai,VarianRotasiKunci,VarianRotasiKunci,sesuai
+kolom:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan2.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V2:j2:nomor,nomor_pengulangan = nomor jalan,2,2,sesuai
+log:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan2_log.txt:S4,baris percobaan S4 = jumlah percobaan,6,6,sesuai
+log:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan2_log.txt:S6:kontrak,kontrak yang dipindai,VarianRotasiKunci,VarianRotasiKunci,sesuai
+kolom:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan3.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V2:j3:nomor,nomor_pengulangan = nomor jalan,3,3,sesuai
+log:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan3_log.txt:S4,baris percobaan S4 = jumlah percobaan,6,6,sesuai
+log:results/skenario/varian2/hardhat-lokal/skenario_varian2_hardhat-lokal_jalan3_log.txt:S6:kontrak,kontrak yang dipindai,VarianRotasiKunci,VarianRotasiKunci,sesuai
+skenario:V2:lokal,"baris Hardhat lokal: S1-S2 (M1, M8) dan S3-S5 (M8); tanpa S6","('S1a', 'M1')|('S1a', 'M8')|('S1b', 'M1')|('S1b', 'M8')|('S2', 'M1')|('S2', 'M8')|('S3', 'M8')|('S4', 'M8')|('S5', 'M8')","('S1a', 'M1')|('S1a', 'M8')|('S1b', 'M1')|('S1b', 'M8')|('S2', 'M1')|('S2', 'M8')|('S3', 'M8')|('S4', 'M8')|('S5', 'M8')",sesuai
+skenario:V2:j2=j1,jalan lokal identik dengan jalan 1 di luar waktu dan nomor,ya,ya,sesuai
+log:V2:j2=j1,bukti log jalan lokal sama dengan jalan 1,ya,ya,sesuai
+skenario:V2:j3=j1,jalan lokal identik dengan jalan 1 di luar waktu dan nomor,ya,ya,sesuai
+log:V2:j3=j1,bukti log jalan lokal sama dengan jalan 1,ya,ya,sesuai
+skenario:V2:S1a:M1=M8,M1 sama dengan M8,berhasil,berhasil,sesuai
+skenario:V2:S1a:log,hasil CSV = baris bukti log Sepolia,berhasil,berhasil,sesuai
+skenario:V2:S1a:lokal,pembanding lokal (3 jalan) = hasil Sepolia,berhasil,berhasil,sesuai
+skenario:V2:S1b:M1=M8,M1 sama dengan M8,berhasil,berhasil,sesuai
+skenario:V2:S1b:log,hasil CSV = baris bukti log Sepolia,berhasil,berhasil,sesuai
+skenario:V2:S1b:lokal,pembanding lokal (3 jalan) = hasil Sepolia,berhasil,berhasil,sesuai
+skenario:V2:S2:M1=M8,M1 sama dengan M8,gagal,gagal,sesuai
+skenario:V2:S2:log,hasil CSV = baris bukti log Sepolia,gagal,gagal,sesuai
+skenario:V2:S2:lokal,pembanding lokal (3 jalan) = hasil Sepolia,gagal,gagal,sesuai
+skenario:V2:S3:log,hasil CSV = baris bukti log lokal,berhasil,berhasil,sesuai
+skenario:V2:S4:log,hasil CSV = baris bukti log lokal,gagal,gagal,sesuai
+skenario:V2:S5:log,hasil CSV = baris bukti log lokal,gagal,gagal,sesuai
+skenario:V2:S3:pembanding,pembanding S3 ditolak BukanPenulis (K26 versi 31),BukanPenulis,BukanPenulis,sesuai
+skenario:V2:S4:percobaan,jumlah percobaan S4 (K38 keputusan kedua),6,6,sesuai
+skenario:V2:S5:lapisan,"S5 lapisan protokol (K26), CSV dan log",protokol|protokol,protokol|protokol,sesuai
+skenario:V2:S1a:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V2:S1b:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V2:S2:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V2:S3:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V2:S4:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V2:S5:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V2:S6:harap,hasil sesuai ekspektasi,tidak berlaku,tidak berlaku,sesuai
+echidna:V3:j1:properti,tepat I1-I5,I1|I2|I3|I4|I5,I1|I2|I3|I4|I5,sesuai
+echidna:V3:j1:ringkasan,ringkasan lengkap,codehash|instruksi|korpus|panggilan|seed,codehash|instruksi|korpus|panggilan|seed,sesuai
+echidna:V3:j1:harness,harness varian (K29 tambahan versi 52),UjiInvarianVarianPRE,UjiInvarianVarianPRE,sesuai
+echidna:V3:j1:batas,batas panggilan K29,100000,100000,sesuai
+echidna:V3:j1:seed,seed K29,1,1,sesuai
+echidna:V3:j1:worker,4 worker (K29),0|1|2|3,0|1|2|3,sesuai
+echidna:V3:j1:korpus,jumlah berkas korpus = Corpus size,4,4,sesuai
+echidna:V3:j2:properti,tepat I1-I5,I1|I2|I3|I4|I5,I1|I2|I3|I4|I5,sesuai
+echidna:V3:j2:ringkasan,ringkasan lengkap,codehash|instruksi|korpus|panggilan|seed,codehash|instruksi|korpus|panggilan|seed,sesuai
+echidna:V3:j2:harness,harness varian (K29 tambahan versi 52),UjiInvarianVarianPRE,UjiInvarianVarianPRE,sesuai
+echidna:V3:j2:batas,batas panggilan K29,100000,100000,sesuai
+echidna:V3:j2:seed,seed K29,1,1,sesuai
+echidna:V3:j2:worker,4 worker (K29),0|1|2|3,0|1|2|3,sesuai
+echidna:V3:j2:korpus,jumlah berkas korpus = Corpus size,5,5,sesuai
+kolom:results/audit/varian3/audit_varian3_m7.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+m7:V3:baris,18 baris: 9 tingkat asli x 2 status (K19 kedelapan),"('echidna', 'properti_dilanggar', 'mentah')|('echidna', 'properti_dilanggar', 'terkonfirmasi')|('mythril', 'high', 'mentah')|('mythril', 'high', 'terkonfirmasi')|('mythril', 'low', 'mentah')|('mythril', 'low', 'terkonfirmasi')|('mythril', 'medium', 'mentah')|('mythril', 'medium', 'terkonfirmasi')|('slither', 'high', 'mentah')|('slither', 'high', 'terkonfirmasi')|('slither', 'informational', 'mentah')|('slither', 'informational', 'terkonfirmasi')|('slither', 'low', 'mentah')|('slither', 'low', 'terkonfirmasi')|('slither', 'medium', 'mentah')|('slither', 'medium', 'terkonfirmasi')|('slither', 'optimization', 'mentah')|('slither', 'optimization', 'terkonfirmasi')","('echidna', 'properti_dilanggar', 'mentah')|('echidna', 'properti_dilanggar', 'terkonfirmasi')|('mythril', 'high', 'mentah')|('mythril', 'high', 'terkonfirmasi')|('mythril', 'low', 'mentah')|('mythril', 'low', 'terkonfirmasi')|('mythril', 'medium', 'mentah')|('mythril', 'medium', 'terkonfirmasi')|('slither', 'high', 'mentah')|('slither', 'high', 'terkonfirmasi')|('slither', 'informational', 'mentah')|('slither', 'informational', 'terkonfirmasi')|('slither', 'low', 'mentah')|('slither', 'low', 'terkonfirmasi')|('slither', 'medium', 'mentah')|('slither', 'medium', 'terkonfirmasi')|('slither', 'optimization', 'mentah')|('slither', 'optimization', 'terkonfirmasi')",sesuai
+m7:V3:commit:slither,satu commit per perangkat,1,1,sesuai
+m7:V3:commit:mythril,satu commit per perangkat,1,1,sesuai
+m7:V3:commit:echidna,satu commit per perangkat,1,1,sesuai
+slither:V3:jalan,success=true dan error=null,True None,True None,sesuai
+slither:V3:dampak,dampak temuan Slither dikenal,0,0,sesuai
+mythril:V3:tingkat,tingkat temuan Mythril dikenal,0,0,sesuai
+m7:V3:mentah:echidna:properti_dilanggar,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V3:mentah:mythril:high,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V3:mentah:mythril:low,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V3:mentah:mythril:medium,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V3:mentah:slither:high,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V3:mentah:slither:informational,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V3:mentah:slither:low,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V3:mentah:slither:medium,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+m7:V3:mentah:slither:optimization,M7 mentah = jumlah di laporan mentah,0,0,sesuai
+kolom:results/audit/varian3/audit_varian3_penelaahan.csv,kepala kolom sesuai,"id,perangkat,detektor_atau_properti,tingkat_asli,skala,lokasi,status_penelaahan,alasan","id,perangkat,detektor_atau_properti,tingkat_asli,skala,lokasi,status_penelaahan,alasan",sesuai
+m7:V3:telaah,baris penelaahan = jumlah temuan mentah,0,0,sesuai
+m7:V3:telaah:slither:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V3:telaah:slither:sedang,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V3:telaah:slither:rendah,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V3:telaah:slither:informasional,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V3:telaah:mythril:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V3:telaah:mythril:sedang,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V3:telaah:mythril:rendah,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+m7:V3:telaah:echidna:tinggi,terkonfirmasi = baris penelaahan terkonfirmasi,0,0,sesuai
+mythril:V3:sumber,laporan memuat kontrak varian,ya,ya,sesuai
+mythril:V3:urut,cuplikan cakupan berurutan menurut waktu,ya,ya,sesuai
+mythril:V3:kode,"dua kode dalam daftar cakupan (pembuatan, terpasang)",2,2,sesuai
+mythril:V3:pembuatan:naik,cakupan instruksi dan cabang tidak pernah turun,ya,ya,sesuai
+mythril:V3:pembuatan:total,jumlah instruksi kode tetap,1,1,sesuai
+mythril:V3:terpasang:naik,cakupan instruksi dan cabang tidak pernah turun,ya,ya,sesuai
+mythril:V3:terpasang:total,jumlah instruksi kode tetap,1,1,sesuai
+echidna:V3:hasil_cakupan_sama,"hasil properti, instruksi unik, dan laporan .txt/.lcov sama antarjalan",ya,ya,sesuai
+kolom:results/skenario/varian3/sepolia/skenario_varian3_sepolia_jalan1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V3:sepolia,"baris Sepolia: M1 dan M8 untuk setiap S1-S2 varian ini, tanpa yang lain",S1a:M1|S1a:M8|S1b:M1|S1b:M8|S2:M1|S2:M8|S2-sub:M1|S2-sub:M8|S2-proxy:M1|S2-proxy:M8,S1a:M1|S1a:M8|S1b:M1|S1b:M8|S2:M1|S2:M8|S2-sub:M1|S2-sub:M8|S2-proxy:M1|S2-proxy:M8,sesuai
+kolom:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V3:j1:nomor,nomor_pengulangan = nomor jalan,1,1,sesuai
+log:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan1_log.txt:S4,baris percobaan S4 = jumlah percobaan,3,3,sesuai
+log:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan1_log.txt:S6:kontrak,kontrak yang dipindai,VarianPRE,VarianPRE,sesuai
+kolom:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan2.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V3:j2:nomor,nomor_pengulangan = nomor jalan,2,2,sesuai
+log:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan2_log.txt:S4,baris percobaan S4 = jumlah percobaan,3,3,sesuai
+log:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan2_log.txt:S6:kontrak,kontrak yang dipindai,VarianPRE,VarianPRE,sesuai
+kolom:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan3.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+skenario:V3:j3:nomor,nomor_pengulangan = nomor jalan,3,3,sesuai
+log:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan3_log.txt:S4,baris percobaan S4 = jumlah percobaan,3,3,sesuai
+log:results/skenario/varian3/hardhat-lokal/skenario_varian3_hardhat-lokal_jalan3_log.txt:S6:kontrak,kontrak yang dipindai,VarianPRE,VarianPRE,sesuai
+skenario:V3:lokal,"baris Hardhat lokal: S1-S2 (M1, M8) dan S3-S5 (M8); tanpa S6","('S1a', 'M1')|('S1a', 'M8')|('S1b', 'M1')|('S1b', 'M8')|('S2', 'M1')|('S2', 'M8')|('S2-proxy', 'M1')|('S2-proxy', 'M8')|('S2-sub', 'M1')|('S2-sub', 'M8')|('S3', 'M8')|('S4', 'M8')|('S5', 'M8')","('S1a', 'M1')|('S1a', 'M8')|('S1b', 'M1')|('S1b', 'M8')|('S2', 'M1')|('S2', 'M8')|('S2-proxy', 'M1')|('S2-proxy', 'M8')|('S2-sub', 'M1')|('S2-sub', 'M8')|('S3', 'M8')|('S4', 'M8')|('S5', 'M8')",sesuai
+skenario:V3:j2=j1,jalan lokal identik dengan jalan 1 di luar waktu dan nomor,ya,ya,sesuai
+log:V3:j2=j1,bukti log jalan lokal sama dengan jalan 1,ya,ya,sesuai
+skenario:V3:j3=j1,jalan lokal identik dengan jalan 1 di luar waktu dan nomor,ya,ya,sesuai
+log:V3:j3=j1,bukti log jalan lokal sama dengan jalan 1,ya,ya,sesuai
+skenario:V3:S1a:M1=M8,M1 sama dengan M8,berhasil,berhasil,sesuai
+skenario:V3:S1a:log,hasil CSV = baris bukti log Sepolia,berhasil,berhasil,sesuai
+skenario:V3:S1a:lokal,pembanding lokal (3 jalan) = hasil Sepolia,berhasil,berhasil,sesuai
+skenario:V3:S1b:M1=M8,M1 sama dengan M8,berhasil,berhasil,sesuai
+skenario:V3:S1b:log,hasil CSV = baris bukti log Sepolia,berhasil,berhasil,sesuai
+skenario:V3:S1b:lokal,pembanding lokal (3 jalan) = hasil Sepolia,berhasil,berhasil,sesuai
+skenario:V3:S2:M1=M8,M1 sama dengan M8,gagal,gagal,sesuai
+skenario:V3:S2:log,hasil CSV = baris bukti log Sepolia,gagal,gagal,sesuai
+skenario:V3:S2:lokal,pembanding lokal (3 jalan) = hasil Sepolia,gagal,gagal,sesuai
+skenario:V3:S2-sub:M1=M8,M1 sama dengan M8,gagal,gagal,sesuai
+skenario:V3:S2-sub:log,hasil CSV = baris bukti log Sepolia,gagal,gagal,sesuai
+skenario:V3:S2-sub:lokal,pembanding lokal (3 jalan) = hasil Sepolia,gagal,gagal,sesuai
+skenario:V3:S2-proxy:M1=M8,M1 sama dengan M8,gagal,gagal,sesuai
+skenario:V3:S2-proxy:log,hasil CSV = baris bukti log Sepolia,gagal,gagal,sesuai
+skenario:V3:S2-proxy:lokal,pembanding lokal (3 jalan) = hasil Sepolia,gagal,gagal,sesuai
+skenario:V3:S3:log,hasil CSV = baris bukti log lokal,berhasil,berhasil,sesuai
+skenario:V3:S4:log,hasil CSV = baris bukti log lokal,gagal,gagal,sesuai
+skenario:V3:S5:log,hasil CSV = baris bukti log lokal,gagal,gagal,sesuai
+skenario:V3:S3:pembanding,pembanding S3 ditolak BukanPenulis (K26 versi 31),BukanPenulis,BukanPenulis,sesuai
+skenario:V3:S4:percobaan,jumlah percobaan S4 (K38 keputusan kedua),3,3,sesuai
+skenario:V3:S5:lapisan,"S5 lapisan protokol (K26), CSV dan log",protokol|protokol,protokol|protokol,sesuai
+skenario:V3:S1a:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V3:S1b:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V3:S2:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V3:S2-sub:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V3:S2-proxy:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V3:S3:harap,hasil sesuai ekspektasi,berhasil,berhasil,sesuai
+skenario:V3:S4:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V3:S5:harap,hasil sesuai ekspektasi,gagal,gagal,sesuai
+skenario:V3:S6:harap,hasil sesuai ekspektasi,tidak berlaku,tidak berlaku,sesuai
+mythril:V1:m7,temuan Mythril di cakupan = M7 mentah,0,0,sesuai
+mythril:V2:m7,temuan Mythril di cakupan = M7 mentah,0,0,sesuai
+mythril:V3:m7,temuan Mythril di cakupan = M7 mentah,0,0,sesuai

@@ -1,0 +1,22 @@
+varian,butir,satuan,jalan1,jalan2,sama,keterangan
+1,hasil,properti lulus,5/5 lulus,5/5 lulus,ya,
+1,panggilan,panggilan,100178,100178,ya,
+1,instruksi,instruksi,8532,8532,ya,
+1,korpus,berkas,5,5,ya,5 berkas sama nama dan isi
+1,txt,bita,24633,24633,ya,identik bita demi bita
+1,lcov,bita,2411,2411,ya,identik bita demi bita
+1,html,bita,159788,159788,ya,berbeda hanya pada 1 baris jam pembuatan
+2,hasil,properti lulus,5/5 lulus,5/5 lulus,ya,
+2,panggilan,panggilan,100147,100220,tidak,
+2,instruksi,instruksi,9587,9587,ya,
+2,korpus,berkas,5,5,ya,5 berkas sama nama dan isi
+2,txt,bita,61050,61050,ya,identik bita demi bita
+2,lcov,bita,5521,5521,ya,identik bita demi bita
+2,html,bita,341152,341152,ya,berbeda hanya pada 1 baris jam pembuatan
+3,hasil,properti lulus,5/5 lulus,5/5 lulus,ya,
+3,panggilan,panggilan,100228,100234,tidak,
+3,instruksi,instruksi,6386,6386,ya,
+3,korpus,berkas,4,5,tidak,"3 berkas sama nama dan isi; hanya jalan 1: 90399058720865144.txt; hanya jalan 2: 5012485044697160170.txt, 6290984122398232676.txt"
+3,txt,bita,61050,61050,ya,identik bita demi bita
+3,lcov,bita,5484,5484,ya,identik bita demi bita
+3,html,bita,341238,341238,ya,berbeda hanya pada 1 baris jam pembuatan

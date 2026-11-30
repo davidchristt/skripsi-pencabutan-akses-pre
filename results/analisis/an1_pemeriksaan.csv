@@ -1,0 +1,173 @@
+butir,uraian,harapan,hasil,status
+sha256:pengecualian_data.csv,SHA-256 isi (CRLF ke LF) sama dengan nilai tercatat,1030a6266494e3b3e44b1b31516c4c1e7369f28c2d7ba40b65c98ce4c5959dc4,1030a6266494e3b3e44b1b31516c4c1e7369f28c2d7ba40b65c98ce4c5959dc4,sesuai
+sha256:koreksi_koneksi.csv,SHA-256 isi (CRLF ke LF) sama dengan nilai tercatat,a6deb354059c41581d22b821e1eccff6cc120b7ae1b1bc28ad21effac0d9b5e5,a6deb354059c41581d22b821e1eccff6cc120b7ae1b1bc28ad21effac0d9b5e5,sesuai
+kolom:results/pengukuran/pengecualian_data.csv,kepala kolom sesuai,"kelompok,berkas,kode_metrik,sesi,jumlah_berkas_pasien,jumlah_baris,baris_pemanasan,waktu_pertama_utc,waktu_terakhir_utc,status,penyajian,alasan,rujukan","kelompok,berkas,kode_metrik,sesi,jumlah_berkas_pasien,jumlah_baris,baris_pemanasan,waktu_pertama_utc,waktu_terakhir_utc,status,penyajian,alasan,rujukan",sesuai
+kolom:results/pengukuran/koreksi_koneksi.csv,kepala kolom sesuai,"sesi,waktu_mulai_utc,koneksi_tercatat,koneksi_terkoreksi,lokasi,dasar_lokasi,label_tercatat_di,baris_data,dampak,rujukan","sesi,waktu_mulai_utc,koneksi_tercatat,koneksi_terkoreksi,lokasi,dasar_lokasi,label_tercatat_di,baris_data,dampak,rujukan",sesuai
+kolom:results/pengukuran/sepolia/dibuang.csv,kepala kolom sesuai,"waktu,sesi,varian,sel,nomor,sebab,hash,catatan","waktu,sesi,varian,sel,nomor,sebab,hash,catatan",sesuai
+kolom:results/pengukuran/sepolia/varian1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+kolom:results/pengukuran/sepolia/varian2.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+kolom:results/pengukuran/sepolia/varian3.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+kolom:results/pengukuran/sepolia-d7/varian1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+kolom:results/pengukuran/sepolia-d7/varian2.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+kolom:results/pengukuran/sepolia-d7/varian3.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+kolom:results/pengukuran/osaka/varian1.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+kolom:results/pengukuran/osaka/varian2.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+kolom:results/pengukuran/osaka/varian3.csv,kepala kolom sesuai,"waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan","waktu,varian,kode_metrik,nomor_pengulangan,nilai,satuan,alamat_kontrak,jaringan,ukuran_berkas,jumlah_penerima,jumlah_berkas_pasien,catatan",sesuai
+baris:results/pengukuran/sepolia/varian1.csv,jumlah baris data,1687,1687,sesuai
+varian:results/pengukuran/sepolia/varian1.csv,nilai kolom varian,1,1,sesuai
+jaringan:results/pengukuran/sepolia/varian1.csv,nilai kolom jaringan,sepolia,sepolia,sesuai
+satuan:results/pengukuran/sepolia/varian1.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/sepolia/varian1.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/sepolia/varian1.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/sepolia/varian1.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/sepolia/varian1.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/sepolia/varian1.csv,jumlah kelompok (kode x sel) sebelum pengecualian,57,57,sesuai
+baris:results/pengukuran/sepolia/varian2.csv,jumlah baris data,1687,1687,sesuai
+varian:results/pengukuran/sepolia/varian2.csv,nilai kolom varian,2,2,sesuai
+jaringan:results/pengukuran/sepolia/varian2.csv,nilai kolom jaringan,sepolia,sepolia,sesuai
+satuan:results/pengukuran/sepolia/varian2.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/sepolia/varian2.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/sepolia/varian2.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/sepolia/varian2.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/sepolia/varian2.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/sepolia/varian2.csv,jumlah kelompok (kode x sel) sebelum pengecualian,57,57,sesuai
+baris:results/pengukuran/sepolia/varian3.csv,jumlah baris data,1966,1966,sesuai
+varian:results/pengukuran/sepolia/varian3.csv,nilai kolom varian,3,3,sesuai
+jaringan:results/pengukuran/sepolia/varian3.csv,nilai kolom jaringan,sepolia,sepolia,sesuai
+satuan:results/pengukuran/sepolia/varian3.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/sepolia/varian3.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/sepolia/varian3.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/sepolia/varian3.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/sepolia/varian3.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/sepolia/varian3.csv,jumlah kelompok (kode x sel) sebelum pengecualian,66,66,sesuai
+baris:results/pengukuran/sepolia-d7/varian1.csv,jumlah baris data,372,372,sesuai
+varian:results/pengukuran/sepolia-d7/varian1.csv,nilai kolom varian,1,1,sesuai
+jaringan:results/pengukuran/sepolia-d7/varian1.csv,nilai kolom jaringan,sepolia,sepolia,sesuai
+satuan:results/pengukuran/sepolia-d7/varian1.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/sepolia-d7/varian1.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/sepolia-d7/varian1.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/sepolia-d7/varian1.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/sepolia-d7/varian1.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/sepolia-d7/varian1.csv,jumlah kelompok (kode x sel) sebelum pengecualian,12,12,sesuai
+baris:results/pengukuran/sepolia-d7/varian2.csv,jumlah baris data,372,372,sesuai
+varian:results/pengukuran/sepolia-d7/varian2.csv,nilai kolom varian,2,2,sesuai
+jaringan:results/pengukuran/sepolia-d7/varian2.csv,nilai kolom jaringan,sepolia,sepolia,sesuai
+satuan:results/pengukuran/sepolia-d7/varian2.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/sepolia-d7/varian2.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/sepolia-d7/varian2.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/sepolia-d7/varian2.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/sepolia-d7/varian2.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/sepolia-d7/varian2.csv,jumlah kelompok (kode x sel) sebelum pengecualian,12,12,sesuai
+baris:results/pengukuran/sepolia-d7/varian3.csv,jumlah baris data,496,496,sesuai
+varian:results/pengukuran/sepolia-d7/varian3.csv,nilai kolom varian,3,3,sesuai
+jaringan:results/pengukuran/sepolia-d7/varian3.csv,nilai kolom jaringan,sepolia,sepolia,sesuai
+satuan:results/pengukuran/sepolia-d7/varian3.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/sepolia-d7/varian3.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/sepolia-d7/varian3.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/sepolia-d7/varian3.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/sepolia-d7/varian3.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/sepolia-d7/varian3.csv,jumlah kelompok (kode x sel) sebelum pengecualian,16,16,sesuai
+baris:results/pengukuran/osaka/varian1.csv,jumlah baris data,248,248,sesuai
+varian:results/pengukuran/osaka/varian1.csv,nilai kolom varian,1,1,sesuai
+jaringan:results/pengukuran/osaka/varian1.csv,nilai kolom jaringan,hardhat-lokal,hardhat-lokal,sesuai
+satuan:results/pengukuran/osaka/varian1.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/osaka/varian1.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/osaka/varian1.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/osaka/varian1.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/osaka/varian1.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/osaka/varian1.csv,jumlah kelompok (kode x sel) sebelum pengecualian,8,8,sesuai
+baris:results/pengukuran/osaka/varian2.csv,jumlah baris data,248,248,sesuai
+varian:results/pengukuran/osaka/varian2.csv,nilai kolom varian,2,2,sesuai
+jaringan:results/pengukuran/osaka/varian2.csv,nilai kolom jaringan,hardhat-lokal,hardhat-lokal,sesuai
+satuan:results/pengukuran/osaka/varian2.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/osaka/varian2.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/osaka/varian2.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/osaka/varian2.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/osaka/varian2.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/osaka/varian2.csv,jumlah kelompok (kode x sel) sebelum pengecualian,8,8,sesuai
+baris:results/pengukuran/osaka/varian3.csv,jumlah baris data,248,248,sesuai
+varian:results/pengukuran/osaka/varian3.csv,nilai kolom varian,3,3,sesuai
+jaringan:results/pengukuran/osaka/varian3.csv,nilai kolom jaringan,hardhat-lokal,hardhat-lokal,sesuai
+satuan:results/pengukuran/osaka/varian3.csv,baris dengan kode atau satuan di luar K19,0,0,sesuai
+nilai:results/pengukuran/osaka/varian3.csv,baris dengan nilai bukan angka terhingga,0,0,sesuai
+sel_sesi:results/pengukuran/osaka/varian3.csv,baris tanpa kunci sel atau sesi,0,0,sesuai
+pemanasan_nomor0:results/pengukuran/osaka/varian3.csv,baris yang pemanasannya tidak sejalan dengan nomor 0,0,0,sesuai
+jbp_sama_n:results/pengukuran/osaka/varian3.csv,baris sel m2/m3/d7 dengan jumlah_berkas_pasien berbeda dari n,0,0,sesuai
+kelompok_sebelum:results/pengukuran/osaka/varian3.csv,jumlah kelompok (kode x sel) sebelum pengecualian,8,8,sesuai
+pengecualian:jumlah_aturan,baris aturan di pengecualian_data.csv,9,9,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian1.csv:baris,baris terpilih sama dengan jumlah_baris,93,93,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian1.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,3,3,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian1.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-26T19:38:51.824Z|2026-11-26T23:26:25.472Z,2026-11-26T19:38:51.824Z|2026-11-26T23:26:25.472Z,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian2.csv:baris,baris terpilih sama dengan jumlah_baris,93,93,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian2.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,3,3,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian2.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-26T19:39:04.273Z|2026-11-26T23:27:54.751Z,2026-11-26T19:39:04.273Z|2026-11-26T23:27:54.751Z,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian3.csv:baris,baris terpilih sama dengan jumlah_baris,93,93,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian3.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,3,3,sesuai
+pengecualian:D7-lama-sesi4:sepolia/varian3.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-26T19:39:26.221Z|2026-11-26T23:31:16.675Z,2026-11-26T19:39:26.221Z|2026-11-26T23:31:16.675Z,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian1.csv:baris,baris terpilih sama dengan jumlah_baris,31,31,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian1.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,1,1,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian1.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-27T11:27:27.688Z|2026-11-27T11:58:41.712Z,2026-11-27T11:27:27.688Z|2026-11-27T11:58:41.712Z,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian2.csv:baris,baris terpilih sama dengan jumlah_baris,31,31,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian2.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,1,1,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian2.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-27T11:27:42.214Z|2026-11-27T11:59:38.129Z,2026-11-27T11:27:42.214Z|2026-11-27T11:59:38.129Z,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian3.csv:baris,baris terpilih sama dengan jumlah_baris,31,31,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian3.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,1,1,sesuai
+pengecualian:D7-lama-n100-sesi7:sepolia/varian3.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-27T11:28:16.227Z|2026-11-27T12:00:18.409Z,2026-11-27T11:28:16.227Z|2026-11-27T12:00:18.409Z,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian1.csv:baris,baris terpilih sama dengan jumlah_baris,248,248,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian1.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,8,8,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian1.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-29T10:12:27.606Z|2026-11-29T12:00:52.395Z,2026-11-29T10:12:27.606Z|2026-11-29T12:00:52.395Z,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian2.csv:baris,baris terpilih sama dengan jumlah_baris,248,248,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian2.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,8,8,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian2.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-29T10:12:50.026Z|2026-11-29T12:01:01.951Z,2026-11-29T10:12:50.026Z|2026-11-29T12:01:01.951Z,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian3.csv:baris,baris terpilih sama dengan jumlah_baris,372,372,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian3.csv:pemanasan,pemanasan terpilih sama dengan baris_pemanasan,12,12,sesuai
+pengecualian:pemeriksa-sesi8:sepolia-d7/varian3.csv:waktu,waktu pertama dan terakhir baris terpilih,2026-11-29T10:13:20.780Z|2026-11-29T12:01:29.362Z,2026-11-29T10:13:20.780Z|2026-11-29T12:01:29.362Z,sesuai
+baris_sesudah:results/pengukuran/sepolia/varian1.csv,baris data sesudah pengecualian,1563,1563,sesuai
+kelompok_sesudah:results/pengukuran/sepolia/varian1.csv,jumlah kelompok sesudah pengecualian,53,53,sesuai
+kode_sesudah:results/pengukuran/sepolia/varian1.csv,kode yang tersisa sesudah pengecualian,M2 M3 M4 D1 D2 D3 D4 D5 D6,M2 M3 M4 D1 D2 D3 D4 D5 D6,sesuai
+ulangan:results/pengukuran/sepolia/varian1.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+baris_sesudah:results/pengukuran/sepolia/varian2.csv,baris data sesudah pengecualian,1563,1563,sesuai
+kelompok_sesudah:results/pengukuran/sepolia/varian2.csv,jumlah kelompok sesudah pengecualian,53,53,sesuai
+kode_sesudah:results/pengukuran/sepolia/varian2.csv,kode yang tersisa sesudah pengecualian,M2 M3 M4 D1 D2 D3 D4 D5 D6,M2 M3 M4 D1 D2 D3 D4 D5 D6,sesuai
+ulangan:results/pengukuran/sepolia/varian2.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+baris_sesudah:results/pengukuran/sepolia/varian3.csv,baris data sesudah pengecualian,1842,1842,sesuai
+kelompok_sesudah:results/pengukuran/sepolia/varian3.csv,jumlah kelompok sesudah pengecualian,62,62,sesuai
+kode_sesudah:results/pengukuran/sepolia/varian3.csv,kode yang tersisa sesudah pengecualian,M2 M3 M4 M5 M6 D1 D2 D3 D4 D5 D6,M2 M3 M4 M5 M6 D1 D2 D3 D4 D5 D6,sesuai
+ulangan:results/pengukuran/sepolia/varian3.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+baris_sesudah:results/pengukuran/sepolia-d7/varian1.csv,baris data sesudah pengecualian,124,124,sesuai
+kelompok_sesudah:results/pengukuran/sepolia-d7/varian1.csv,jumlah kelompok sesudah pengecualian,4,4,sesuai
+kode_sesudah:results/pengukuran/sepolia-d7/varian1.csv,kode yang tersisa sesudah pengecualian,D7,D7,sesuai
+ulangan:results/pengukuran/sepolia-d7/varian1.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+baris_sesudah:results/pengukuran/sepolia-d7/varian2.csv,baris data sesudah pengecualian,124,124,sesuai
+kelompok_sesudah:results/pengukuran/sepolia-d7/varian2.csv,jumlah kelompok sesudah pengecualian,4,4,sesuai
+kode_sesudah:results/pengukuran/sepolia-d7/varian2.csv,kode yang tersisa sesudah pengecualian,D7,D7,sesuai
+ulangan:results/pengukuran/sepolia-d7/varian2.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+baris_sesudah:results/pengukuran/sepolia-d7/varian3.csv,baris data sesudah pengecualian,124,124,sesuai
+kelompok_sesudah:results/pengukuran/sepolia-d7/varian3.csv,jumlah kelompok sesudah pengecualian,4,4,sesuai
+kode_sesudah:results/pengukuran/sepolia-d7/varian3.csv,kode yang tersisa sesudah pengecualian,D7,D7,sesuai
+ulangan:results/pengukuran/sepolia-d7/varian3.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+baris_sesudah:results/pengukuran/osaka/varian1.csv,baris data sesudah pengecualian,248,248,sesuai
+kelompok_sesudah:results/pengukuran/osaka/varian1.csv,jumlah kelompok sesudah pengecualian,8,8,sesuai
+kode_sesudah:results/pengukuran/osaka/varian1.csv,kode yang tersisa sesudah pengecualian,M2 M3,M2 M3,sesuai
+ulangan:results/pengukuran/osaka/varian1.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+baris_sesudah:results/pengukuran/osaka/varian2.csv,baris data sesudah pengecualian,248,248,sesuai
+kelompok_sesudah:results/pengukuran/osaka/varian2.csv,jumlah kelompok sesudah pengecualian,8,8,sesuai
+kode_sesudah:results/pengukuran/osaka/varian2.csv,kode yang tersisa sesudah pengecualian,M2 M3,M2 M3,sesuai
+ulangan:results/pengukuran/osaka/varian2.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+baris_sesudah:results/pengukuran/osaka/varian3.csv,baris data sesudah pengecualian,248,248,sesuai
+kelompok_sesudah:results/pengukuran/osaka/varian3.csv,jumlah kelompok sesudah pengecualian,8,8,sesuai
+kode_sesudah:results/pengukuran/osaka/varian3.csv,kode yang tersisa sesudah pengecualian,M2 M3,M2 M3,sesuai
+ulangan:results/pengukuran/osaka/varian3.csv,kelompok tanpa 1 pemanasan dan 30 ulangan utuh (D2: 10),0,0,sesuai
+d7_resmi:sumber,sumber baris D7 resmi,sepolia-d7,sepolia-d7,sesuai
+d7_resmi:baris,baris D7 resmi (3 varian x 4 sel x 31),372,372,sesuai
+sesi8:bukan_d7_resmi,baris resmi sesi 8 dengan kode selain D7,0,0,sesuai
+koreksi:sesi,sesi di koreksi_koneksi.csv,1|5|6,1|5|6,sesuai
+koreksi:sesi1:baris_data,baris data Sepolia pada sesi itu,0,0,sesuai
+koreksi:sesi1:koneksi,label koneksi yang tercatat pada baris itu,-,-,sesuai
+koreksi:sesi5:baris_data,baris data Sepolia pada sesi itu,0,0,sesuai
+koreksi:sesi5:koneksi,label koneksi yang tercatat pada baris itu,-,-,sesuai
+koreksi:sesi6:baris_data,baris data Sepolia pada sesi itu,12,12,sesuai
+koreksi:sesi6:koneksi,label koneksi yang tercatat pada baris itu,utama,utama,sesuai
+dibuang:baris,baris di dibuang.csv,1,1,sesuai
+dibuang:1:hash,hash transaksi yang dibuang ada di data,tidak,tidak,sesuai
+dibuang:1:pengganti,ulangan pengganti D1 resmi pada sel dan nomor yang sama,1,1,sesuai

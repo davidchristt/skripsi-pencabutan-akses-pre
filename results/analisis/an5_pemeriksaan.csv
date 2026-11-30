@@ -1,0 +1,16 @@
+butir,uraian,harapan,hasil,status
+koreksi:sesi1,label koneksi di log sama dengan koneksi_tercatat,utama,utama,sesuai
+koreksi:sesi5,label koneksi di log sama dengan koneksi_tercatat,utama,utama,sesuai
+koreksi:sesi6,label koneksi di log sama dengan koneksi_tercatat,utama,utama,sesuai
+sesi:rtt_ada,sesi yang mencatat RTT awal,1|2|3|4|6|7|8,1|2|3|4|6|7|8,sesuai
+sesi:baris_resmi,jumlah baris resmi (termasuk pemanasan) di seluruh sesi,5340,5340,sesuai
+sesi:latensi_lintas_sesi,"kode latensi resmi yang diukur di lebih dari satu sesi (hanya M5, K41 T4)",M5,M5,sesuai
+m5:sesi4,ulangan M5 sesi 4 (resmi),90,90,sesuai
+m5:sesi7,ulangan M5 sesi 7 (resmi),30,30,sesuai
+m5:sesi8,ulangan M5 sesi 8 (pemeriksa-sesi8),120,120,sesuai
+d7n100:sesi7:V1,ulangan D7 n = 100,30,30,sesuai
+d7n100:sesi7:V2,ulangan D7 n = 100,30,30,sesuai
+d7n100:sesi7:V3,ulangan D7 n = 100,30,30,sesuai
+d7n100:sesi8:V1,ulangan D7 n = 100,30,30,sesuai
+d7n100:sesi8:V2,ulangan D7 n = 100,30,30,sesuai
+d7n100:sesi8:V3,ulangan D7 n = 100,30,30,sesuai

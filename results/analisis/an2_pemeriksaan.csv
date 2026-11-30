@@ -1,0 +1,291 @@
+butir,uraian,harapan,hasil,status
+n:V1:M2:m2:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:M2:m2:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:M2:m2:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:M2:m2:n100,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:M3:m3:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:M3:m3:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:M3:m3:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:M3:m3:n100,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D1:d1:r0,jumlah ulangan dalam sel,150,150,sesuai
+n:V1:D1:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D1:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D1:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D2:d2:r0,jumlah ulangan dalam sel,10,10,sesuai
+n:V1:D2:d2:r1,jumlah ulangan dalam sel,10,10,sesuai
+n:V1:D2:d2:r5,jumlah ulangan dalam sel,10,10,sesuai
+n:V1:D2:d2:r10,jumlah ulangan dalam sel,10,10,sesuai
+n:V1:D3:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D3:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D3:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D3:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D3:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D3:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D3:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D3:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D4:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D4:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D4:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D4:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D4:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D4:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D4:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D4:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D5:m2:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D5:m2:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D5:m2:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V1:D5:m2:n100,jumlah ulangan dalam sel,30,30,sesuai
+sel_gas:V1,"jumlah sel gas (M2 4, M3 4, D1 4 atau 8, D2 4)",16,16,sesuai
+sel_hitung:V1,"jumlah sel bita dan operasi (D3 8, D4 8, D5 4)",20,20,sesuai
+n:V2:M2:m2:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:M2:m2:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:M2:m2:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:M2:m2:n100,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:M3:m3:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:M3:m3:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:M3:m3:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:M3:m3:n100,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D1:d1:r0,jumlah ulangan dalam sel,150,150,sesuai
+n:V2:D1:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D1:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D1:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D2:d2:r0,jumlah ulangan dalam sel,10,10,sesuai
+n:V2:D2:d2:r1,jumlah ulangan dalam sel,10,10,sesuai
+n:V2:D2:d2:r5,jumlah ulangan dalam sel,10,10,sesuai
+n:V2:D2:d2:r10,jumlah ulangan dalam sel,10,10,sesuai
+n:V2:D3:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D3:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D3:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D3:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D3:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D3:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D3:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D3:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D4:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D4:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D4:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D4:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D4:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D4:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D4:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D4:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D5:m2:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D5:m2:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D5:m2:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V2:D5:m2:n100,jumlah ulangan dalam sel,30,30,sesuai
+sel_gas:V2,"jumlah sel gas (M2 4, M3 4, D1 4 atau 8, D2 4)",16,16,sesuai
+sel_hitung:V2,"jumlah sel bita dan operasi (D3 8, D4 8, D5 4)",20,20,sesuai
+n:V3:M2:m2:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:M2:m2:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:M2:m2:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:M2:m2:n100,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:M3:m3:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:M3:m3:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:M3:m3:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:M3:m3:n100,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D1:d1:r0,jumlah ulangan dalam sel,150,150,sesuai
+n:V3:D1:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D1:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D1:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D2:d2:r0,jumlah ulangan dalam sel,10,10,sesuai
+n:V3:D2:d2:r1,jumlah ulangan dalam sel,10,10,sesuai
+n:V3:D2:d2:r5,jumlah ulangan dalam sel,10,10,sesuai
+n:V3:D2:d2:r10,jumlah ulangan dalam sel,10,10,sesuai
+n:V3:D3:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D3:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D3:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D3:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D3:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D3:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D3:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D3:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D4:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D4:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D4:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D4:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D4:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D4:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D4:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D4:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D5:m2:n1,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D5:m2:n10,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D5:m2:n50,jumlah ulangan dalam sel,30,30,sesuai
+n:V3:D5:m2:n100,jumlah ulangan dalam sel,30,30,sesuai
+sel_gas:V3,"jumlah sel gas (M2 4, M3 4, D1 4 atau 8, D2 4)",16,16,sesuai
+sel_hitung:V3,"jumlah sel bita dan operasi (D3 8, D4 8, D5 4)",20,20,sesuai
+n:V1:M4:m4:10KB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:M4:m4:10KB,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V1:M4:m4:10KB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:M4:m4:100KB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:M4:m4:100KB,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V1:M4:m4:100KB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:M4:m4:1MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:M4:m4:1MB,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V1:M4:m4:1MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:M4:m4:5MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:M4:m4:5MB,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V1:M4:m4:5MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:M4:m4:10MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:M4:m4:10MB,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V1:M4:m4:10MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D6:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D6:d1:10KB:r0,jumlah pencilan sama dengan daftar bernomor,4,4,sesuai
+p3_positif:V1:D6:d1:10KB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D6:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D6:d1:10KB:r1,jumlah pencilan sama dengan daftar bernomor,5,5,sesuai
+p3_positif:V1:D6:d1:10KB:r1:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D6:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D6:d1:10KB:r5,jumlah pencilan sama dengan daftar bernomor,5,5,sesuai
+p3_positif:V1:D6:d1:10KB:r5:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D6:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D6:d1:10KB:r10,jumlah pencilan sama dengan daftar bernomor,4,4,sesuai
+p3_positif:V1:D6:d1:10KB:r10:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D6:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D6:d1:100KB:r0,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V1:D6:d1:100KB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D6:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D6:d1:1MB:r0,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V1:D6:d1:1MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D6:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D6:d1:5MB:r0,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V1:D6:d1:5MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D6:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D6:d1:10MB:r0,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+p3_positif:V1:D6:d1:10MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D7:d7:n1,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D7:d7:n1,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+p3_positif:V1:D7:d7:n1:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D7:d7:n10,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D7:d7:n10,jumlah pencilan sama dengan daftar bernomor,4,4,sesuai
+p3_positif:V1:D7:d7:n10:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D7:d7:n50,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D7:d7:n50,jumlah pencilan sama dengan daftar bernomor,5,5,sesuai
+p3_positif:V1:D7:d7:n50:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V1:D7:d7:n100,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V1:D7:d7:n100,jumlah pencilan sama dengan daftar bernomor,4,4,sesuai
+p3_positif:V1:D7:d7:n100:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+sel_latensi:V1,jumlah sel latensi,17,17,sesuai
+n:V2:M4:m4:10KB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:M4:m4:10KB,jumlah pencilan sama dengan daftar bernomor,4,4,sesuai
+p3_positif:V2:M4:m4:10KB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:M4:m4:100KB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:M4:m4:100KB,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V2:M4:m4:100KB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:M4:m4:1MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:M4:m4:1MB,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V2:M4:m4:1MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:M4:m4:5MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:M4:m4:5MB,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V2:M4:m4:5MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:M4:m4:10MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:M4:m4:10MB,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V2:M4:m4:10MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D6:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D6:d1:10KB:r0,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V2:D6:d1:10KB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D6:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D6:d1:10KB:r1,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V2:D6:d1:10KB:r1:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D6:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D6:d1:10KB:r5,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V2:D6:d1:10KB:r5:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D6:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D6:d1:10KB:r10,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V2:D6:d1:10KB:r10:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D6:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D6:d1:100KB:r0,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V2:D6:d1:100KB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D6:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D6:d1:1MB:r0,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V2:D6:d1:1MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D6:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D6:d1:5MB:r0,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V2:D6:d1:5MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D6:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D6:d1:10MB:r0,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V2:D6:d1:10MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D7:d7:n1,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D7:d7:n1,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V2:D7:d7:n1:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D7:d7:n10,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D7:d7:n10,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V2:D7:d7:n10:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+p3_positif:V2:D7:d7:n10:total_tanpa_429,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D7:d7:n50,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D7:d7:n50,jumlah pencilan sama dengan daftar bernomor,4,4,sesuai
+p3_positif:V2:D7:d7:n50:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V2:D7:d7:n100,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V2:D7:d7:n100,jumlah pencilan sama dengan daftar bernomor,5,5,sesuai
+p3_positif:V2:D7:d7:n100:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+sel_latensi:V2,jumlah sel latensi,17,17,sesuai
+n:V3:M4:m4:10KB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M4:m4:10KB,jumlah pencilan sama dengan daftar bernomor,4,4,sesuai
+p3_positif:V3:M4:m4:10KB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:M4:m4:100KB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M4:m4:100KB,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V3:M4:m4:100KB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:M4:m4:1MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M4:m4:1MB,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V3:M4:m4:1MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:M4:m4:5MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M4:m4:5MB,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+p3_positif:V3:M4:m4:5MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:M4:m4:10MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M4:m4:10MB,jumlah pencilan sama dengan daftar bernomor,6,6,sesuai
+p3_positif:V3:M4:m4:10MB:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:M5:m2:n1,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M5:m2:n1,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+n:V3:M5:m2:n10,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M5:m2:n10,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+n:V3:M5:m2:n50,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M5:m2:n50,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+n:V3:M5:m2:n100,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M5:m2:n100,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+n:V3:M6:m4:10KB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M6:m4:10KB,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+n:V3:M6:m4:100KB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M6:m4:100KB,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+n:V3:M6:m4:1MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M6:m4:1MB,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+n:V3:M6:m4:5MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M6:m4:5MB,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+n:V3:M6:m4:10MB,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:M6:m4:10MB,jumlah pencilan sama dengan daftar bernomor,0,0,sesuai
+n:V3:D6:d1:10KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D6:d1:10KB:r0,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V3:D6:d1:10KB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D6:d1:10KB:r1,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D6:d1:10KB:r1,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V3:D6:d1:10KB:r1:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D6:d1:10KB:r5,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D6:d1:10KB:r5,jumlah pencilan sama dengan daftar bernomor,5,5,sesuai
+p3_positif:V3:D6:d1:10KB:r5:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D6:d1:10KB:r10,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D6:d1:10KB:r10,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V3:D6:d1:10KB:r10:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D6:d1:100KB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D6:d1:100KB:r0,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V3:D6:d1:100KB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D6:d1:1MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D6:d1:1MB:r0,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V3:D6:d1:1MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D6:d1:5MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D6:d1:5MB:r0,jumlah pencilan sama dengan daftar bernomor,3,3,sesuai
+p3_positif:V3:D6:d1:5MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D6:d1:10MB:r0,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D6:d1:10MB:r0,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V3:D6:d1:10MB:r0:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D7:d7:n1,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D7:d7:n1,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V3:D7:d7:n1:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D7:d7:n10,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D7:d7:n10,jumlah pencilan sama dengan daftar bernomor,6,6,sesuai
+p3_positif:V3:D7:d7:n10:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D7:d7:n50,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D7:d7:n50,jumlah pencilan sama dengan daftar bernomor,2,2,sesuai
+p3_positif:V3:D7:d7:n50:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+n:V3:D7:d7:n100,jumlah ulangan dalam sel,30,30,sesuai
+pencilan:V3:D7:d7:n100,jumlah pencilan sama dengan daftar bernomor,1,1,sesuai
+p3_positif:V3:D7:d7:n100:total,nilai tanpa rpc_ms yang tidak positif,0,0,sesuai
+sel_latensi:V3,jumlah sel latensi,26,26,sesuai
+rpc_429:baris,baris resmi latensi yang memuat rpc_429,1,1,sesuai

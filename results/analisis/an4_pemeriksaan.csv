@@ -1,0 +1,6 @@
+butir,uraian,harapan,hasil,status
+garis:ukuran,jumlah garis rata-rata pada sumbu ukuran,7,7,sesuai
+garis:n,jumlah garis rata-rata pada sumbu n,13,13,sesuai
+garis:r,jumlah garis rata-rata pada sumbu r,12,12,sesuai
+garis:median,"jumlah garis median (D6, D7, M4, M5, M6)",14,14,sesuai
+garis:sesi_tunggal,"garis yang titiknya melintasi sesi: hanya gas dan hitungan (M2, M3, D5), tidak ada garis latensi",D5:1|D5:2|D5:3|M2:1|M2:2|M2:3|M3:1|M3:2|M3:3,D5:1|D5:2|D5:3|M2:1|M2:2|M2:3|M3:1|M3:2|M3:3,sesuai

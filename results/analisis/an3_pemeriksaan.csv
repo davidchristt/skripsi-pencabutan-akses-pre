@@ -1,0 +1,8 @@
+butir,uraian,harapan,hasil,status
+sel_dibandingkan,"sel yang dibandingkan (gas 16, bita dan operasi 20, latensi 17)",53,53,sesuai
+baris_seluruh_ulangan,baris selisih basis seluruh ulangan (53 sel x 3 pasangan),159,159,sesuai
+baris_tanpa_nol,"baris pelengkap tanpa nol, hanya V2 - V1",7|2-1,7|2-1,sesuai
+baris_tanpa_429,baris pelengkap tanpa 429 (D7 n = 10: V2 - V1 dan V3 - V2),2,2,sesuai
+baris_median,"baris pelengkap median (D6 8, D7 4, M4 5 sel x 3 pasangan)",51,51,sesuai
+baris_median_tanpa_429,baris median tanpa 429 (D7 n = 10: V2 - V1 dan V3 - V2),2,2,sesuai
+m9_baris,"baris M9 (M2 dan M3 x 4 tingkat n x V2, V3; pelengkap tanpa nol M2 V2 - V1)",19,19,sesuai

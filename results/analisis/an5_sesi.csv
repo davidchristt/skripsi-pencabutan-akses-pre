@@ -1,0 +1,9 @@
+sesi,mulai_utc,mulai_wib,isi,koneksi_tercatat,koneksi_terkoreksi,lokasi,rtt_median_ms,rtt_min_ms,rtt_maks_ms,baris_resmi,baris_lain,kedudukan_lain,sel_latensi_resmi,akhir_sesi
+1,2026-11-26T09:00:33.776Z,26/11 16.00,PERIKSA_SAJA,utama,lain,belum di rumah (sebelum peneliti tiba di rumah),27.300000,23.200000,30.400000,0,0,,,periksa saja
+2,2026-11-26T13:02:57.736Z,26/11 20.02,"persiapan Varian 1, Varian 2",utama,utama,,22.100000,21.100000,28.100000,0,0,,,"galat: request timeout (code=TIMEOUT, version=6.17.0)"
+3,2026-11-26T14:50:15.573Z,26/11 21.50,"persiapan Varian 2, Varian 3",utama,utama,,23.400000,20.200000,38.700000,0,0,,,Ctrl+C
+4,2026-11-26T15:26:33.239Z,26/11 22.26,persiapan Varian 3; pengukuran M2 M3 M4 M5 M6 D1 D2 D3 D4 D5 D6 D7,utama,utama,,23.600000,22.400000,29.400000,4634,279,D7-lama-sesi4:279,M4 5 M5 3 M6 5 D6 8,Ctrl+C
+5,2026-11-27T00:40:26.613Z,27/11 07.40,gagal saat mulai (getaddrinfo ENOTFOUND),utama,lain,kantor,,,,0,0,,,tidak tercatat di log
+6,2026-11-27T00:45:36.405Z,27/11 07.45,pengukuran M3,utama,lain,kantor,23.900000,22.400000,27.600000,12,0,,,Ctrl+C
+7,2026-11-27T11:24:27.679Z,27/11 18.24,pengukuran M2 M3 M5 D5 D7,utama,utama,,23.700000,21.800000,28.100000,322,93,D7-lama-n100-sesi7:93,M5 1,rencana selesai
+8,2026-11-29T10:11:59.675Z,29/11 17.11,pengukuran M2 M5 D5 D7,utama,utama,,23.300000,22.500000,28.500000,372,868,pemeriksa-sesi8:868,D7 4,rencana selesai

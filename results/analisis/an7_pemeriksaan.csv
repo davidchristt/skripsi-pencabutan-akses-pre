@@ -1,0 +1,40 @@
+butir,uraian,harapan,hasil,status
+sidik:an2_latensi.csv,isi sama dengan tabel terperiksa (commit 4270d9e / 3a06888),9b36341d58e9ebc79150d1a5d94a7d96e37aa8cf13c1892db6b39be5f644c760,9b36341d58e9ebc79150d1a5d94a7d96e37aa8cf13c1892db6b39be5f644c760,sesuai
+sidik:an3_selisih.csv,isi sama dengan tabel terperiksa (commit 4270d9e / 3a06888),f6c1829cb5c75841bfeeaf9aa6c75618e96405da84f40453a4f9ff8c6ca372aa,f6c1829cb5c75841bfeeaf9aa6c75618e96405da84f40453a4f9ff8c6ca372aa,sesuai
+sidik:an3_m9.csv,isi sama dengan tabel terperiksa (commit 4270d9e / 3a06888),9350cf540818ba4330c773fdfc93961c25ee567f14620d2ca0360fccb61b8796,9350cf540818ba4330c773fdfc93961c25ee567f14620d2ca0360fccb61b8796,sesuai
+sidik:an4_garis.csv,isi sama dengan tabel terperiksa (commit 4270d9e / 3a06888),7e6c821c8272761b43a56edcd3f7d0831572046b82e533533df4715c16007038,7e6c821c8272761b43a56edcd3f7d0831572046b82e533533df4715c16007038,sesuai
+sidik:an6_skenario.csv,isi sama dengan tabel terperiksa (commit 4270d9e / 3a06888),3e0922ad8cf4076dd60b56e58d5396725f7d29631637ff59456a5bef24b1dc76,3e0922ad8cf4076dd60b56e58d5396725f7d29631637ff59456a5bef24b1dc76,sesuai
+sidik:an6_m7.csv,isi sama dengan tabel terperiksa (commit 4270d9e / 3a06888),c08f5a5ea46a2e73c584dd068d3cf9ef809a6d418e1b94b1a610f67b02825b0c,c08f5a5ea46a2e73c584dd068d3cf9ef809a6d418e1b94b1a610f67b02825b0c,sesuai
+m9:M2:m2:n1:V2-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n1:V3-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n10:V2-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n10:V2-V1:tanpa nol,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n10:V3-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n50:V2-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n50:V2-V1:tanpa nol,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n50:V3-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n100:V2-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n100:V2-V1:tanpa nol,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M2:m2:n100:V3-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M3:m3:n1:V2-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M3:m3:n1:V3-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M3:m3:n10:V2-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M3:m3:n10:V3-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M3:m3:n50:V2-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M3:m3:n50:V3-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M3:m3:n100:V2-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+m9:M3:m3:n100:V3-V1:seluruh ulangan,sama dengan an3_m9.csv,ya,ya,sesuai
+an6:sesuai,seluruh baris an6_skenario sesuai ekspektasi,ya,ya,sesuai
+d7:n1,Varian 3 paling lambat pada n = 1 (rata-rata dan median; versi 59),V3|V3,V3|V3,sesuai
+d7:n10+,Varian 3 paling cepat mulai n = 10 (rata-rata dan median; versi 59),V3,V3,sesuai
+jaga:M4 V3-V1 dan V3-V2 positif pada setiap ukuran (rata-rata dan median),M4 V3-V1 dan V3-V2 positif pada setiap ukuran (rata-rata dan median),ya,ya,sesuai
+jaga:D7 V2-V1 positif pada n = 1 dan n = 100 (rata-rata dan median),D7 V2-V1 positif pada n = 1 dan n = 100 (rata-rata dan median),ya,ya,sesuai
+jaga:M2 V3-V2 negatif pada setiap n,M2 V3-V2 negatif pada setiap n,ya,ya,sesuai
+jaga:D1 dan D2 V3-V2 positif pada r = 0,D1 dan D2 V3-V2 positif pada r = 0,ya,ya,sesuai
+"jaga:D1, D2, D6 V3-V2 negatif pada r = 1, 5, 10 (D6 juga median)","D1, D2, D6 V3-V2 negatif pada r = 1, 5, 10 (D6 juga median)",ya,ya,sesuai
+jaga:D2 V3-V1 hampir sama pada r = 0 dan r = 10 (beda < 1%),D2 V3-V1 hampir sama pada r = 0 dan r = 10 (beda < 1%),ya,ya,sesuai
+jaga:D2 V2-V1 naik menurut r (seluruh ulangan dan tanpa nol),D2 V2-V1 naik menurut r (seluruh ulangan dan tanpa nol),ya,ya,sesuai
+"jaga:kemiringan Varian 3 kurang dari 5% kemiringan Varian 2 (D1, D4, D6, M2, D5, D7)","kemiringan Varian 3 kurang dari 5% kemiringan Varian 2 (D1, D4, D6, M2, D5, D7)",ya,ya,sesuai
+jaga:selisih M3 V2-V1 dan V3-V1 serta M2 V2-V1 di bawah 1% pada setiap n; M2 V3-V1 negatif pada setiap n,selisih M3 V2-V1 dan V3-V1 serta M2 V2-V1 di bawah 1% pada setiap n; M2 V3-V1 negatif pada setiap n,ya,ya,sesuai
+"jaga:kemiringan D7 Varian 3 kurang dari 0,1 ms per berkas (rata-rata dan median)","kemiringan D7 Varian 3 kurang dari 0,1 ms per berkas (rata-rata dan median)",ya,ya,sesuai
+jaga:rincian S2-sub memuat gagal verifikasi cfrag dan S2-proxy memuat ditolak proxy,rincian S2-sub memuat gagal verifikasi cfrag dan S2-proxy memuat ditolak proxy,ya,ya,sesuai

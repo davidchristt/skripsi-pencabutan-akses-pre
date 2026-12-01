@@ -1,0 +1,4 @@
+pasangan,tataran,berubah,tetap,khusus_varian_kedua,m7_terkonfirmasi
+V2-V1,pertama,S2: berhasil → gagal,"berhasil: S1a, S1b, S3; gagal: S4, S5; tidak berlaku: S6",,0 → 0
+V3-V1,pertama,S2: berhasil → gagal,"berhasil: S1a, S1b, S3; gagal: S4, S5; tidak berlaku: S6",S2-sub gagal; S2-proxy gagal,0 → 0
+V3-V2,kedua,tidak ada,"berhasil: S1a, S1b, S3; gagal: S2, S4, S5; tidak berlaku: S6",S2-sub gagal; S2-proxy gagal,0 → 0

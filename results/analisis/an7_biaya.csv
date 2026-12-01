@@ -1,0 +1,102 @@
+kode_metrik,arti,satuan,sel,titik,pasangan,basis,rerata_a,rerata_b,selisih,persen
+M2,pemberian izin; dasar M9,gas,m2:n1,n = 1,V2-V1,seluruh ulangan,798521.400000,799377.200000,855.800000,0.107173
+M2,pemberian izin; dasar M9,gas,m2:n1,n = 1,V3-V1,seluruh ulangan,798521.400000,130750.200000,-667771.200000,-83.625962
+M2,pemberian izin; dasar M9,gas,m2:n1,n = 1,V3-V2,seluruh ulangan,799377.200000,130750.200000,-668627.000000,-83.643491
+M2,pemberian izin; dasar M9,gas,m2:n10,n = 10,V2-V1,seluruh ulangan,6790859.533333,6797571.466667,6711.933333,0.098838
+M2,pemberian izin; dasar M9,gas,m2:n10,n = 10,V2-V1,tanpa nol,6798055.137931,6801169.241379,3114.103448,0.045809
+M2,pemberian izin; dasar M9,gas,m2:n10,n = 10,V3-V1,seluruh ulangan,6790859.533333,130750.200000,-6660109.333333,-98.074615
+M2,pemberian izin; dasar M9,gas,m2:n10,n = 10,V3-V2,seluruh ulangan,6797571.466667,130750.200000,-6666821.266667,-98.076516
+M2,pemberian izin; dasar M9,gas,m2:n50,n = 50,V2-V1,seluruh ulangan,33455378.733333,33454165.200000,-1213.533333,-0.003627
+M2,pemberian izin; dasar M9,gas,m2:n50,n = 50,V2-V1,tanpa nol,33462571.857143,33475748.153846,13176.296703,0.039376
+M2,pemberian izin; dasar M9,gas,m2:n50,n = 50,V3-V1,seluruh ulangan,33455378.733333,130750.200000,-33324628.533333,-99.609180
+M2,pemberian izin; dasar M9,gas,m2:n50,n = 50,V3-V2,seluruh ulangan,33454165.200000,130750.200000,-33323415.000000,-99.609166
+M2,pemberian izin; dasar M9,gas,m2:n100,n = 100,V2-V1,seluruh ulangan,66735675.666667,66783055.066667,47379.400000,0.070996
+M2,pemberian izin; dasar M9,gas,m2:n100,n = 100,V2-V1,tanpa nol,66793200.176471,66819042.260870,25842.084399,0.038690
+M2,pemberian izin; dasar M9,gas,m2:n100,n = 100,V3-V1,seluruh ulangan,66735675.666667,130750.200000,-66604925.466667,-99.804078
+M2,pemberian izin; dasar M9,gas,m2:n100,n = 100,V3-V2,seluruh ulangan,66783055.066667,130750.200000,-66652304.866667,-99.804217
+M3,pencabutan; dasar M9,gas,m3:n1,n = 1,V2-V1,seluruh ulangan,29971.200000,29993.200000,22.000000,0.073404
+M3,pencabutan; dasar M9,gas,m3:n1,n = 1,V3-V1,seluruh ulangan,29971.200000,29993.200000,22.000000,0.073404
+M3,pencabutan; dasar M9,gas,m3:n1,n = 1,V3-V2,seluruh ulangan,29993.200000,29993.200000,0.000000,0.000000
+M3,pencabutan; dasar M9,gas,m3:n10,n = 10,V2-V1,seluruh ulangan,29971.200000,29993.200000,22.000000,0.073404
+M3,pencabutan; dasar M9,gas,m3:n10,n = 10,V3-V1,seluruh ulangan,29971.200000,29993.200000,22.000000,0.073404
+M3,pencabutan; dasar M9,gas,m3:n10,n = 10,V3-V2,seluruh ulangan,29993.200000,29993.200000,0.000000,0.000000
+M3,pencabutan; dasar M9,gas,m3:n50,n = 50,V2-V1,seluruh ulangan,29971.200000,29993.200000,22.000000,0.073404
+M3,pencabutan; dasar M9,gas,m3:n50,n = 50,V3-V1,seluruh ulangan,29971.200000,29993.200000,22.000000,0.073404
+M3,pencabutan; dasar M9,gas,m3:n50,n = 50,V3-V2,seluruh ulangan,29993.200000,29993.200000,0.000000,0.000000
+M3,pencabutan; dasar M9,gas,m3:n100,n = 100,V2-V1,seluruh ulangan,29971.200000,29993.200000,22.000000,0.073404
+M3,pencabutan; dasar M9,gas,m3:n100,n = 100,V3-V1,seluruh ulangan,29971.200000,29993.200000,22.000000,0.073404
+M3,pencabutan; dasar M9,gas,m3:n100,n = 100,V3-V2,seluruh ulangan,29993.200000,29993.200000,0.000000,0.000000
+D1,pendaftaran berkas,gas,d1:r0,r = 0,V2-V1,seluruh ulangan,1594711.080000,1594045.693333,-665.386667,-0.041725
+D1,pendaftaran berkas,gas,d1:r0,r = 0,V2-V1,tanpa nol,1594711.080000,1594765.268456,54.188456,0.003398
+D1,pendaftaran berkas,gas,d1:r0,r = 0,V3-V1,seluruh ulangan,1594711.080000,1704155.000000,109443.920000,6.862931
+D1,pendaftaran berkas,gas,d1:r0,r = 0,V3-V2,seluruh ulangan,1594045.693333,1704155.000000,110109.306667,6.907538
+D1,pendaftaran berkas,gas,d1:10KB:r10,r = 10,V2-V1,seluruh ulangan,8229545.000000,8237516.466667,7971.466667,0.096864
+D1,pendaftaran berkas,gas,d1:10KB:r10,r = 10,V2-V1,tanpa nol,8240339.222222,8241115.137931,775.915709,0.009416
+D1,pendaftaran berkas,gas,d1:10KB:r10,r = 10,V3-V1,seluruh ulangan,8229545.000000,1704154.200000,-6525390.800000,-79.292243
+D1,pendaftaran berkas,gas,d1:10KB:r10,r = 10,V3-V2,seluruh ulangan,8237516.466667,1704154.200000,-6533362.266667,-79.312282
+D2,versi baru,gas,d2:r0,r = 0,V2-V1,seluruh ulangan,586959.600000,1252256.000000,665296.400000,113.346200
+D2,versi baru,gas,d2:r0,r = 0,V3-V1,seluruh ulangan,586959.600000,1361541.200000,774581.600000,131.965062
+D2,versi baru,gas,d2:r0,r = 0,V3-V2,seluruh ulangan,1252256.000000,1361541.200000,109285.200000,8.727065
+D2,versi baru,gas,d2:r10,r = 10,V2-V1,seluruh ulangan,586959.600000,7897212.800000,7310253.200000,1245.444014
+D2,versi baru,gas,d2:r10,r = 10,V3-V1,seluruh ulangan,586959.600000,1361548.400000,774588.800000,131.966289
+D2,versi baru,gas,d2:r10,r = 10,V3-V2,seluruh ulangan,7897212.800000,1361548.400000,-6535664.400000,-82.759127
+D3,bahan kunci di rantai,bita,d1:10KB:r0,r = 0,V2-V1,seluruh ulangan,129.000000,129.000000,0.000000,0.000000
+D3,bahan kunci di rantai,bita,d1:10KB:r0,r = 0,V3-V1,seluruh ulangan,129.000000,170.000000,41.000000,31.782946
+D3,bahan kunci di rantai,bita,d1:10KB:r0,r = 0,V3-V2,seluruh ulangan,129.000000,170.000000,41.000000,31.782946
+D3,bahan kunci di rantai,bita,d1:10KB:r10,r = 10,V2-V1,seluruh ulangan,1419.000000,1419.000000,0.000000,0.000000
+D3,bahan kunci di rantai,bita,d1:10KB:r10,r = 10,V3-V1,seluruh ulangan,1419.000000,170.000000,-1249.000000,-88.019732
+D3,bahan kunci di rantai,bita,d1:10KB:r10,r = 10,V3-V2,seluruh ulangan,1419.000000,170.000000,-1249.000000,-88.019732
+D4,kriptografi saat pendaftaran,operasi,d1:10KB:r0,r = 0,V2-V1,seluruh ulangan,3.000000,3.000000,0.000000,0.000000
+D4,kriptografi saat pendaftaran,operasi,d1:10KB:r0,r = 0,V3-V1,seluruh ulangan,3.000000,3.000000,0.000000,0.000000
+D4,kriptografi saat pendaftaran,operasi,d1:10KB:r0,r = 0,V3-V2,seluruh ulangan,3.000000,3.000000,0.000000,0.000000
+D4,kriptografi saat pendaftaran,operasi,d1:10KB:r10,r = 10,V2-V1,seluruh ulangan,13.000000,13.000000,0.000000,0.000000
+D4,kriptografi saat pendaftaran,operasi,d1:10KB:r10,r = 10,V3-V1,seluruh ulangan,13.000000,3.000000,-10.000000,-76.923077
+D4,kriptografi saat pendaftaran,operasi,d1:10KB:r10,r = 10,V3-V2,seluruh ulangan,13.000000,3.000000,-10.000000,-76.923077
+D5,kriptografi saat pemberian izin,operasi,m2:n1,n = 1,V2-V1,seluruh ulangan,2.000000,2.000000,0.000000,0.000000
+D5,kriptografi saat pemberian izin,operasi,m2:n1,n = 1,V3-V1,seluruh ulangan,2.000000,1.000000,-1.000000,-50.000000
+D5,kriptografi saat pemberian izin,operasi,m2:n1,n = 1,V3-V2,seluruh ulangan,2.000000,1.000000,-1.000000,-50.000000
+D5,kriptografi saat pemberian izin,operasi,m2:n100,n = 100,V2-V1,seluruh ulangan,200.000000,200.000000,0.000000,0.000000
+D5,kriptografi saat pemberian izin,operasi,m2:n100,n = 100,V3-V1,seluruh ulangan,200.000000,1.000000,-199.000000,-99.500000
+D5,kriptografi saat pemberian izin,operasi,m2:n100,n = 100,V3-V2,seluruh ulangan,200.000000,1.000000,-199.000000,-99.500000
+D6,pendaftaran,ms,d1:10KB:r0,"r = 0, 10 KB",V2-V1,seluruh ulangan,152.332100,136.639000,-15.693100,-10.301900
+D6,pendaftaran,ms,d1:10KB:r0,"r = 0, 10 KB",V2-V1,median,107.052000,106.787500,-0.264500,-0.247076
+D6,pendaftaran,ms,d1:10KB:r0,"r = 0, 10 KB",V3-V1,seluruh ulangan,152.332100,133.570500,-18.761600,-12.316249
+D6,pendaftaran,ms,d1:10KB:r0,"r = 0, 10 KB",V3-V1,median,107.052000,107.370500,0.318500,0.297519
+D6,pendaftaran,ms,d1:10KB:r0,"r = 0, 10 KB",V3-V2,seluruh ulangan,136.639000,133.570500,-3.068500,-2.245699
+D6,pendaftaran,ms,d1:10KB:r0,"r = 0, 10 KB",V3-V2,median,106.787500,107.370500,0.583000,0.545944
+D6,pendaftaran,ms,d1:10KB:r10,"r = 10, 10 KB",V2-V1,seluruh ulangan,729.546300,825.851500,96.305200,13.200697
+D6,pendaftaran,ms,d1:10KB:r10,"r = 10, 10 KB",V2-V1,median,684.819500,697.285000,12.465500,1.820261
+D6,pendaftaran,ms,d1:10KB:r10,"r = 10, 10 KB",V3-V1,seluruh ulangan,729.546300,105.214833,-624.331467,-85.578046
+D6,pendaftaran,ms,d1:10KB:r10,"r = 10, 10 KB",V3-V1,median,684.819500,103.332500,-581.487000,-84.910987
+D6,pendaftaran,ms,d1:10KB:r10,"r = 10, 10 KB",V3-V2,seluruh ulangan,825.851500,105.214833,-720.636667,-87.259836
+D6,pendaftaran,ms,d1:10KB:r10,"r = 10, 10 KB",V3-V2,median,697.285000,103.332500,-593.952500,-85.180737
+D6,pendaftaran,ms,d1:10MB:r0,"r = 0, 10 MB",V2-V1,seluruh ulangan,1460.241267,1404.867400,-55.373867,-3.792104
+D6,pendaftaran,ms,d1:10MB:r0,"r = 0, 10 MB",V2-V1,median,1328.237500,1208.375500,-119.862000,-9.024139
+D6,pendaftaran,ms,d1:10MB:r0,"r = 0, 10 MB",V3-V1,seluruh ulangan,1460.241267,1378.244967,-81.996300,-5.615257
+D6,pendaftaran,ms,d1:10MB:r0,"r = 0, 10 MB",V3-V1,median,1328.237500,1196.821500,-131.416000,-9.894014
+D6,pendaftaran,ms,d1:10MB:r0,"r = 0, 10 MB",V3-V2,seluruh ulangan,1404.867400,1378.244967,-26.622433,-1.895014
+D6,pendaftaran,ms,d1:10MB:r0,"r = 0, 10 MB",V3-V2,median,1208.375500,1196.821500,-11.554000,-0.956160
+D7,"pemberian izin, sesi 8",ms,d7:n1,n = 1,V2-V1,seluruh ulangan,123.641367,149.135833,25.494467,20.619690
+D7,"pemberian izin, sesi 8",ms,d7:n1,n = 1,V2-V1,median,121.936500,144.526500,22.590000,18.526036
+D7,"pemberian izin, sesi 8",ms,d7:n1,n = 1,V3-V1,seluruh ulangan,123.641367,206.360667,82.719300,66.902609
+D7,"pemberian izin, sesi 8",ms,d7:n1,n = 1,V3-V1,median,121.936500,204.927500,82.991000,68.060835
+D7,"pemberian izin, sesi 8",ms,d7:n1,n = 1,V3-V2,seluruh ulangan,149.135833,206.360667,57.224833,38.370948
+D7,"pemberian izin, sesi 8",ms,d7:n1,n = 1,V3-V2,median,144.526500,204.927500,60.401000,41.792336
+D7,"pemberian izin, sesi 8",ms,d7:n100,n = 100,V2-V1,seluruh ulangan,4100.015167,6516.874600,2416.859433,58.947573
+D7,"pemberian izin, sesi 8",ms,d7:n100,n = 100,V2-V1,median,3653.968500,6152.851000,2498.882500,68.388178
+D7,"pemberian izin, sesi 8",ms,d7:n100,n = 100,V3-V1,seluruh ulangan,4100.015167,211.562900,-3888.452267,-94.839948
+D7,"pemberian izin, sesi 8",ms,d7:n100,n = 100,V3-V1,median,3653.968500,206.042000,-3447.926500,-94.361145
+D7,"pemberian izin, sesi 8",ms,d7:n100,n = 100,V3-V2,seluruh ulangan,6516.874600,211.562900,-6305.311700,-96.753614
+D7,"pemberian izin, sesi 8",ms,d7:n100,n = 100,V3-V2,median,6152.851000,206.042000,-5946.809000,-96.651276
+M4,menyeluruh,ms,m4:10KB,10 KB,V2-V1,seluruh ulangan,72.421533,71.360633,-1.060900,-1.464896
+M4,menyeluruh,ms,m4:10KB,10 KB,V2-V1,median,67.322000,65.325500,-1.996500,-2.965598
+M4,menyeluruh,ms,m4:10KB,10 KB,V3-V1,seluruh ulangan,72.421533,233.571133,161.149600,222.516139
+M4,menyeluruh,ms,m4:10KB,10 KB,V3-V1,median,67.322000,216.505000,149.183000,221.596209
+M4,menyeluruh,ms,m4:10KB,10 KB,V3-V2,seluruh ulangan,71.360633,233.571133,162.210500,227.310903
+M4,menyeluruh,ms,m4:10KB,10 KB,V3-V2,median,65.325500,216.505000,151.179500,231.424941
+M4,menyeluruh,ms,m4:10MB,10 MB,V2-V1,seluruh ulangan,306.164467,300.255533,-5.908933,-1.929987
+M4,menyeluruh,ms,m4:10MB,10 MB,V2-V1,median,296.859500,298.376000,1.516500,0.510848
+M4,menyeluruh,ms,m4:10MB,10 MB,V3-V1,seluruh ulangan,306.164467,525.289667,219.125200,71.571075
+M4,menyeluruh,ms,m4:10MB,10 MB,V3-V1,median,296.859500,435.981000,139.121500,46.864426
+M4,menyeluruh,ms,m4:10MB,10 MB,V3-V2,seluruh ulangan,300.255533,525.289667,225.034133,74.947539
+M4,menyeluruh,ms,m4:10MB,10 MB,V3-V2,median,298.376000,435.981000,137.605000,46.117985

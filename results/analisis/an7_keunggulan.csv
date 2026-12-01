@@ -1,0 +1,17 @@
+keunggulan,sumbu,kode_metrik,satuan_kemiringan,basis,sesi,kemiringan_v1,kemiringan_v2,kemiringan_v3
+pertama,r,D1,gas per penerima,rerata,4,663483.392000,664347.077333,-0.080000
+pertama,r,D4,operasi per penerima,rerata,4,1.000000,1.000000,0.000000
+pertama,r,D6,ms per penerima,rerata,4,57.721420,68.921250,-2.835567
+pertama,r,D6,ms per penerima,median,4,57.776750,59.049750,-0.403800
+ketiga,n,M2,gas per berkas,rerata,4|7,666031.861279,666501.796633,0.000000
+ketiga,n,D5,operasi per berkas,rerata,4|7,2.000000,2.000000,0.000000
+ketiga,n,D7,ms per berkas,rerata,8,40.165392,64.320594,0.052548
+ketiga,n,D7,ms per berkas,median,8,35.677091,60.690146,0.011258
+ketiga,n,D7,urutan n=1,rerata,8,123.641367,149.135833,206.360667
+ketiga,n,D7,urutan n=1,median,8,121.936500,144.526500,204.927500
+ketiga,n,D7,urutan n=10,rerata,8,478.565467,834.184433,231.097133
+ketiga,n,D7,urutan n=10,median,8,448.664500,705.854000,211.005000
+ketiga,n,D7,urutan n=50,rerata,8,1989.884233,3351.779900,318.246833
+ketiga,n,D7,urutan n=50,median,8,1871.278000,3137.134000,202.814500
+ketiga,n,D7,urutan n=100,rerata,8,4100.015167,6516.874600,211.562900
+ketiga,n,D7,urutan n=100,median,8,3653.968500,6152.851000,206.042000

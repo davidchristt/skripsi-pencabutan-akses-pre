@@ -98,6 +98,20 @@ Keunggulan kedua (penegakan terpusat) bersifat struktural dan tidak diukur denga
 | 100 | rerata | 4.100,0 | 6.516,9 | 211,6 | V3 < V1 < V2 |
 | 100 | median | 3.654,0 | 6.152,9 | 206,0 | V3 < V1 < V2 |
 
+[HASIL] Varian 2 *n* = 10 memuat 1 baris ber-429. Tanpa baris itu rata-rata 804,9 dan median 704,3 ms (*n* = 29), dan urutannya tetap V3 < V1 < V2 (K40 keputusan kelima; AN2).
+
+[HASIL] D7 Varian 3 di sesi 8, total dan tanpa porsi pembacaan klien (P-3; K40 keputusan kelima); rata-rata, median dalam kurung (ms):
+
+| *n* | Total | Tanpa pembacaan klien (P-3) |
+|---|---|---|
+| 1 | 206,4 (204,9) | 182,3 (181,9) |
+| 10 | 231,1 (211,0) | 202,3 (185,6) |
+| 50 | 318,2 (202,8) | 295,2 (181,0) |
+| 100 | 211,6 (206,0) | 188,5 (182,3) |
+
+- [HASIL] Median total 202,8–211,0 ms dan median P-3 181,0–185,6 ms pada keempat tingkat *n*. Rata-rata *n* = 50 jauh di atas mediannya karena nilai terbesar sel itu, 3.567,6 ms (P-3: 3.546,5 ms); tidak ada nilai yang dibuang (K40 keputusan kelima).
+- [FAKTA] K40 tambahan versi 59 menyebut ini biaya tetap jalur PRE (layanan pembantu dan *proxy*) ± 180–200 ms, yang disajikan apa adanya sebagai bagian timbal balik K7.
+
 ## 4. Temuan per tataran
 
 ### Tataran pertama: Varian 2 dan 3 terhadap Varian 1 (sebelum–sesudah)
@@ -106,7 +120,7 @@ Keunggulan kedua (penegakan terpusat) bersifat struktural dan tidak diukur denga
 - [HASIL] Varian 2: M2 (dasar M9) berubah 0,0% sampai +0,1% pada seluruh *n*, dan M3 +22 (+0,1%). D2 naik +665.296 (+113,3%) pada *r* = 0 dan +7.310.253 (+1.245,4%) pada *r* = 10. M4 berubah −3,5% sampai +3,8% dari rata-rata dan −3,0% sampai +4,2% dari median (sesi 4). D7 (sesi 8) +25,5 (+20,6%) pada *n* = 1 dan +2.416,9 (+58,9%) pada *n* = 100.
 - [HASIL] Varian 3: M2 berubah −667.771 (−83,6%) pada *n* = 1 dan −66.604.925 (−99,8%) pada *n* = 100; M3 +22 (+0,1%). D2 naik +774.582 (+132,0%) pada *r* = 0 dan +774.589 (+132,0%) pada *r* = 10. M4 naik +136,2 sampai +219,1 ms dari rata-rata dan +139,1 sampai +157,1 ms dari median pada 10 KB–10 MB (sesi 4); M5 dan M6 di bagian 2. D7 (sesi 8) +82,7 (+66,9%) pada *n* = 1 dan −3.888,5 (−94,8%) pada *n* = 100.
 - [KESIMPULAN] Pada kedua varian, biaya menutup S2 hampir tidak tercermin di M9 (Tabel 3.3: selisih M2 dan M3). Selisih M3 kedua varian dan selisih M2 Varian 2 sangat kecil (bagian 2), sedangkan selisih M2 Varian 3 justru negatif, karena pemberian izin Varian 3 tidak menyimpan bungkusan per berkas (K17 keputusan kelima, alasan keempat). Pada Varian 2 biaya itu muncul di D2 dan tumbuh dengan jumlah penerima aktif, karena setiap versi baru membawa kunci AES baru yang dibungkus untuk setiap penerima (K2, kebijakan kunci per versi). Pada Varian 3 biaya itu berupa kenaikan gas versi baru (D2) yang hampir sama berapa pun jumlah penerimanya, latensi tambahan pada setiap ukuran berkas yang diuji, dan kehadiran *proxy* yang dipercaya sebagian (K6).
-- [KESIMPULAN] Sebanding atau tidaknya bergantung pada pola pemakaian, bukan pada satu angka. Terhadap Varian 1, Varian 2 hampir tidak mengubah M2 dan M4; tambahannya ada pada gas versi baru (D2), yang membesar menurut jumlah penerima aktif, dan pada latensi pemberian izin (D7). Varian 3 menambah latensi menyeluruh (M4) pada setiap ukuran berkas, tetapi gas pendaftaran, versi baru, dan pemberian izinnya hampir tidak bergantung pada jumlah penerima dan berkas (bagian 2 dan 3).
+- [KESIMPULAN] Sebanding atau tidaknya bergantung pada pola pemakaian, bukan pada satu angka. Terhadap Varian 1, Varian 2 hampir tidak mengubah M2 dan M4; tambahannya ada pada gas versi baru (D2), yang membesar menurut jumlah penerima aktif, dan pada latensi pemberian izin (D7). Varian 3 menambah latensi menyeluruh (M4) pada setiap ukuran berkas dan latensi pemberian izin pada *n* = 1 (biaya tetap jalur PRE, bagian 3), tetapi gas pendaftaran, versi baru, dan pemberian izinnya hampir tidak bergantung pada jumlah penerima dan berkas (bagian 2 dan 3).
 
 ### Tataran kedua: Varian 3 terhadap Varian 2
 
@@ -115,7 +129,7 @@ Keunggulan kedua (penegakan terpusat) bersifat struktural dan tidak diukur denga
 - [HASIL] Keunggulan pertama (penulis tidak perlu tahu daftar penerima): kemiringan D1 Varian 2 +664.347 lawan Varian 3 0 gas per penerima; D4 +1 lawan 0 operasi; D6 +68,9 lawan −2,8 ms per penerima (median +59,0 lawan −0,4). Pada *r* = 10, V3 − V2: D1 −6.533.362 (−79,3%), D6 −720,6 (−87,3%). Pada *r* = 0 Varian 3 lebih mahal: D1 +110.109 (+6,9%), D2 +109.285 (+8,7%).
 - [HASIL] Keunggulan ketiga (izin dapat diberikan setelah berkas ditulis): kemiringan M2 Varian 2 +666.502 lawan Varian 3 0 gas per berkas; D5 +2 lawan 0 operasi; D7 +64,32 lawan +0,05 ms per berkas di sesi 8 (median +60,69 lawan +0,01). Di sesi 8 Varian 3 paling lambat pada *n* = 1 dan paling cepat pada *n* = 10, 50, dan 100, baik dari rata-rata maupun median (bagian 3).
 - [HASIL] Biaya Varian 3 terhadap Varian 2: M4 +142,9 sampai +225,0 ms dari rata-rata dan +137,6 sampai +154,2 ms dari median pada 10 KB–10 MB (sesi 4); D7 *n* = 1 +57,2 (+38,4%) (sesi 8).
-- [KESIMPULAN] Keunggulan pertama dan ketiga terukur jelas: biaya Varian 2 tumbuh menurut jumlah penerima dan jumlah berkas, sedangkan kemiringan Varian 3 hampir datar. Harganya biaya tetap Varian 3: latensi menyeluruh M4 lebih tinggi pada setiap ukuran berkas, dan gas D1 serta D2 pada *r* = 0 dan latensi D7 pada *n* = 1 juga lebih tinggi daripada Varian 2. Mulai *r* = 1 (D1, D2, D6) dan *n* = 10 (D7) Varian 3 lebih rendah; untuk M2 Varian 3 sudah lebih rendah sejak *n* = 1.
+- [KESIMPULAN] Keunggulan pertama dan ketiga terukur jelas: biaya Varian 2 tumbuh menurut jumlah penerima dan jumlah berkas, sedangkan kemiringan Varian 3 hampir datar. Harganya biaya tetap Varian 3: latensi menyeluruh M4 lebih tinggi pada setiap ukuran berkas, dan gas D1 serta D2 pada *r* = 0 dan latensi D7 pada *n* = 1 juga lebih tinggi daripada Varian 2; yang terakhir ini karena biaya tetap jalur PRE (bagian 3). Mulai *r* = 1 (D1, D2, D6) dan *n* = 10 (D7) Varian 3 lebih rendah; untuk M2 Varian 3 sudah lebih rendah sejak *n* = 1.
 
 ### Tataran ketiga: bahan yang diperoleh sebelum pencabutan
 

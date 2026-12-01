@@ -174,6 +174,26 @@ def main():
             urut_ok = urut_ok and (urut[-1] == "3" if n == "1" else urut[0] == "3")
     cocok("D7 sesi 8: tabel urutan = an2_latensi; V3 paling lambat pada n = 1, paling cepat mulai n = 10 (versi 59)",
           urut_ok and all(x in baris for x in harap), str([x for x in harap if x not in baris][:1]))
+    # biaya tetap jalur PRE dan baris 429 (K40 tambahan versi 59, butir "Untuk naskah" 1 dan 2)
+    t429, d10 = lat[("2", "D7", "d7:n10", "total_tanpa_429")], lat[("2", "D7", "d7:n10", "total")]
+    urut429 = all(Decimal(lat[("3", "D7", "d7:n10", "total")][st]) < Decimal(lat[("1", "D7", "d7:n10", "total")][st])
+                  < Decimal(t429[st]) for st in ("rerata", "median"))
+    kal = (f"[HASIL] Varian 2 *n* = 10 memuat {d10['baris_429']} baris ber-429. Tanpa baris itu rata-rata "
+           f"{fmt(t429['rerata'], 1).lstrip('+')} dan median {fmt(t429['median'], 1).lstrip('+')} ms (*n* = {t429['n']}), "
+           "dan urutannya tetap V3 < V1 < V2 (K40 keputusan kelima; AN2).")
+    cocok("D7 Varian 2 n = 10: satu baris 429, nilai tanpa baris itu = an2_latensi, urutan tetap",
+          kal in baris and d10["baris_429"] == "1" and urut429)
+    v3 = {(n, vs): lat[("3", "D7", f"d7:n{n}", vs)] for n in ("1", "10", "50", "100") for vs in ("total", "tanpa_rpc")}
+    A = lambda x: fmt(x, 1).lstrip("+")  # noqa: E731
+    harap = [f"| {n} | {A(v3[(n, 'total')]['rerata'])} ({A(v3[(n, 'total')]['median'])}) | "
+             f"{A(v3[(n, 'tanpa_rpc')]['rerata'])} ({A(v3[(n, 'tanpa_rpc')]['median'])}) |" for n in ("1", "10", "50", "100")]
+    med = {vs: [Decimal(v3[(n, vs)]["median"]) for n in ("1", "10", "50", "100")] for vs in ("total", "tanpa_rpc")}
+    kal = (f"- [HASIL] Median total {A(min(med['total']))}–{A(max(med['total']))} ms dan median P-3 "
+           f"{A(min(med['tanpa_rpc']))}–{A(max(med['tanpa_rpc']))} ms pada keempat tingkat *n*. Rata-rata *n* = 50 jauh "
+           f"di atas mediannya karena nilai terbesar sel itu, {A(v3[('50', 'total')]['maks'])} ms (P-3: "
+           f"{A(v3[('50', 'tanpa_rpc')]['maks'])} ms); tidak ada nilai yang dibuang (K40 keputusan kelima).")
+    cocok("biaya tetap jalur PRE: tabel D7 Varian 3 total dan P-3 serta kalimat rentangnya = an2_latensi",
+          all(x in baris for x in harap) and kal in baris, str([x for x in harap + [kal] if x not in baris][:1]))
 
     # 5. temuan
     i0, i1 = md.index("## 4. Temuan per tataran"), md.index("## 5. Keterbatasan")
@@ -202,6 +222,17 @@ def main():
             and all(S("M2", f"m2:n{n}", "V3-V1") < 0 for n in (1, 10, 50, 100)),
         "kemiringan D7 V3 kurang dari 0,1 ms per berkas (rata-rata dan median)":
             all(abs(Decimal(gar[("n", "D7", "3", bs)]["kemiringan"])) < Decimal("0.1") for bs in ("rerata", "median")),
+        "median D7 V3 total dan P-3 hampir tetap pada keempat n (rentang < 10% dari terkecil)":
+            all((max(m) - min(m)) * 10 < min(m) for m in med.values()),
+        "D7 V3 lebih tinggi daripada V1 pada n = 1 (rata-rata dan median)":
+            all(S("D7", "d7:n1", "V3-V1", bs) > 0 for bs in ("seluruh ulangan", "median")),
+        "D7 V3 n = 1 lebih lambat karena bagian P-3: P-3 V3 > V1 dan V2 (rata-rata dan median)":
+            all(Decimal(lat[("3", "D7", "d7:n1", "tanpa_rpc")][st]) > Decimal(lat[(v, "D7", "d7:n1", "tanpa_rpc")][st])
+                for v in "12" for st in ("rerata", "median")),
+        "rata-rata D7 V3 n = 50 terangkat nilai terbesar (tanpa nilai itu dalam 5% dari median; total dan P-3)":
+            all(abs((Decimal(v3[("50", vs)]["rerata"]) * int(v3[("50", vs)]["n"]) - Decimal(v3[("50", vs)]["maks"]))
+                    / (int(v3[("50", vs)]["n"]) - 1) - Decimal(v3[("50", vs)]["median"])) * 20
+                < Decimal(v3[("50", vs)]["median"]) for vs in ("total", "tanpa_rpc")),
         "S2-sub V3 gagal verifikasi cfrag dan S2-proxy V3 ditolak proxy (an6_skenario)":
             any(r["varian"] == "3" and r["skenario"] == "S2-sub" and r["hasil"] == "gagal" and
                 r["rincian"].startswith("gagal verifikasi *cfrag*") for r in sk) and
@@ -217,15 +248,20 @@ def main():
              "Mulai *r* = 1 (D1, D2, D6) dan *n* = 10 (D7) Varian 3 lebih rendah", "sudah lebih rendah sejak *n* = 1",
              "latensi menyeluruh M4 lebih tinggi pada setiap ukuran berkas", "S1a dan S1b berhasil pada ketiga varian",
              "masing-masing karena gagal verifikasi *cfrag* dan ditolak *proxy*",
+             "dan latensi pemberian izin pada *n* = 1 (biaya tetap jalur PRE, bagian 3)",
              "Selisih M3 kedua varian dan selisih M2 Varian 2 sangat kecil (bagian 2), sedangkan selisih M2 Varian 3 "
              "justru negatif", "- [FAKTA] Catatan penafsiran pada Catatan Keputusan bagian 2: bila Varian 2 dan "
              "Varian 3 sama-sama gagal pada S2, kebijakan kunci baru per versi sudah memadai untuk menutup S2"]
     cocok("temuan: pernyataan yang diuji klaim di atas ada di bagian 4", all(f in bag4 for f in frasa),
           str([f for f in frasa if f not in bag4]))
     frasa = ["Kemiringan D7 ditulis dua desimal karena nilai Varian 3 kurang dari 0,1 ms per berkas.",
-             "Permintaan transformasi termasuk jalur M4 Varian 3 (K33), sehingga M6 tidak ditambahkan ke M4."]
-    cocok("catatan bagian 2 dan 3: M6 tidak ditambahkan ke M4 (K33); D7 dua desimal", all(f in md[:i0] for f in frasa),
-          str([f for f in frasa if f not in md[:i0]]))
+             "Permintaan transformasi termasuk jalur M4 Varian 3 (K33), sehingga M6 tidak ditambahkan ke M4.",
+             "- [FAKTA] K40 tambahan versi 59 menyebut ini biaya tetap jalur PRE (layanan pembantu dan *proxy*) "
+             "± 180–200 ms, yang disajikan apa adanya sebagai bagian timbal balik K7."]
+    cocok("catatan bagian 2 dan 3: M6 tidak ditambahkan ke M4 (K33); D7 dua desimal; biaya tetap jalur PRE (K40 v59)",
+          all(f in md[:i0] for f in frasa), str([f for f in frasa if f not in md[:i0]]))
+    cocok("temuan: D7 n = 1 Varian 3 dikaitkan ke biaya tetap jalur PRE (bagian 3)",
+          "juga lebih tinggi daripada Varian 2; yang terakhir ini karena biaya tetap jalur PRE (bagian 3)." in bag4)
     wajib = ["K15:", "K17 keputusan kelima:", "K7, batas tataran kedua", "K6:", "K40 tambahan versi 59:", "K32:"]
     cocok("keterbatasan: enam butir wajib ada", all(w in md[i1:] for w in wajib), str([w for w in wajib if w not in md[i1:]]))
 

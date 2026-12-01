@@ -182,6 +182,37 @@ def keunggulan(garis, p):
     return out
 
 
+def tetap_pre(semua, p):
+    """D7 Varian 3 sesi 8: total dan P-3 (tanpa porsi pembacaan klien) per n, serta catatan baris 429 Varian 2
+    n = 10 (K40 tambahan versi 59, butir "Untuk naskah" 1 dan 2; K40 keputusan kelima)."""
+    baris = []
+    for n in ("1", "10", "50", "100"):
+        x = {vs: semua[("3", "D7", f"d7:n{n}", vs)] for vs in ("total", "tanpa_rpc")}
+        baris.append({"n": n, **{f"{vs}:{st}": F(x[vs][st]) for vs in x for st in ("median", "rerata", "maks", "n")}})
+    med = {vs: [b[f"{vs}:median"] for b in baris] for vs in ("total", "tanpa_rpc")}
+    p3 = {v: semua[(v, "D7", "d7:n1", "tanpa_rpc")] for v in "123"}
+    t429 = semua[("2", "D7", "d7:n10", "total_tanpa_429")]
+    satu = {v: semua[(v, "D7", "d7:n10", "total")] for v in "13"}
+    n50 = baris[2]
+    tanpa_maks = {vs: (n50[f"{vs}:rerata"] * n50[f"{vs}:n"] - n50[f"{vs}:maks"]) / (n50[f"{vs}:n"] - 1)
+                  for vs in ("total", "tanpa_rpc")}
+    jaga = {
+        "median D7 Varian 3 total dan P-3 hampir tetap pada keempat n (selisih terbesar-terkecil < 10%)":
+            all((max(m) - min(m)) * 10 < min(m) for m in med.values()),
+        "P-3 Varian 3 n = 1 lebih besar daripada Varian 1 dan 2 (rata-rata dan median)":
+            all(F(p3["3"][st]) > F(p3[v][st]) for v in "12" for st in ("rerata", "median")),
+        "Varian 2 n = 10 memuat tepat 1 baris 429; urutan tanpa baris itu tetap V3 < V1 < V2":
+            semua[("2", "D7", "d7:n10", "total")]["baris_429"] == "1" and all(
+                F(satu["3"][st]) < F(satu["1"][st]) < F(t429[st]) for st in ("rerata", "median")),
+        "rata-rata Varian 3 n = 50 terangkat nilai terbesarnya (tanpa nilai itu, dalam 5% dari median; total dan P-3)":
+            all(n50[f"{vs}:rerata"] > n50[f"{vs}:median"] and
+                abs(tanpa_maks[vs] - n50[f"{vs}:median"]) * 20 < n50[f"{vs}:median"] for vs in ("total", "tanpa_rpc")),
+    }
+    for uraian, ok in jaga.items():
+        p.wajib(f"jaga:{uraian}", uraian, "ya", "ya" if ok else "tidak")
+    return {"baris": baris, "med": med, "t429": t429}
+
+
 def urutan_d7(lat):
     """Rata-rata dan median D7 per n (sesi 8) serta urutan varian dari tercepat."""
     out = []
@@ -272,6 +303,22 @@ def tabel_md(a):
     for x in d7:
         L.append(f"| {x['n']} | {x['basis']} | " + " | ".join(an2.angka_id(x[f'v{v}'], 1) for v in "123") +
                  f" | {x['urutan']} |")
+    pre, A = a["pre"], lambda x: an2.angka_id(x, 1)  # noqa: E731
+    L += ["", f"[HASIL] Varian 2 *n* = 10 memuat 1 baris ber-429. Tanpa baris itu rata-rata {A(F(pre['t429']['rerata']))} "
+          f"dan median {A(F(pre['t429']['median']))} ms (*n* = {pre['t429']['n']}), dan urutannya tetap V3 < V1 < V2 "
+          "(K40 keputusan kelima; AN2).", "",
+          "[HASIL] D7 Varian 3 di sesi 8, total dan tanpa porsi pembacaan klien (P-3; K40 keputusan kelima); "
+          "rata-rata, median dalam kurung (ms):", "",
+          "| *n* | Total | Tanpa pembacaan klien (P-3) |", "|---|---|---|"]
+    for b in pre["baris"]:
+        L.append(f"| {b['n']} | {A(b['total:rerata'])} ({A(b['total:median'])}) | "
+                 f"{A(b['tanpa_rpc:rerata'])} ({A(b['tanpa_rpc:median'])}) |")
+    L += ["", f"- [HASIL] Median total {A(min(pre['med']['total']))}–{A(max(pre['med']['total']))} ms dan median P-3 "
+          f"{A(min(pre['med']['tanpa_rpc']))}–{A(max(pre['med']['tanpa_rpc']))} ms pada keempat tingkat *n*. Rata-rata "
+          f"*n* = 50 jauh di atas mediannya karena nilai terbesar sel itu, {A(pre['baris'][2]['total:maks'])} ms (P-3: "
+          f"{A(pre['baris'][2]['tanpa_rpc:maks'])} ms); tidak ada nilai yang dibuang (K40 keputusan kelima).",
+          "- [FAKTA] K40 tambahan versi 59 menyebut ini biaya tetap jalur PRE (layanan pembantu dan *proxy*) "
+          "± 180–200 ms, yang disajikan apa adanya sebagai bagian timbal balik K7."]
     # 4 temuan
     L += ["", "## 4. Temuan per tataran", ""] + a["temuan"]
     # 5 keterbatasan
@@ -301,6 +348,8 @@ def temuan(a, p):
             s4a > 0 and s4ma > 0 and t4a > 0 and rentang_selisih(sel3, "M4", "V3-V2", "median")[0] > 0,
         "D7 V2-V1 positif pada n = 1 dan n = 100 (rata-rata dan median)":
             all(S("D7", f"d7:n{n}", "V2-V1", bs) > 0 for n in (1, 100) for bs in ("seluruh ulangan", "median")),
+        "D7 V3-V1 positif pada n = 1 (rata-rata dan median)":
+            all(S("D7", "d7:n1", "V3-V1", bs) > 0 for bs in ("seluruh ulangan", "median")),
         "M2 V3-V2 negatif pada setiap n": all(S("M2", f"m2:n{n}", "V3-V2") < 0 for n in (1, 10, 50, 100)),
         "D1 dan D2 V3-V2 positif pada r = 0": S("D1", "d1:r0", "V3-V2") > 0 and S("D2", "d2:r0", "V3-V2") > 0,
         "D1, D2, D6 V3-V2 negatif pada r = 1, 5, 10 (D6 juga median)":
@@ -351,7 +400,8 @@ def temuan(a, p):
          "- [KESIMPULAN] Sebanding atau tidaknya bergantung pada pola pemakaian, bukan pada satu angka. Terhadap "
          "Varian 1, Varian 2 hampir tidak mengubah M2 dan M4; tambahannya ada pada gas versi baru (D2), yang membesar "
          "menurut jumlah penerima aktif, dan pada latensi pemberian izin (D7). Varian 3 menambah latensi menyeluruh "
-         "(M4) pada setiap ukuran berkas, tetapi gas pendaftaran, versi baru, dan pemberian izinnya hampir tidak "
+         "(M4) pada setiap ukuran berkas dan latensi pemberian izin pada *n* = 1 (biaya tetap jalur PRE, bagian 3), "
+         "tetapi gas pendaftaran, versi baru, dan pemberian izinnya hampir tidak "
          "bergantung pada jumlah penerima dan berkas (bagian 2 dan 3).", "",
          "### Tataran kedua: Varian 3 terhadap Varian 2", "",
          "- [HASIL] Keamanan S2 sama: gagal pada kedua varian; Varian 3 juga diuji S2-sub dan S2-proxy, keduanya "
@@ -381,7 +431,8 @@ def temuan(a, p):
          "- [KESIMPULAN] Keunggulan pertama dan ketiga terukur jelas: biaya Varian 2 tumbuh menurut jumlah penerima "
          "dan jumlah berkas, sedangkan kemiringan Varian 3 hampir datar. Harganya biaya tetap Varian 3: latensi "
          "menyeluruh M4 lebih tinggi pada setiap ukuran berkas, dan gas D1 serta D2 pada *r* = 0 dan latensi D7 pada "
-         "*n* = 1 juga lebih tinggi daripada Varian 2. Mulai *r* = 1 (D1, D2, D6) dan "
+         "*n* = 1 juga lebih tinggi daripada Varian 2; yang terakhir ini karena biaya tetap jalur PRE (bagian 3). "
+         "Mulai *r* = 1 (D1, D2, D6) dan "
          "*n* = 10 (D7) Varian 3 lebih rendah; untuk M2 Varian 3 sudah lebih rendah sejak *n* = 1.", "",
          "### Tataran ketiga: bahan yang diperoleh sebelum pencabutan", "",
          f"- [HASIL] {' dan '.join(s1)} berhasil pada ketiga varian (bagian 1); tidak ada biaya pembeda.",
@@ -417,6 +468,7 @@ def main():
         a["biaya"] = biaya(sel3, m9, p)
         a["keunggulan"] = keunggulan(garis, p)
         a["d7"] = urutan_d7(lat)
+        a["pre"] = tetap_pre({(r["varian"], r["kode_metrik"], r["sel"], r["versi"]): r for r in t["an2_latensi.csv"]}, p)
         p.wajib("an6:sesuai", "seluruh baris an6_skenario sesuai ekspektasi", "ya",
                 "ya" if all(r["sesuai"] == "ya" for r in t["an6_skenario.csv"]) else "tidak")
         p.wajib("d7:n1", "Varian 3 paling lambat pada n = 1 (rata-rata dan median; versi 59)", "V3|V3",

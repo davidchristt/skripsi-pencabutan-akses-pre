@@ -1,0 +1,30 @@
+butir,uraian,harapan,hasil,status
+sidik:results/analisis/an6_skenario.csv,isi sama dengan berkas ter-commit,3e0922ad8cf4076dd60b56e58d5396725f7d29631637ff59456a5bef24b1dc76,3e0922ad8cf4076dd60b56e58d5396725f7d29631637ff59456a5bef24b1dc76,sesuai
+sidik:results/analisis/an6_m7.csv,isi sama dengan berkas ter-commit,c08f5a5ea46a2e73c584dd068d3cf9ef809a6d418e1b94b1a610f67b02825b0c,c08f5a5ea46a2e73c584dd068d3cf9ef809a6d418e1b94b1a610f67b02825b0c,sesuai
+sidik:results/analisis/an3_selisih.csv,isi sama dengan berkas ter-commit,f6c1829cb5c75841bfeeaf9aa6c75618e96405da84f40453a4f9ff8c6ca372aa,f6c1829cb5c75841bfeeaf9aa6c75618e96405da84f40453a4f9ff8c6ca372aa,sesuai
+sidik:results/skenario/varian1/sepolia/skenario_varian1_sepolia_jalan1_log.txt,isi sama dengan berkas ter-commit,f907fd5cac7305d8aa68a47d542db29e07bb3c6669349e617f0aa1953754460c,f907fd5cac7305d8aa68a47d542db29e07bb3c6669349e617f0aa1953754460c,sesuai
+sidik:results/skenario/varian2/sepolia/skenario_varian2_sepolia_jalan1_log.txt,isi sama dengan berkas ter-commit,3e75e2b07a33f045e1919aca5ccf0c82bc8b0244ab392db2527f2c4a258a5223,3e75e2b07a33f045e1919aca5ccf0c82bc8b0244ab392db2527f2c4a258a5223,sesuai
+sidik:results/skenario/varian3/sepolia/skenario_varian3_sepolia_jalan1_log.txt,isi sama dengan berkas ter-commit,64d70af0c52f33f2d1f466c44665d2861de03fbac4cd27fbf8e22af3647bc4d6,64d70af0c52f33f2d1f466c44665d2861de03fbac4cd27fbf8e22af3647bc4d6,sesuai
+sidik:blockchain/contracts/RekamMedisBase.sol,isi sama dengan berkas ter-commit,92b2b1f53a25aaffce784f1b89682152e53fdc6eb3241bd9b8b0f691c1117df6,92b2b1f53a25aaffce784f1b89682152e53fdc6eb3241bd9b8b0f691c1117df6,sesuai
+sidik:blockchain/contracts/VarianStatis.sol,isi sama dengan berkas ter-commit,9bfe159e90ebaec89d9b10405d7dbe3025819a00deb0648d48075d03cf30f71a,9bfe159e90ebaec89d9b10405d7dbe3025819a00deb0648d48075d03cf30f71a,sesuai
+sidik:blockchain/contracts/VarianRotasiKunci.sol,isi sama dengan berkas ter-commit,a6fb664c273348487a0feb9fd54aed77616fdea31d273025166a57cc97740b0c,a6fb664c273348487a0feb9fd54aed77616fdea31d273025166a57cc97740b0c,sesuai
+sidik:blockchain/contracts/VarianPRE.sol,isi sama dengan berkas ter-commit,ec2e3244c0ef40893135bcbb593491a1e103389ab02ebe4932d05a3ec916d630,ec2e3244c0ef40893135bcbb593491a1e103389ab02ebe4932d05a3ec916d630,sesuai
+an6:sesuai,seluruh baris an6_skenario sesuai ekspektasi,ya,ya,sesuai
+bukti:S1a dan S1b berhasil pada ketiga varian (tataran ketiga),S1a dan S1b berhasil pada ketiga varian (tataran ketiga),ya,ya,sesuai
+bukti:S3 berhasil pada ketiga varian: tambahVersi mendahului cabutIzin di blok yang sama,S3 berhasil pada ketiga varian: tambahVersi mendahului cabutIzin di blok yang sama,ya,ya,sesuai
+bukti:S4 dan S5 gagal pada ketiga varian,S4 dan S5 gagal pada ketiga varian,ya,ya,sesuai
+bukti:M7 terkonfirmasi 0 pada ketiga varian,M7 terkonfirmasi 0 pada ketiga varian,ya,ya,sesuai
+bukti:D3 pada r = 0 lebih dari 0 bita pada ketiga varian (bahan kunci di rantai),D3 pada r = 0 lebih dari 0 bita pada ketiga varian (bahan kunci di rantai),ya,ya,sesuai
+bukti:pencabutan masuk 1 blok sesudah dikirim pada ketiga log,pencabutan masuk 1 blok sesudah dikirim pada ketiga log,ya,ya,sesuai
+"bukti:Varian 1 dan 2: pencabutan tercatat sebagai penanda saja, tanpa tindakan kriptografis","Varian 1 dan 2: pencabutan tercatat sebagai penanda saja, tanpa tindakan kriptografis",ya,ya,sesuai
+bukti:Varian 3: kfrag pihak yang dicabut dihapus proxy (jumlah 2 → 1; event IzinDicabut),Varian 3: kfrag pihak yang dicabut dihapus proxy (jumlah 2 → 1; event IzinDicabut),ya,ya,sesuai
+bukti:Varian 3: permintaan transformasi tampil di log layanan proxy,Varian 3: permintaan transformasi tampil di log layanan proxy,ya,ya,sesuai
+bukti:lima event di RekamMedisBase.sol,lima event di RekamMedisBase.sol,ya,ya,sesuai
+bukti:satu event tambahan di VarianPRE.sol,satu event tambahan di VarianPRE.sol,ya,ya,sesuai
+bukti:kontrak ketiga varian mewarisi RekamMedisBase; Varian 1 dan 2 tanpa event sendiri,kontrak ketiga varian mewarisi RekamMedisBase; Varian 1 dan 2 tanpa event sendiri,ya,ya,sesuai
+kutipan:jumlah,"15 kutipan, kode U1-U15 berurutan","U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15","U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15",sesuai
+kutipan:dipakai,setiap kutipan dipakai oleh baris pemetaan,ya,ya,sesuai
+baris:jumlah,12 baris untuk 10 ketentuan,12,12,sesuai
+baris:label,setiap label termasuk empat label yang disetujui (kecuali baris justifikasi),ya,ya,sesuai
+baris:cabut,"label penegakan pencabutan: Varian 1 sebagian, Varian 2 dan 3 ya (dari S2)",sebagian|ya|ya,sebagian|ya|ya,sesuai
+md:pelindungan,tidak ada kata “perlindungan” (instruksi Project),0,0,sesuai

@@ -1,0 +1,132 @@
+butir,uraian,harapan,hasil,status
+sidik:results/analisis/an2_gas.csv,isi sama dengan berkas ter-commit,88bb2bf2802e6817f14f5bde8dc0b97794516dc092128ef2b0c4fad91031e46f,88bb2bf2802e6817f14f5bde8dc0b97794516dc092128ef2b0c4fad91031e46f,sesuai
+sidik:results/analisis/an4_garis.csv,isi sama dengan berkas ter-commit,7e6c821c8272761b43a56edcd3f7d0831572046b82e533533df4715c16007038,7e6c821c8272761b43a56edcd3f7d0831572046b82e533533df4715c16007038,sesuai
+sidik:results/analisis/an6_skenario.csv,isi sama dengan berkas ter-commit,3e0922ad8cf4076dd60b56e58d5396725f7d29631637ff59456a5bef24b1dc76,3e0922ad8cf4076dd60b56e58d5396725f7d29631637ff59456a5bef24b1dc76,sesuai
+sidik:results/analisis/an6_m7.csv,isi sama dengan berkas ter-commit,c08f5a5ea46a2e73c584dd068d3cf9ef809a6d418e1b94b1a610f67b02825b0c,c08f5a5ea46a2e73c584dd068d3cf9ef809a6d418e1b94b1a610f67b02825b0c,sesuai
+sidik:results/tahap6/pasca-pengukuran/perkiraan_batas.csv,isi sama dengan berkas ter-commit,9b34a5b1dfd67aa692ef857c1de831e4648e3a8be32a0965c32fbcc5bf19501a,9b34a5b1dfd67aa692ef857c1de831e4648e3a8be32a0965c32fbcc5bf19501a,sesuai
+sidik:blockchain/pengukuran/ukur6.js,isi sama dengan berkas ter-commit,ad9864f18e703691517814d426b3cd28c41e57d4ddafacfcdd1bc72e78e5e6dc,ad9864f18e703691517814d426b3cd28c41e57d4ddafacfcdd1bc72e78e5e6dc,sesuai
+sidik:blockchain/pengukuran/rencana6.js,isi sama dengan berkas ter-commit,38f937dc004cf822f8f4622987047669a8dbe164e5effbbdf2d0d1c5947e56bf,38f937dc004cf822f8f4622987047669a8dbe164e5effbbdf2d0d1c5947e56bf,sesuai
+sidik:results/pengukuran/osaka/varian1.csv,isi sama dengan berkas ter-commit,18f8d7b5d83c07d5f485db0fa94f72bf8b01e4a27bd8df16fbc1aa0430c04fbc,18f8d7b5d83c07d5f485db0fa94f72bf8b01e4a27bd8df16fbc1aa0430c04fbc,sesuai
+sidik:results/pengukuran/osaka/varian2.csv,isi sama dengan berkas ter-commit,147035d618aa3b7cded74a864dac43b7c9360657cf5604983f2f4ea044acd6af,147035d618aa3b7cded74a864dac43b7c9360657cf5604983f2f4ea044acd6af,sesuai
+sidik:results/pengukuran/osaka/varian3.csv,isi sama dengan berkas ter-commit,727321ceb8441160fe79bf492ec6d451caee8500c61c737ee3e9e68be1096ce5,727321ceb8441160fe79bf492ec6d451caee8500c61c737ee3e9e68be1096ce5,sesuai
+sidik:results/pengukuran/sepolia/varian1.csv,isi sama dengan berkas ter-commit,b97318e17a771349d108f4262f70b5b9486c8b87920ad105e82830baffdb6df3,b97318e17a771349d108f4262f70b5b9486c8b87920ad105e82830baffdb6df3,sesuai
+sidik:results/pengukuran/sepolia/varian2.csv,isi sama dengan berkas ter-commit,73176b16c976eddbc8caad533e75f97460d3f98c71266b54cf4fc5b3ee3d675c,73176b16c976eddbc8caad533e75f97460d3f98c71266b54cf4fc5b3ee3d675c,sesuai
+sidik:results/pengukuran/sepolia/varian3.csv,isi sama dengan berkas ter-commit,14ffee7a880527fdaa388c4893ce2b02615b57c708c188f6f1108dad62d60cc4,14ffee7a880527fdaa388c4893ce2b02615b57c708c188f6f1108dad62d60cc4,sesuai
+klaim:kode,"25 klaim, kode K01-K25 berurutan","K01,K02,K03,K04,K05,K06,K07,K08,K09,K10,K11,K12,K13,K14,K15,K16,K17,K18,K19,K20,K21,K22,K23,K24,K25","K01,K02,K03,K04,K05,K06,K07,K08,K09,K10,K11,K12,K13,K14,K15,K16,K17,K18,K19,K20,K21,K22,K23,K24,K25",sesuai
+klaim:status,setiap status termasuk enam status yang dipakai,ya,ya,sesuai
+klaim:bukti,setiap klaim tentang penelitian terdahulu memiliki bukti,ya,ya,sesuai
+bukti:halaman,"halaman cetak = halaman PDF + geser per sumber, di dalam rentang makalah; web = 0",-,-,sesuai
+lain:kode,bukti lain L01-L03 berurutan,"L01,L02,L03","L01,L02,L03",sesuai
+lain:romel,angka Romel di skrip sama dengan kutipan Tabel 3 (L01),ya,ya,sesuai
+kualitatif:sel,"12 sel kualitatif: empat penelitian x tiga aspek, berurutan",ya,ya,sesuai
+ini:AN6: seluruh baris skenario sesuai ekspektasi,AN6: seluruh baris skenario sesuai ekspektasi,ya,ya,sesuai
+ini:S1a dan S1b berhasil pada ketiga varian,S1a dan S1b berhasil pada ketiga varian,ya,ya,sesuai
+ini:S2 berhasil pada Varian 1 dan gagal pada Varian 2-3 (juga S2-sub dan S2-proxy),S2 berhasil pada Varian 1 dan gagal pada Varian 2-3 (juga S2-sub dan S2-proxy),ya,ya,sesuai
+ini:M7 terkonfirmasi 0 pada ketiga varian,M7 terkonfirmasi 0 pada ketiga varian,ya,ya,sesuai
+"ini:perangkat audit: echidna, mythril, slither","perangkat audit: echidna, mythril, slither",ya,ya,sesuai
+ini:data resmi: 30 ulangan per sel (D2: 10),data resmi: 30 ulangan per sel (D2: 10),ya,ya,sesuai
+ini:data resmi: satu pemanasan per sel,data resmi: satu pemanasan per sel,ya,ya,sesuai
+ini:kode data resmi M2-M6 dan D1-D7,kode data resmi M2-M6 dan D1-D7,ya,ya,sesuai
+osaka:1:M2:n1,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:1:M2:n10,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:1:M2:n50,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:1:M2:n100,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:1:M3:n1,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:1:M3:n10,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:1:M3:n50,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:1:M3:n100,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:2:M2:n1,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:2:M2:n10,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:2:M2:n50,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:2:M2:n100,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:2:M3:n1,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:2:M3:n10,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:2:M3:n50,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:2:M3:n100,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:3:M2:n1,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:3:M2:n10,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:3:M2:n50,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:3:M2:n100,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:3:M3:n1,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:3:M3:n10,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:3:M3:n50,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+osaka:3:M3:n100,30 ulangan berkedudukan pendukung dan 1 pemanasan,30|1,30|1,sesuai
+sepolia:1:M2:n1,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:1:M2:n1,rerata dan SD sama dengan an2_gas.csv (6 desimal),798521.400000|7.151561,798521.400000|7.151561,sesuai
+sepolia:1:M2:n10,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:1:M2:n10,rerata dan SD sama dengan an2_gas.csv (6 desimal),6790859.533333|39411.956243,6790859.533333|39411.956243,sesuai
+sepolia:1:M2:n50,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:1:M2:n50,rerata dan SD sama dengan an2_gas.csv (6 desimal),33455378.733333|27374.370433,33455378.733333|27374.370433,sesuai
+sepolia:1:M2:n100,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:1:M2:n100,rerata dan SD sama dengan an2_gas.csv (6 desimal),66735675.666667|73510.047843,66735675.666667|73510.047843,sesuai
+sepolia:1:M3:n1,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:1:M3:n1,rerata dan SD sama dengan an2_gas.csv (6 desimal),29971.200000|4.381780,29971.200000|4.381780,sesuai
+sepolia:1:M3:n10,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:1:M3:n10,rerata dan SD sama dengan an2_gas.csv (6 desimal),29971.200000|4.381780,29971.200000|4.381780,sesuai
+sepolia:1:M3:n50,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:1:M3:n50,rerata dan SD sama dengan an2_gas.csv (6 desimal),29971.200000|4.381780,29971.200000|4.381780,sesuai
+sepolia:1:M3:n100,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:1:M3:n100,rerata dan SD sama dengan an2_gas.csv (6 desimal),29971.200000|4.381780,29971.200000|4.381780,sesuai
+sepolia:2:M2:n1,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:2:M2:n1,rerata dan SD sama dengan an2_gas.csv (6 desimal),799377.200000|10.886246,799377.200000|10.886246,sesuai
+sepolia:2:M2:n10,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:2:M2:n10,rerata dan SD sama dengan an2_gas.csv (6 desimal),6797571.466667|19705.836607,6797571.466667|19705.836607,sesuai
+sepolia:2:M2:n50,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:2:M2:n50,rerata dan SD sama dengan an2_gas.csv (6 desimal),33454165.200000|59442.695146,33454165.200000|59442.695146,sesuai
+sepolia:2:M2:n100,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:2:M2:n100,rerata dan SD sama dengan an2_gas.csv (6 desimal),66783055.066667|76780.127082,66783055.066667|76780.127082,sesuai
+sepolia:2:M3:n1,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:2:M3:n1,rerata dan SD sama dengan an2_gas.csv (6 desimal),29993.200000|4.381780,29993.200000|4.381780,sesuai
+sepolia:2:M3:n10,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:2:M3:n10,rerata dan SD sama dengan an2_gas.csv (6 desimal),29993.200000|4.381780,29993.200000|4.381780,sesuai
+sepolia:2:M3:n50,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:2:M3:n50,rerata dan SD sama dengan an2_gas.csv (6 desimal),29993.200000|4.381780,29993.200000|4.381780,sesuai
+sepolia:2:M3:n100,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:2:M3:n100,rerata dan SD sama dengan an2_gas.csv (6 desimal),29993.200000|4.381780,29993.200000|4.381780,sesuai
+sepolia:3:M2:n1,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:3:M2:n1,rerata dan SD sama dengan an2_gas.csv (6 desimal),130750.200000|4.381780,130750.200000|4.381780,sesuai
+sepolia:3:M2:n10,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:3:M2:n10,rerata dan SD sama dengan an2_gas.csv (6 desimal),130750.200000|4.381780,130750.200000|4.381780,sesuai
+sepolia:3:M2:n50,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:3:M2:n50,rerata dan SD sama dengan an2_gas.csv (6 desimal),130750.200000|4.381780,130750.200000|4.381780,sesuai
+sepolia:3:M2:n100,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:3:M2:n100,rerata dan SD sama dengan an2_gas.csv (6 desimal),130750.200000|4.381780,130750.200000|4.381780,sesuai
+sepolia:3:M3:n1,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:3:M3:n1,rerata dan SD sama dengan an2_gas.csv (6 desimal),29993.200000|4.381780,29993.200000|4.381780,sesuai
+sepolia:3:M3:n10,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:3:M3:n10,rerata dan SD sama dengan an2_gas.csv (6 desimal),29993.200000|4.381780,29993.200000|4.381780,sesuai
+sepolia:3:M3:n50,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:3:M3:n50,rerata dan SD sama dengan an2_gas.csv (6 desimal),29993.200000|4.381780,29993.200000|4.381780,sesuai
+sepolia:3:M3:n100,30 ulangan berkedudukan resmi dan 1 pemanasan,30|1,30|1,sesuai
+an2:3:M3:n100,rerata dan SD sama dengan an2_gas.csv (6 desimal),29993.200000|4.381780,29993.200000|4.381780,sesuai
+osaka:M3:tetap,M3 osaka sama pada keempat tingkat n per varian,ya,ya,sesuai
+osaka:M2V3:tetap,M2 Varian 3 osaka sama pada keempat tingkat n,ya,ya,sesuai
+an4:M2:1,kemiringan Sepolia sama dengan an4_garis.csv (6 desimal),666031.861279,666031.861279,sesuai
+an4:M2:2,kemiringan Sepolia sama dengan an4_garis.csv (6 desimal),666501.796633,666501.796633,sesuai
+K40:M3 osaka per varian,sama dengan K40 keputusan ketiga: M3 osaka per varian,28.771|28.793|28.793,28.771|28.793|28.793,sesuai
+K40:M2 Varian 3 osaka,sama dengan K40 keputusan ketiga: M2 Varian 3 osaka,48.730,48.730,sesuai
+K40:kemiringan M2 Varian 1 osaka,sama dengan K40 keputusan ketiga: kemiringan M2 Varian 1 osaka,138.899,138.899,sesuai
+K40:kemiringan M2 Varian 1 Sepolia,sama dengan K40 keputusan ketiga: kemiringan M2 Varian 1 Sepolia,666.032,666.032,sesuai
+"K40:rasio M2 Varian 1 Sepolia/osaka n = 1, 10, 50, 100","sama dengan K40 keputusan ketiga: rasio M2 Varian 1 Sepolia/osaka n = 1, 10, 50, 100","4,23|4,72|4,78|4,79","4,23|4,72|4,78|4,79",sesuai
+K40:rasio M2 Varian 3 Sepolia/osaka,sama dengan K40 keputusan ketiga: rasio M2 Varian 3 Sepolia/osaka,"2,68","2,68",sesuai
+"K40:kenaikan M3 Sepolia terhadap osaka (persen), ketiga varian","sama dengan K40 keputusan ketiga: kenaikan M3 Sepolia terhadap osaka (persen), ketiga varian","+4,2|+4,2|+4,2","+4,2|+4,2|+4,2",sesuai
+K40:rasio biaya per berkas tambahan Varian 1,sama dengan K40 keputusan ketiga: rasio biaya per berkas tambahan Varian 1,"4,8","4,8",sesuai
+K40:selisih M3,selisih M3 osaka Varian 2-3 terhadap Varian 1 (gas),22|22,22|22,sesuai
+batas:1:selang,terbesar berhasil + 1 = terkecil gagal; tiap kali perkiraan diulang sama,ya,ya,sesuai
+batas:2:selang,terbesar berhasil + 1 = terkecil gagal; tiap kali perkiraan diulang sama,ya,ya,sesuai
+K40:batas,batas K40 keputusan kedua (Varian 1|Varian 2),211|210,211|210,sesuai
+K40:gas_batas,"gas pada batas, turunan garis median n = 1 dan 100 (juta)","140,8|140,2","140,8|140,2",sesuai
+M6:sumbu,garis M6 ditarik terhadap ukuran berkas 10 KB dan 10 MB,10KB|10MB|10KB|10MB,10KB|10MB|10KB|10MB,sesuai
+M6:arah,M6 tidak meningkat dari 10 KB ke 10 MB (rerata dan median),ya,ya,sesuai
+"pemanasan:24 sel D1, masing-masing 1 pemanasan dan 30 ulangan","24 sel D1, masing-masing 1 pemanasan dan 30 ulangan",ya,ya,sesuai
+pemanasan:pemanasan di dalam rentang ulangan pada 24 sel,pemanasan di dalam rentang ulangan pada 24 sel,ya,ya,sesuai
+pemanasan:selisih pemanasan terhadap median kurang dari 100 gas pada 24 sel,selisih pemanasan terhadap median kurang dari 100 gas pada 24 sel,ya,ya,sesuai
+pemanasan:pasien sudah memiliki berkas saat pemanasan (jumlah_berkas_pasien >= 1),pasien sudah memiliki berkas saat pemanasan (jumlah_berkas_pasien >= 1),ya,ya,sesuai
+pemanasan:ukur6.js: jumlahBerkas dibaca sebelum transaksi daftarBerkas D1,ukur6.js: jumlahBerkas dibaca sebelum transaksi daftarBerkas D1,ya,ya,sesuai
+pemanasan:rencana6.js: dua slot tambahan untuk berkas pertama kontrak dan berkas pertama pasien,rencana6.js: dua slot tambahan untuk berkas pertama kontrak dan berkas pertama pasien,ya,ya,sesuai
+md:kode,"setiap kode K01-K25, Q01-Q15, dan L01-L03 muncul di tabel",-,-,sesuai
+md:pelindungan,tidak ada kata “perlindungan” (instruksi Project),0,0,sesuai
+md:alamat,tidak ada alamat atau hash berawalan 0x,0,0,sesuai
+md:rodrigues,tidak ada angka hasil Rodrigues (K41 T10),-,-,sesuai
+md:mainnet,frasa “diukur di mainnet” hanya muncul sebagai kutipan larangan (K40 keputusan ketiga),0,0,sesuai
+md:simulasi,angka simulasi 196/195 tidak dipakai (K40 keputusan kedua),0,0,sesuai

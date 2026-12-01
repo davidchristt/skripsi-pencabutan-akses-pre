@@ -1,0 +1,90 @@
+kode,nomor,sumber,halaman_cetak,halaman_pdf,kutipan
+K01,1,xia,1,2,Existing electronic medical data sharing schemes generally have one of two challenges: the first achieves good data sharing but comes with poor control.
+K01,2,romel,1,1,"health records remain trapped in organizational silos with incompatible systems. When patients seek care from multiple providers or relocate, critical medical history becomes inaccessible"
+K02,1,xia,6,7,The storage layer encompasses the cloud-based data storage and processing infrastructure where data is securely kept
+K02,2,xia,1,2,a log of their actions is kept by the blockchain.
+K02,3,dub,651,2,We employ permissioned blockchain technology to maintain metadata and access control policy and a cloud service to store encrypted patients' data.
+K03,1,xia,2,3,access control to sensitive shared data pool(s) using a permissioned blockchain
+K03,2,xia,13,14,tests based on calculated assumptions derived from different vendor transactions per unit time have been simulated.
+K03,3,xia,14,15,"In our future work, an experimental study will be conducted to improve the system's efficiency and to obtain empirical data for further studies."
+K04,1,dub,650,1,"Blockchain provides a shared, immutable and transparent history of all the transactions to build applications with trust, accountability and transparency."
+K04,2,dub,650,1,"ensures privacy, security, availability, and fine-grained access control over EMR data."
+K05,1,dub,656,7,"a pointer to the file that is stored in the cloud, Path to File, the Hash of the Data File"
+K05,2,xia,6,7,The storage layer encompasses the cloud-based data storage and processing infrastructure where data is securely kept
+K06,1,dub,656,7,Timestamp makes every permission unique and allows a patient to update and track access control changes corresponding to the same Doctor Id.
+K07,1,dub,656,7,Every permission specifies the timeframe (From: To:) during which a clinician has a Right to read the patient's data
+K07,2,dub,658,9,"implemented a prototype that ensures privacy, security, availability, and fine-grained access control over highly sensitive patients' data."
+K07,3,dub,658,9,we plan to test our system with the data of the real patients.
+K08,1,romel,5,5,"Submit Revocation: Patient calls revokePermission(rid, addrR). Contract sets permissions[rid][addrR].revoked = true and emits PermissionRevoked(rid, addrR)."
+K08,2,romel,8,8,"The same metadata is available in public events; confidentiality relies entirely on encryption, not on gating."
+K08,3,romel,5,5,For stronger guarantees when trust relationships end or to update record content:
+K08,4,romel,5,5,"Invalidate Old Version: Previous (ptr, d, SymmK) become obsolete. Revoked recipients cannot access new version."
+K09,1,romel,2,2,Revoked Recipient (R): Previously authorized healthcare provider whose access was revoked. Possesses historical wrapped keys and may have cached plaintext from authorized period.
+K10,1,romel,10,10,"Blockchain: Ethereum Sepolia testnet, September-October 2024."
+K10,2,romel,10,10,"Table 3: Smart Contract Gas Consumption ... Ethereum Mainnet (L1) ... grantPermissionBySig 78,331; revokePermission 31,204"
+K11,1,romel,5,5,Revocation prevents future access but cannot retract already-decrypted plaintext.
+K11,2,romel,13,13,Revocation Limits: Revocation prevents future access but cannot retract already-decrypted
+K12,1,romel,12,12,Proxy Re-Encryption: Allows patients to delegate re-encryption to semi-trusted proxy
+K13,1,romel,8,8,Theorem 1 (Storage Provider Confidentiality).
+K13,2,romel,9,9,Table 1: Threat Coverage
+K13,3,romel,13,13,"Future work includes formal verification of our contract against confidentiality, integrity, and authorization properties."
+K14,1,romel,5,5,"Contract sets permissions[rid][addrR].revoked = true and emits PermissionRevoked(rid, addrR)."
+K14,2,rod,15,15,This could be achieved by utilising a blockchain network where the proxies work together to re-encrypt the capsules
+K15,1,rod,14,14,the re-encryption process does not show a significant increase when the size of the uploaded files increases.
+K16,1,rod,13,13,"This similarity can be attributed to the fact that the re-encryption process only affects the capsule,"
+K16,2,rod,14,14,The file size does not significantly impact the re-encryption of the capsule
+K17,1,rod,5,5,"The re-encryption processes in our platform are supported by pyUmbral [15], a Python-based implementation of Umbral."
+K18,1,rod,15,15,extend the architecture to accommodate multiple proxies instead of using just one.
+K18,2,rod,11,11,"the proxy only stores the PRK, which alone does not grant it the capability to decrypt the file."
+K19,1,rod,15,15,"Regarding future work, it would be beneficial to extend the architecture to accommodate multiple proxies instead of using just one."
+K20,1,rod,2,2,"However, challenges remain in terms of revocability, computational effort, and safeguarding emergencies"
+K20,2,rod,3,3,supports manual revocation by the patient at any time and with immediate effect.
+K21,1,springer,-,0,Computer Security. ESORICS 2023 International Workshops; LNCS 14398; hlm. 199-215; terbit 2024 (first online 1 Maret 2024); tidak akses terbuka
+K21,2,rod,1,1,arXiv:2307.01175v1 [cs.CR] 3 Jul 2023
+K22,1,eren,§4.4.6,0,this three-layered hybrid model will become the dominant architecture for data storage and security in future IoE environments.
+K22,2,eren,§5,0,This study presents a comprehensive review and systematic analysis of blockchain-based data storage methods.
+K22,3,ett,abstrak,0,"SLR 31 artikel (Januari 2017 - Desember 2022), PRISMA; teks lengkap belum dapat dibaca"
+K22,4,ettw,-,0,"Another approach is to store only the hash of health records on the blockchain, while the actual data is encrypted and stored in off-chain storage, such as IPFS, to maintain blockchain efficiency and scalability."
+K23,1,xia,1,2,"Information 2017, 8, 44; doi:10.3390/info8020044"
+K23,2,dub,650,1,Secure and Trustable Electronic Medical Records Sharing using Blockchain
+K23,3,romel,1,1,arXiv:2511.17464v1 [cs.CR] 21 Nov 2025
+K23,4,eren,-,0,"Appl. Sci. 2025, 15(6), 3225; https://doi.org/10.3390/app15063225"
+K24,1,ett,-,0,Human Behavior and Emerging Technologies (Jan 2024); DOI 10.1155/hbe2/4734288 (DOAJ)
+K24,2,ettw,-,0,"Human Behavior and Emerging Technologies, 2024, 4734288, 24 pages, 2024."
+Q01,1,xia,1,2,"Our system is based on a permissioned blockchain which allows access to only invited, and hence verified users."
+Q02,1,xia,11,12,6. Protocols Used to Complete the System
+Q02,2,xia,14,15,"In the proposed system, communication and authentication protocols and algorithms between entities were not fully investigated."
+Q03,1,xia,13,14,tests based on calculated assumptions derived from different vendor transactions per unit time have been simulated.
+Q03,2,xia,14,15,"In our future work, an experimental study will be conducted to improve the system’s efficiency and to obtain empirical data for further studies."
+Q04,1,dub,656,7,Every permission specifies the timeframe (From: To:) during which a clinician has a Right to read the patient’s data
+Q04,2,dub,656,7,Timestamp makes every permission unique and allows a patient to update and track access control changes corresponding to the same Doctor Id.
+Q04,3,dub,657,8,"Permissions are enforced by chaincode logic and, therefore, can not be violated by any user, unless the consensus protocols fails."
+Q04,4,dub,657,8,"a new key will be generated, and proxy reencryption will be used."
+Q05,1,dub,657,8,"Next we discuss the privacy, security, and scalability of the proposed framework."
+Q05,2,dub,656,7,To ensure a correct functioning of the developed chaincode we built a network that consists of a Membership service and four Nodes capable of running PBFT consensus protocol.
+Q06,1,dub,657,8,We plan to evaluate the system performance and scalability in clinical settings in future work.
+Q06,2,dub,658,9,we plan to test our system with the data of the real patients.
+Q07,1,romel,5,5,"Submit Revocation: Patient calls revokePermission(rid, addrR). Contract sets permissions[rid][addrR].revoked = true and emits PermissionRevoked(rid, addrR)."
+Q07,2,romel,5,5,For stronger guarantees when trust relationships end or to update record content:
+Q07,3,romel,5,5,"Invalidate Old Version: Previous (ptr, d, SymmK) become obsolete. Revoked recipients cannot access new version."
+Q07,4,romel,8,8,"The same metadata is available in public events; confidentiality relies entirely on encryption, not on gating."
+Q07,5,romel,5,5,Revocation prevents future access but cannot retract already-decrypted plaintext.
+Q08,1,romel,8,8,Theorem 1 (Storage Provider Confidentiality).
+Q08,2,romel,9,9,Table 1: Threat Coverage
+Q08,3,romel,13,13,"Future work includes formal verification of our contract against confidentiality, integrity, and authorization properties"
+Q09,1,romel,10,10,"Blockchain: Ethereum Sepolia testnet, September-October 2024."
+Q09,2,romel,10,10,50 trials per measurement for mean and 95th percentile.
+Q10,1,rod,5,5,"The re-encryption processes in our platform are supported by pyUmbral [15], a Python-based implementation of Umbral."
+Q10,2,rod,15,15,extend the architecture to accommodate multiple proxies instead of using just one.
+Q10,3,rod,3,3,supports manual revocation by the patient at any time and with immediate effect.
+Q10,4,rod,10,10,in which case the share request is automatically revoked through a cron job once that date is transposed.
+Q10,5,rod,2,2,"Importantly, the revocation of accesses does not require changes to the encrypted healthcare database"
+Q11,1,rod,11,11,"the proxy only stores the PRK, which alone does not grant it the capability to decrypt the file."
+Q12,1,rod,12,12,The tests were conducted using Apache JMeter as the tool of choice.
+Q12,2,rod,12,12,"Therefore, we conducted our experiments using two different file sizes: 1MB and 10MB."
+Q12,3,rod,12,12,Figure 3 illustrates the results obtained from a series of twenty runs performed for each file size.
+Q12,4,rod,13,13,We have also evaluated the impact of re-encryption on file retrieval operations (Fig.5) by directly measuring the difference between regular decryption and PRE for each file size.
+Q12,5,rod,15,15,This could be achieved by utilising a blockchain network where the proxies work together to re-encrypt the capsules
+L01,1,romel,10,10,"Table 3: Smart Contract Gas Consumption; addRecord (first) 183,742; addRecord (subsequent) 166,542; grantPermissionBySig 78,331; revokePermission 31,204"
+L02,1,romel,3,3,Each patient has a dedicated contract instance.
+L03,1,romel,6,6,"Gas cost: ∼180,000 gas first record (cold storage), ∼165,000 gas subsequent records."

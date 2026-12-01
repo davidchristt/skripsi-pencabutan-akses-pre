@@ -1,0 +1,107 @@
+bagian,butir,varian,n,nilai,satuan,keterangan
+romel,addRecord (first),,,183742,gas,"Romel Tabel 3, hal. 10"
+romel,addRecord (subsequent),,,166542,gas,"Romel Tabel 3, hal. 10"
+romel,grantPermissionBySig,,,78331,gas,"Romel Tabel 3, hal. 10"
+romel,revokePermission,,,31204,gas,"Romel Tabel 3, hal. 10"
+gas_osaka,M2 rerata,1,1,188879.400000,gas,SD 8.177345; median 188885.000000; 30 ulangan; ulangan nol > 0: 0
+gas_osaka,M2 rerata,1,10,1439169.266667,gas,SD 3640.426907; median 1439831.000000; 30 ulangan; ulangan nol > 0: 1
+gas_osaka,M2 rerata,1,50,6996896.866667,gas,SD 6883.986153; median 6999545.000000; 30 ulangan; ulangan nol > 0: 4
+gas_osaka,M2 rerata,1,100,13939904.333333,gas,SD 14538.361766; median 13949135.000000; 30 ulangan; ulangan nol > 0: 11
+gas_osaka,M3 rerata,1,1,28771.200000,gas,SD 4.381780; median 28772.000000; 30 ulangan
+gas_osaka,M3 rerata,1,10,28771.200000,gas,SD 4.381780; median 28772.000000; 30 ulangan
+gas_osaka,M3 rerata,1,50,28771.200000,gas,SD 4.381780; median 28772.000000; 30 ulangan
+gas_osaka,M3 rerata,1,100,28771.200000,gas,SD 4.381780; median 28772.000000; 30 ulangan
+gas_osaka,M2 rerata,2,1,189074.666667,gas,SD 3633.994452; median 189740.000000; 30 ulangan; ulangan nol > 0: 1
+gas_osaka,M2 rerata,2,10,1442277.866667,gas,SD 3634.288468; median 1442948.000000; 30 ulangan; ulangan nol > 0: 1
+gas_osaka,M2 rerata,2,50,7009426.133333,gas,SD 9183.728383; median 7012724.000000; 30 ulangan; ulangan nol > 0: 4
+gas_osaka,M2 rerata,2,100,13966388.266667,gas,SD 11305.007639; median 13974956.000000; 30 ulangan; ulangan nol > 0: 12
+gas_osaka,M3 rerata,2,1,28793.200000,gas,SD 4.381780; median 28794.000000; 30 ulangan
+gas_osaka,M3 rerata,2,10,28793.200000,gas,SD 4.381780; median 28794.000000; 30 ulangan
+gas_osaka,M3 rerata,2,50,28793.200000,gas,SD 4.381780; median 28794.000000; 30 ulangan
+gas_osaka,M3 rerata,2,100,28793.200000,gas,SD 4.381780; median 28794.000000; 30 ulangan
+gas_osaka,M2 rerata,3,1,48730.200000,gas,SD 4.381780; median 48731.000000; 30 ulangan
+gas_osaka,M2 rerata,3,10,48730.200000,gas,SD 4.381780; median 48731.000000; 30 ulangan
+gas_osaka,M2 rerata,3,50,48730.200000,gas,SD 4.381780; median 48731.000000; 30 ulangan
+gas_osaka,M2 rerata,3,100,48730.200000,gas,SD 4.381780; median 48731.000000; 30 ulangan
+gas_osaka,M3 rerata,3,1,28793.200000,gas,SD 4.381780; median 28794.000000; 30 ulangan
+gas_osaka,M3 rerata,3,10,28793.200000,gas,SD 4.381780; median 28794.000000; 30 ulangan
+gas_osaka,M3 rerata,3,50,28793.200000,gas,SD 4.381780; median 28794.000000; 30 ulangan
+gas_osaka,M3 rerata,3,100,28793.200000,gas,SD 4.381780; median 28794.000000; 30 ulangan
+gas_sepolia,M2 rerata,1,1,798521.400000,gas,SD 7.151561; median 798525.000000; 30 ulangan; ulangan nol > 0: 0
+gas_sepolia,M2 rerata,1,10,6790859.533333,gas,SD 39411.956243; median 6798051.000000; 30 ulangan; ulangan nol > 0: 1
+gas_sepolia,M2 rerata,1,50,33455378.733333,gas,SD 27374.370433; median 33462559.000000; 30 ulangan; ulangan nol > 0: 2
+gas_sepolia,M2 rerata,1,100,66735675.666667,gas,SD 73510.047843; median 66793095.000000; 30 ulangan; ulangan nol > 0: 13
+gas_sepolia,M3 rerata,1,1,29971.200000,gas,SD 4.381780; median 29972.000000; 30 ulangan
+gas_sepolia,M3 rerata,1,10,29971.200000,gas,SD 4.381780; median 29972.000000; 30 ulangan
+gas_sepolia,M3 rerata,1,50,29971.200000,gas,SD 4.381780; median 29972.000000; 30 ulangan
+gas_sepolia,M3 rerata,1,100,29971.200000,gas,SD 4.381780; median 29972.000000; 30 ulangan
+gas_sepolia,M2 rerata,2,1,799377.200000,gas,SD 10.886246; median 799380.000000; 30 ulangan; ulangan nol > 0: 0
+gas_sepolia,M2 rerata,2,10,6797571.466667,gas,SD 19705.836607; median 6801162.000000; 30 ulangan; ulangan nol > 0: 1
+gas_sepolia,M2 rerata,2,50,33454165.200000,gas,SD 59442.695146; median 33475732.000000; 30 ulangan; ulangan nol > 0: 4
+gas_sepolia,M2 rerata,2,100,66783055.066667,gas,SD 76780.127082; median 66819012.000000; 30 ulangan; ulangan nol > 0: 7
+gas_sepolia,M3 rerata,2,1,29993.200000,gas,SD 4.381780; median 29994.000000; 30 ulangan
+gas_sepolia,M3 rerata,2,10,29993.200000,gas,SD 4.381780; median 29994.000000; 30 ulangan
+gas_sepolia,M3 rerata,2,50,29993.200000,gas,SD 4.381780; median 29994.000000; 30 ulangan
+gas_sepolia,M3 rerata,2,100,29993.200000,gas,SD 4.381780; median 29994.000000; 30 ulangan
+gas_sepolia,M2 rerata,3,1,130750.200000,gas,SD 4.381780; median 130751.000000; 30 ulangan
+gas_sepolia,M2 rerata,3,10,130750.200000,gas,SD 4.381780; median 130751.000000; 30 ulangan
+gas_sepolia,M2 rerata,3,50,130750.200000,gas,SD 4.381780; median 130751.000000; 30 ulangan
+gas_sepolia,M2 rerata,3,100,130750.200000,gas,SD 4.381780; median 130751.000000; 30 ulangan
+gas_sepolia,M3 rerata,3,1,29993.200000,gas,SD 4.381780; median 29994.000000; 30 ulangan
+gas_sepolia,M3 rerata,3,10,29993.200000,gas,SD 4.381780; median 29994.000000; 30 ulangan
+gas_sepolia,M3 rerata,3,50,29993.200000,gas,SD 4.381780; median 29994.000000; 30 ulangan
+gas_sepolia,M3 rerata,3,100,29993.200000,gas,SD 4.381780; median 29994.000000; 30 ulangan
+garis_osaka,M2 kemiringan (gas per berkas tambahan),1,1;100,138899.241751,gas,garis turunan dari rerata n = 1 dan n = 100
+garis_osaka,M2 titik potong,1,,49980.158249,gas,garis turunan
+garis_osaka,M2 simpangan titik tengah,1,10;50,0.013669;0.027943,persen,(terukur - garis) / garis x 100
+garis_osaka,M2 kemiringan (gas per berkas tambahan),2,1;100,139164.783838,gas,garis turunan dari rerata n = 1 dan n = 100
+garis_osaka,M2 titik potong,2,,49909.882828,gas,garis turunan
+garis_osaka,M2 simpangan titik tengah,2,10;50,0.049956;0.018222,persen,(terukur - garis) / garis x 100
+garis_sepolia,M2 kemiringan (gas per berkas tambahan),1,1;100,666031.861279,gas,garis turunan dari rerata n = 1 dan n = 100
+garis_sepolia,M2 titik potong,1,,132489.538721,gas,garis turunan
+garis_sepolia,M2 simpangan titik tengah,1,10;50,-0.028686;0.063696,persen,(terukur - garis) / garis x 100
+garis_sepolia,M2 kemiringan (gas per berkas tambahan),2,1;100,666501.796633,gas,garis turunan dari rerata n = 1 dan n = 100
+garis_sepolia,M2 titik potong,2,,132875.403367,gas,garis turunan
+garis_sepolia,M2 simpangan titik tengah,2,10;50,-0.004735;-0.011358,persen,(terukur - garis) / garis x 100
+sepolia_osaka,M2 rasio Sepolia/osaka,1,1,4.227679,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,1,10,4.718597,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,1,50,4.781459,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,1,100,4.787384,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,1,1,1.041708,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,1,10,1.041708,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,1,50,1.041708,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,1,100,1.041708,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,2,1,4.227839,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,2,10,4.713080,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,2,50,4.772740,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,2,100,4.781698,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,2,1,1.041677,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,2,10,1.041677,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,2,50,1.041677,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,2,100,1.041677,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,3,1,2.683145,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,3,10,2.683145,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,3,50,2.683145,kali,rasio rerata
+sepolia_osaka,M2 rasio Sepolia/osaka,3,100,2.683145,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,3,1,1.041677,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,3,10,1.041677,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,3,50,1.041677,kali,rasio rerata
+sepolia_osaka,M3 rasio Sepolia/osaka,3,100,1.041677,kali,rasio rerata
+sepolia_osaka,M2 rasio kemiringan Sepolia/osaka,1,1;100,4.795072,kali,garis turunan
+sepolia_osaka,M2 rasio kemiringan Sepolia/osaka,2,1;100,4.789299,kali,garis turunan
+antarvarian,M2 rasio Varian 1/Varian 3,osaka,1,3.876023,kali,pola saja untuk osaka (K40)
+antarvarian,M2 rasio Varian 1/Varian 3,osaka,10,29.533416,kali,pola saja untuk osaka (K40)
+antarvarian,M2 rasio Varian 1/Varian 3,osaka,50,143.584407,kali,pola saja untuk osaka (K40)
+antarvarian,M2 rasio Varian 1/Varian 3,osaka,100,286.062941,kali,pola saja untuk osaka (K40)
+antarvarian,M2 rasio Varian 1/Varian 3,sepolia,1,6.107229,kali,pola saja untuk osaka (K40)
+antarvarian,M2 rasio Varian 1/Varian 3,sepolia,10,51.937661,kali,pola saja untuk osaka (K40)
+antarvarian,M2 rasio Varian 1/Varian 3,sepolia,50,255.872486,kali,pola saja untuk osaka (K40)
+antarvarian,M2 rasio Varian 1/Varian 3,sepolia,100,510.405917,kali,pola saja untuk osaka (K40)
+m6,M6 10 KB ke 10 MB (rerata),3,,6.693267;6.563333,ms,rerata; perubahan -1.941254 persen; kemiringan -0.013006 ms/MB; sesi 4
+m6,M6 10 KB ke 10 MB (median),3,,6.731500;6.378500,ms,median; perubahan -5.244002 persen; kemiringan -0.035335 ms/MB; sesi 4
+batas,terbesar berhasil menurut eth_estimateGas,1,211,141907892,gas,terkecil gagal 212; 12 kali perkiraan; perkiraan_batas.csv
+batas,"gas pada batas, turunan garis median",1,211,140787006.818182,gas,K40 keputusan kedua; median n = 1 dan n = 100
+batas,"gas pada batas, turunan garis rerata",1,211,140665212.268687,gas,pelengkap; garis rerata AN4
+batas,terbesar berhasil menurut eth_estimateGas,2,210,141289135,gas,terkecil gagal 211; 13 kali perkiraan; perkiraan_batas.csv
+batas,"gas pada batas, turunan garis median",2,210,140174158.666667,gas,K40 keputusan kedua; median n = 1 dan n = 100
+batas,"gas pada batas, turunan garis rerata",2,210,140098252.696296,gas,pelengkap; garis rerata AN4

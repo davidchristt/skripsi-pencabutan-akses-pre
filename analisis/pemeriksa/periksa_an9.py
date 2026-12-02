@@ -2,10 +2,11 @@
 r"""Pemeriksa AN9 (langkah 7.6): cocokkan keluaran AN9 dengan sumbernya, ditulis terpisah dari an9.py.
 
 Tidak mengimpor an1, an2, an3, an9, atau an9_data. Membaca keluaran AN9 (an9_klaim.csv, an9_bukti.csv,
-an9_kualitatif.csv, an9_kuantitatif.csv, an9_pemanasan.csv, an9_pemeriksaan.csv, an9_tabel.md) dan sumbernya
-(CSV pengukuran osaka dan sepolia, pengecualian_data.csv, an4_garis.csv, perkiraan_batas.csv), lalu menghitung
-ulang angka dan memeriksa susunan klaim. Angka Romel diketik ulang dari Tabel 3 (hal. 10) dan angka K40
-keputusan kedua dan ketiga dari Catatan Keputusan. Jalankan dari folder sistem:
+an9_kualitatif.csv, an9_kuantitatif.csv, an9_pemanasan.csv, an9_persiapan.csv, an9_pemeriksaan.csv,
+an9_tabel.md) dan sumbernya (CSV pengukuran osaka dan sepolia, persiapan.csv osaka dan Sepolia,
+pengecualian_data.csv, an4_garis.csv, perkiraan_batas.csv), lalu menghitung ulang angka dan memeriksa susunan
+klaim. Angka Romel diketik ulang dari Tabel 3 (hal. 10) dan angka K40 keputusan kedua dan ketiga dari Catatan
+Keputusan; bagian 6 menurut K42 keputusan ketiga (Catatan Keputusan versi 63). Jalankan dari folder sistem:
 
     py -3.12 analisis\pemeriksa\periksa_an9.py
 """
@@ -33,13 +34,17 @@ ACUAN_SIDIK = {
     "results/analisis/an4_garis.csv": "7e6c821c8272761b43a56edcd3f7d0831572046b82e533533df4715c16007038",
     "results/tahap6/pasca-pengukuran/perkiraan_batas.csv":
         "9b34a5b1dfd67aa692ef857c1de831e4648e3a8be32a0965c32fbcc5bf19501a",
+    # K42 keputusan ketiga: data persiapan osaka (commit e9d5a69) dan Sepolia (commit be91204)
+    "results/pengukuran/osaka/persiapan.csv": "17a326eedc8363c0e0f5d5f03918262b1ee3aff4dd600958f9b421c5c4a8d3d7",
+    "results/pengukuran/sepolia/persiapan.csv": "b7cd957a6ab3ba4061f4428aaea88d3c404bae6fc6972bf5f9abea8eb930005b",
 }
 ROMEL = {"addRecord (first)": 183742, "addRecord (subsequent)": 166542, "grantPermissionBySig": 78331,
          "revokePermission": 31204}  # Tabel 3 Romel, hal. 10
 K40_TEKS = ("28.771", "28.793", "48.730", "138.899", "666.032", "4,23", "4,79", "2,68", "+4,2%", "140,8", "140,2",
             "211", "210", "120 berkas")
 STATUS = {"sesuai", "sebagian", "berbeda", "tidak ditemukan", "di luar sumber", "belum terverifikasi"}
-HALAMAN = {"xia": (-1, 1, 16), "dub": (649, 650, 659), "romel": (0, 1, 14), "rod": (0, 1, 16)}
+HALAMAN = {"xia": (-1, 1, 16), "dub": (649, 650, 659), "romel": (0, 1, 14), "rod": (0, 1, 16),
+           "ettp": (0, 1, 24)}  # ettp: teks lengkap Ettaloui, 24 halaman (K42 keputusan keenam)
 WEB = {"eren", "ett", "ettw", "springer"}
 T = range(1, 101)
 gagal = []
@@ -203,6 +208,49 @@ def main():
         cek(f"pemanasan V{r['varian']} {r['sel']}", "|".join(harap), "|".join(hasil))
     cek("pemanasan: berkas pasien sebelumnya >= 1 pada semua sel", "ya",
         "ya" if all(int(r["berkas_pasien_sebelumnya"]) >= 1 for r in pm) else "tidak")
+
+    # ------------------------------------------------ an9_persiapan.csv (K42 keputusan ketiga)
+    pr = baca(f"{H}/an9_persiapan.csv")
+    harap_p = []
+    for data in ("osaka", "sepolia"):
+        R = baca(f"results/pengukuran/{data}/persiapan.csv")
+        for v in ("1", "2", "3"):
+            Rv = sorted((r for r in R if r["varian"] == v), key=lambda r: r["waktu"])
+
+            def ambil(pasien, rr, pertama):
+                return [Q(r["nilai"]) for r in Rv if catatan(r["catatan"])["pasien"] == pasien
+                        and r["ukuran_berkas"] == "10240" and r["jumlah_penerima"] == rr
+                        and (r["jumlah_berkas_pasien"] == "0") == pertama
+                        and (pertama or catatan(r["catatan"]).get("nol") != "1")]
+            pp, gab = [], []
+            for pasien in ("account1", "pasien-m2-n10", "pasien-m2-n50"):
+                a, b = ambil(pasien, "0", True), ambil(pasien, "0", False)
+                me = Q(statistics.median(b))
+                pp.append(a[0])
+                gab += b
+                harap_p.append([data, v, "pasien", pasien, "0", enam(a[0]), "berkas berikutnya pasien yang sama",
+                                str(len(b)), enam(min(b)), enam(max(b)), enam(me), enam(a[0] - me),
+                                enam((a[0] - me) / me * 100), ""])
+            r0 = Rv[0]
+            c0 = catatan(r0["catatan"])
+            sama = ambil(c0["pasien"], r0["jumlah_penerima"], False)
+            pemb, dasar = (sama, "berkas 10 KB berikutnya pasien yang sama") if sama else \
+                (gab, "berkas berikutnya ketiga pasien")
+            x, me = Q(r0["nilai"]), Q(statistics.median(pemb))
+            harap_p.append([data, v, "kontrak", c0["pasien"], r0["jumlah_penerima"], enam(x), dasar, str(len(pemb)),
+                            enam(min(pemb)), enam(max(pemb)), enam(me), enam(x - me), enam((x - me) / me * 100),
+                            enam(x - Q(statistics.median(pp))) if r0["jumlah_penerima"] == "0" else ""])
+    cek("persiapan: 24 baris (dua data x tiga varian x empat baris)", 24, len(pr))
+    for h_, r in zip(harap_p, pr):
+        cek(f"persiapan {r['data']} V{r['varian']} {r['kelompok']} {r['pasien']}", "|".join(h_), "|".join(r.values()))
+    osk = [r for r in pr if r["data"] == "osaka"]
+    cek("persiapan osaka: selisih per pasien 17.000 sampai 17.200 gas; kontrak menambah 17.000 sampai 17.200",
+        "ya", "ya" if all(17000 <= Q(r["selisih"]) <= 17200 for r in osk if r["kelompok"] == "pasien")
+        and all(17000 <= Q(r["selisih_terhadap_berkas_pertama_pasien"]) <= 17200 for r in osk
+                if r["kelompok"] == "kontrak") else "tidak")
+    cek("persiapan: berkas pertama kontrak osaka pasien-m2-n1 r=0; Sepolia pasien-d1-r1 r=1", "ya",
+        "ya" if [(r["data"], r["pasien"], r["jumlah_penerima"]) for r in pr if r["kelompok"] == "kontrak"] ==
+        [("osaka", "pasien-m2-n1", "0")] * 3 + [("sepolia", "pasien-d1-r1", "1")] * 3 else "tidak")
     ukur6 = (AKAR / "blockchain/pengukuran/ukur6.js").read_text(encoding="utf-8").replace("\r\n", "\n")
     blok = ukur6[ukur6.index('if (u.jenis === "d1") {'):]
     cek("ukur6.js: jumlahBerkas dihitung sebelum daftarBerkas", "ya",
@@ -255,6 +303,22 @@ def main():
     cek("md: tanpa angka hasil Rodrigues", "-", ",".join(re.findall(
         r"(?<![\d.,])(1\.?154|3\.?870|2\.?715|869|188|903|2\.?529|1\.?245|2\.?877|342|348)(?![\d.,])", t)) or "-")
     cek("md: tanpa angka simulasi 196/195", 0, len(re.findall(r"(?<![\d.,])19[56](?![\d.,])", t)))
+    bag6 = t[t.index("## 6. "):t.index("## 7. ")]
+    cek("md bagian 6: judul K42 ketiga, tiga subbagian, label K42", "ya", "ya" if all(x in bag6 for x in (
+        "## 6. Pola berkas pertama–berikutnya dan `addRecord` Romel (K42 keputusan ketiga; K24 alasan 4)",
+        "### 6.1 Data persiapan `osaka` (pembanding Romel)", "### 6.2 Data persiapan Sepolia (temuan)",
+        "### 6.3 Lampiran: pemanasan D1 (protokol K24)",
+        "Pengamatan satu transaksi per pasien dari data persiapan, bukan ulangan; data pendukung `osaka`",
+        "penyebab pada Romel tidak dapat diperiksa karena kodenya tidak lengkap",
+        "K24 alasan 4 tidak dipenuhi oleh pemanasan", "Protokol K24 tidak berubah")) else "tidak")
+    kurang = [r for r in pr if r["kelompok"] == "pasien" and not any(
+        ln.startswith(f"| {r['varian']} | `{r['pasien']}` |") and f"| {r['n_pembanding']}, " in ln for ln in bag6.split("\r\n"))]
+    cek("md bagian 6: setiap baris pasien an9_persiapan.csv ada di tabel", "-", ",".join(
+        f"{r['data']}:{r['varian']}:{r['pasien']}" for r in kurang) or "-")
+    cek("md bagian 8: keterbatasan Ettaloui diganti; nomor 5 data persiapan", "ya", "ya" if
+        "3. Kutipan halaman web (Eren dan Springer) tidak bergambar." in t and "5. Pembanding pertama–berikutnya "
+        "memakai pengamatan satu transaksi per pasien dari data persiapan, bukan ulangan" in t
+        and "Teks lengkap Ettaloui et al. (2024) belum dibaca" not in t else "tidak")
     pe = baca(f"{H}/an9_pemeriksaan.csv")
     cek("an9_pemeriksaan: semua sesuai", f"{len(pe)}|0", f"{len(pe)}|{sum(1 for r in pe if r['status'] != 'sesuai')}")
     print(f"Pemeriksa AN9: {len(gagal)} tidak sesuai.")

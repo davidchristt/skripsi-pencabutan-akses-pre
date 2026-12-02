@@ -131,23 +131,18 @@ Dihasilkan `analisis/an6.py` (Tahap 7, K41 AN6 dan T8). Varian 1 adalah kondisi 
 
 ## 4. Matriks cakupan STRIDE (K41 T8)
 
-[FAKTA] Kolom kategori, deskripsi ancaman, komponen, dan properti: Tabel 3.1 (hal. 61–62) apa adanya. [USULAN] Kolom pengujian dan status cakupan: pemetaan Sistem D, ditinjau chat utama. [HASIL] Kolom hasil per varian diambil dari bagian 1–2.
+[FAKTA] Kolom kategori, deskripsi ancaman, komponen, dan properti: Tabel 3.1 (hal. 61–62) apa adanya, kecuali dua baris bertanda “[revisi Tabel 3.1 (R34)]”, yang bunyinya ditetapkan K42 keputusan pertama dan bukan kutipan proposal. [FAKTA, K42 keputusan pertama] Kolom pengujian dan status cakupan: pemetaan Sistem D yang disahkan chat utama, dengan S3 dan S6 pada kedua baris *Tampering* itu. [HASIL] Kolom hasil per varian diambil dari bagian 1–3.
 
 | Kategori | Deskripsi ancaman | Komponen terdampak | Properti keamanan | Diuji dengan | Varian 1 | Varian 2 | Varian 3 | Status cakupan | Catatan |
 |---|---|---|---|---|---|---|---|---|---|
 | *Spoofing* | Pihak tidak berwenang menyamar sebagai pemilik data untuk memberikan izin akses | *Smart contract*, aplikasi klien | Keabsahan pemberi izin | S4, S5, I1 | S4 gagal; S5 gagal (protokol); I1 lulus | S4 gagal; S5 gagal (protokol); I1 lulus | S4 gagal; S5 gagal (protokol); I1 lulus | Diuji pada *smart contract*; aplikasi klien di luar lingkup | S4 memuat percobaan pihak luar; S5 mengirim ulang transaksi pemberian izin milik pasien |
 | *Tampering* | Perubahan isi berkas rekam medis pada penyimpanan maupun saat pertukaran | IPFS, aplikasi klien | Integritas data | — | — | — | — | Di luar lingkup | Tanpa skenario. Rancangan, tidak diuji: isi berkas dienkripsi AES-256-GCM, CID berbasis isi, dan *hash* versi tercatat di kontrak. I4 hanya menyangkut riwayat versi di kontrak |
+| *Tampering* [revisi Tabel 3.1 (R34)] | Penyalipan urutan transaksi sehingga transaksi pihak yang izinnya sedang dicabut tereksekusi sebelum transaksi pencabutan [revisi Tabel 3.1 (R34)] | *Smart contract* [revisi Tabel 3.1 (R34)] | Integritas data (catatan izin dan riwayat versi) [revisi Tabel 3.1 (R34)] | S3 | S3 berhasil | S3 berhasil | S3 berhasil | Diuji; tidak ditangani di kode (K34 keputusan ketiga) | Pemegang hak tulis yang sedang dicabut, Hardhat lokal, tiga jalan (K26). *Front-running* terhadap transaksi pemberian izin tidak diuji dan masuk daftar penyimpangan nomor 6 (K42 keputusan pertama dan ketujuh) |
+| *Tampering* [revisi Tabel 3.1 (R34)] | Pemanggilan ulang fungsi sebelum pemanggilan sebelumnya selesai sehingga keadaan kontrak menjadi tidak konsisten [revisi Tabel 3.1 (R34)] | *Smart contract* [revisi Tabel 3.1 (R34)] | Integritas data (catatan izin dan riwayat versi) [revisi Tabel 3.1 (R34)] | S6 | S6 tidak berlaku | S6 tidak berlaku | S6 tidak berlaku | Tidak berlaku, dengan tiga bukti (K26; K28 keputusan kedua) | Tiga bukti: pemindaian kode terpasang tanpa *opcode* pemanggilan eksternal (bagian 3), detektor *reentrancy* Slither dan Mythril tanpa temuan (bagian 1), dan tanpa pemanggilan eksternal tidak ada titik masuk ulang |
 | *Repudiation* | Penyangkalan atas aktivitas akses maupun perubahan izin yang telah dilakukan | *Smart contract* | Keterlacakan aktivitas | — | — | — | — | Di luar lingkup | Tanpa skenario. Rancangan, tidak diuji: perubahan izin dan berkas tercatat sebagai transaksi dan *event* di rantai; pembacaan tidak berbentuk transaksi (K28 keputusan keempat) |
 | *Information disclosure* | Pembacaan isi rekam medis oleh pihak yang izinnya telah dicabut | Layanan enkripsi dan pengelolaan kunci | Kerahasiaan rekam medis | S1a, S1b, S2, S2-sub, S2-proxy | S1a berhasil; S1b berhasil; S2 berhasil | S1a berhasil; S1b berhasil; S2 gagal | S1a berhasil; S1b berhasil; S2 gagal; S2-sub gagal; S2-proxy gagal | Diuji (inti penelitian, hal. 62) | S1a dan S1b berhasil pada ketiga varian: bahan yang sudah diperoleh sebelum pencabutan tidak dapat ditarik kembali (hal. 80). Tabel 3.1 tidak memuat *proxy* sebagai komponen (K6) |
 | *Denial of service* | Berkas rekam medis tidak dapat diakses karena ketidaktersediaan simpul penyimpan | IPFS | Ketersediaan data | — | — | — | — | Di luar lingkup | Tanpa skenario |
 | *Elevation of privilege* | Penerima izin memperoleh kewenangan meneruskan izin kepada pihak lain | *Smart contract* | Keabsahan pemberi izin | S4, I1 | S4 gagal; I1 lulus | S4 gagal; I1 lulus | S4 gagal; I1 lulus | Diuji untuk catatan izin di kontrak | S4 memuat percobaan Rumah Sakit dan Dokter. Jalur bahan kunci di luar catatan izin adalah pengamatan, bukan baris M8 (K28 keputusan keempat; K34 keputusan kedua): `daftarBerkas` pada Varian 1; `daftarBerkas` dan `tambahVersi` pada Varian 2; pada Varian 3 berganti bentuk menjadi asumsi penulis (K6) |
-
-Kelas serangan yang ditetapkan proposal hal. 62 tetapi tidak memiliki baris padanan di Tabel 3.1:
-
-| Kelas serangan | Skenario | Varian 1 | Varian 2 | Varian 3 | Status | Catatan |
-|---|---|---|---|---|---|---|
-| *Front-running* terhadap transaksi pencabutan izin | S3 | S3 berhasil | S3 berhasil | S3 berhasil | Kategori STRIDE belum ditetapkan; pertanyaan untuk chat utama | Tabel 3.1 tidak memuat baris padanannya; hal. 62 menyebut kelas serangan ditetapkan berdasarkan matriks |
-| *Reentrancy* pada fungsi dengan pemanggilan eksternal | S6 | S6 tidak berlaku | S6 tidak berlaku | S6 tidak berlaku | Kategori STRIDE belum ditetapkan; pertanyaan untuk chat utama | Tabel 3.1 tidak memuat baris padanannya; hal. 62 menyebut kelas serangan ditetapkan berdasarkan matriks |
 
 [FAKTA] Proposal hal. 62: kategori selain *information disclosure* dan *elevation of privilege* tetap dipetakan untuk menunjukkan cakupan, meskipun tidak seluruhnya diuji. T8: kategori yang tidak diuji ditandai di luar lingkup.
 
@@ -159,7 +154,7 @@ Kelas serangan yang ditetapkan proposal hal. 62 tetapi tidak memiliki baris pada
 |---|---|---|
 | S1 dan S2 di *testnet* (Tabel 3.2, hal. 71) | Sepolia, satu jalan resmi per varian; S1 dirinci menjadi S1a dan S1b; tiga jalan Hardhat lokal sebagai pembanding (K25; K26; bagian 2) | Sesuai |
 | Tidak ada di proposal | S2-sub dan S2-proxy pada Varian 3 sebagai baris M1/M8 resmi (K5; K38 keputusan ketiga) | Tambahan; Tabel 3.2 diperluas lewat R18 |
-| S3 *front-running* terhadap transaksi pencabutan izin (Tabel 3.2); hal. 62 dan 71 juga menyebut transaksi pemberian izin | Pemegang hak tulis yang sedang dicabut, Hardhat lokal, tiga jalan (K26) | Sesuai Tabel 3.2; *front-running* atas transaksi pemberian izin tidak diuji |
+| S3 *front-running* terhadap transaksi pencabutan izin (Tabel 3.2); hal. 62 dan 71 juga menyebut transaksi pemberian izin | Pemegang hak tulis yang sedang dicabut, Hardhat lokal, tiga jalan (K26) | Sesuai Tabel 3.2; *front-running* atas transaksi pemberian izin tidak diuji: hal. 62 dan 71 diselaraskan dengan Tabel 3.2 (R34), dan hal ini masuk daftar penyimpangan nomor 6 (K42 keputusan pertama dan ketujuh) |
 | S4 *access control bypass* (Tabel 3.2) | Enam percobaan; Varian 3 tiga percobaan (K26; K38 keputusan kedua) | Sesuai |
 | S5 *replay* (Tabel 3.2; batasan masalah nomor 5) | Pengiriman ulang transaksi mentah, ditolak di lapisan protokol (K26) | Menyimpang; disampaikan ke pembimbing bersama sistem jadi (Catatan Keputusan bagian 6) |
 | S6 *reentrancy* (Tabel 3.2; batasan masalah nomor 5) | Tidak berlaku, dengan tiga bukti (K26; K28 keputusan kedua) | Menyimpang; disampaikan ke pembimbing bersama sistem jadi (Catatan Keputusan bagian 6) |
@@ -167,5 +162,5 @@ Kelas serangan yang ditetapkan proposal hal. 62 tetapi tidak memiliki baris pada
 | Kriteria keberhasilan ditetapkan sebelum pengujian (hal. 72) | Hasil dinilai dengan kriteria Tabel 3.2 tanpa perubahan (K34 keputusan ketiga, alasan 1) | Sesuai |
 | M7 dari laporan Slither, Mythril, Echidna (Tabel 3.3, hal. 78) | Ketiga perangkat pada ketiga varian, parameter K29 | Sesuai |
 | Matriks temuan: jenis kerentanan, tingkat keparahan, komponen (hal. 79); pemetaan ke kategori umum (hal. 73) | 0 temuan, matriks tanpa baris; cakupan Mythril dilaporkan (K29) | Sesuai, dalam batas cakupan |
-| Matriks pemodelan ancaman untuk menunjukkan cakupan (hal. 79) | Bagian 4 | Sesuai; tempat S3 dan S6 menunggu chat utama |
+| Matriks pemodelan ancaman untuk menunjukkan cakupan (hal. 79) | Bagian 4 | Sesuai, dengan revisi Tabel 3.1 (R34) |
 | Status skenario sebelum dan sesudah penguatan (hal. 79–80) | Bagian 2 | Sesuai |

@@ -6,6 +6,8 @@ sidik:results/analisis/an6_m7.csv,isi sama dengan berkas ter-commit,c08f5a5ea46a
 sidik:results/tahap6/pasca-pengukuran/perkiraan_batas.csv,isi sama dengan berkas ter-commit,9b34a5b1dfd67aa692ef857c1de831e4648e3a8be32a0965c32fbcc5bf19501a,9b34a5b1dfd67aa692ef857c1de831e4648e3a8be32a0965c32fbcc5bf19501a,sesuai
 sidik:blockchain/pengukuran/ukur6.js,isi sama dengan berkas ter-commit,ad9864f18e703691517814d426b3cd28c41e57d4ddafacfcdd1bc72e78e5e6dc,ad9864f18e703691517814d426b3cd28c41e57d4ddafacfcdd1bc72e78e5e6dc,sesuai
 sidik:blockchain/pengukuran/rencana6.js,isi sama dengan berkas ter-commit,38f937dc004cf822f8f4622987047669a8dbe164e5effbbdf2d0d1c5947e56bf,38f937dc004cf822f8f4622987047669a8dbe164e5effbbdf2d0d1c5947e56bf,sesuai
+sidik:results/pengukuran/osaka/persiapan.csv,isi sama dengan berkas ter-commit,17a326eedc8363c0e0f5d5f03918262b1ee3aff4dd600958f9b421c5c4a8d3d7,17a326eedc8363c0e0f5d5f03918262b1ee3aff4dd600958f9b421c5c4a8d3d7,sesuai
+sidik:results/pengukuran/sepolia/persiapan.csv,isi sama dengan berkas ter-commit,b7cd957a6ab3ba4061f4428aaea88d3c404bae6fc6972bf5f9abea8eb930005b,b7cd957a6ab3ba4061f4428aaea88d3c404bae6fc6972bf5f9abea8eb930005b,sesuai
 sidik:results/pengukuran/osaka/varian1.csv,isi sama dengan berkas ter-commit,18f8d7b5d83c07d5f485db0fa94f72bf8b01e4a27bd8df16fbc1aa0430c04fbc,18f8d7b5d83c07d5f485db0fa94f72bf8b01e4a27bd8df16fbc1aa0430c04fbc,sesuai
 sidik:results/pengukuran/osaka/varian2.csv,isi sama dengan berkas ter-commit,147035d618aa3b7cded74a864dac43b7c9360657cf5604983f2f4ea044acd6af,147035d618aa3b7cded74a864dac43b7c9360657cf5604983f2f4ea044acd6af,sesuai
 sidik:results/pengukuran/osaka/varian3.csv,isi sama dengan berkas ter-commit,727321ceb8441160fe79bf492ec6d451caee8500c61c737ee3e9e68be1096ce5,727321ceb8441160fe79bf492ec6d451caee8500c61c737ee3e9e68be1096ce5,sesuai
@@ -124,6 +126,33 @@ pemanasan:selisih pemanasan terhadap median kurang dari 100 gas pada 24 sel,seli
 pemanasan:pasien sudah memiliki berkas saat pemanasan (jumlah_berkas_pasien >= 1),pasien sudah memiliki berkas saat pemanasan (jumlah_berkas_pasien >= 1),ya,ya,sesuai
 pemanasan:ukur6.js: jumlahBerkas dibaca sebelum transaksi daftarBerkas D1,ukur6.js: jumlahBerkas dibaca sebelum transaksi daftarBerkas D1,ya,ya,sesuai
 pemanasan:rencana6.js: dua slot tambahan untuk berkas pertama kontrak dan berkas pertama pasien,rencana6.js: dua slot tambahan untuk berkas pertama kontrak dan berkas pertama pasien,ya,ya,sesuai
+persiapan:osaka:baris,semua baris D1 dengan catatan persiapan=ya,ya,ya,sesuai
+persiapan:osaka:1:account1,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:1:pasien-m2-n10,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:1:pasien-m2-n50,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:1:kontrak,"transaksi paling awal adalah berkas pertama pasiennya, 10 KB",ya,ya,sesuai
+persiapan:osaka:2:account1,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:2:pasien-m2-n10,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:2:pasien-m2-n50,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:2:kontrak,"transaksi paling awal adalah berkas pertama pasiennya, 10 KB",ya,ya,sesuai
+persiapan:osaka:3:account1,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:3:pasien-m2-n10,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:3:pasien-m2-n50,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:osaka:3:kontrak,"transaksi paling awal adalah berkas pertama pasiennya, 10 KB",ya,ya,sesuai
+persiapan:sepolia:baris,semua baris D1 dengan catatan persiapan=ya,ya,ya,sesuai
+persiapan:sepolia:1:account1,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:1:pasien-m2-n10,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:1:pasien-m2-n50,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:1:kontrak,"transaksi paling awal adalah berkas pertama pasiennya, 10 KB",ya,ya,sesuai
+persiapan:sepolia:2:account1,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:2:pasien-m2-n10,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:2:pasien-m2-n50,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:2:kontrak,"transaksi paling awal adalah berkas pertama pasiennya, 10 KB",ya,ya,sesuai
+persiapan:sepolia:3:account1,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:3:pasien-m2-n10,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:3:pasien-m2-n50,satu berkas pertama dan berkas berikutnya yang semuanya lebih murah,ya,ya,sesuai
+persiapan:sepolia:3:kontrak,"transaksi paling awal adalah berkas pertama pasiennya, 10 KB",ya,ya,sesuai
+persiapan:rencana6,rencana6.js memuat SLOT_BARU = 97_920n (cadangan gas per slot baru),ya,ya,sesuai
 md:kode,"setiap kode K01-K25, Q01-Q15, dan L01-L03 muncul di tabel",-,-,sesuai
 md:pelindungan,tidak ada kata “perlindungan” (instruksi Project),0,0,sesuai
 md:alamat,tidak ada alamat atau hash berawalan 0x,0,0,sesuai

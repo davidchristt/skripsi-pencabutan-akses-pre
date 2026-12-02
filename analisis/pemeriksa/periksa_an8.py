@@ -4,7 +4,8 @@ r"""Pemeriksa AN8 (langkah 7.5): cocokkan keluaran AN8 dengan sumbernya, ditulis
 Tidak mengimpor an1 atau an8. Membaca keluaran an8 (an8_kutipan.csv, an8_pasal.csv, an8_pemeriksaan.csv,
 an8_tabel.md) dan sumbernya (an6_skenario.csv, an6_m7.csv, an3_selisih.csv, log skenario Sepolia jalan 1,
 kode kontrak), lalu menghitung ulang label dan bukti. Kutipan Pasal 11 dan Pasal 16 ayat (2) huruf a
-dicocokkan dengan bunyi di Catatan Keputusan versi 61 (butir verifikasi 16). Jalankan dari folder sistem:
+dicocokkan dengan bunyi di Catatan Keputusan versi 61 (butir verifikasi 16). Kutipan U16-U21 dan empat baris
+keterbatasan diperiksa menurut K42 keputusan kedua (Catatan Keputusan versi 63). Jalankan dari folder sistem:
 
     py -3.12 analisis\pemeriksa\periksa_an8.py
 """
@@ -32,7 +33,9 @@ ACUAN_SIDIK = {
 }
 # Halaman menurut Rancangan AN8 (K41 T9) dan K41 tambahan versi 61.
 HALAMAN = {"U1": "5", "U2": "6", "U3": "6", "U4": "6", "U5": "8", "U6": "8", "U7": "8", "U8": "9", "U9": "9",
-           "U10": "14", "U11": "15–16", "U12": "16", "U13": "16", "U14": "17", "U15": "17"}
+           "U10": "14", "U11": "15–16", "U12": "16", "U13": "16", "U14": "17", "U15": "17",
+           # K42 keputusan kedua (hal. 9, 13, 17; Pasal 16 ayat (1) dan Pasal 43 dibaca dari gambar hal. 8 dan 18)
+           "U16": "8", "U17": "9", "U18": "13", "U19": "17", "U20": "18", "U21": "18"}
 # Bunyi menurut Catatan Keputusan versi 61, butir verifikasi 16.
 CK61 = {"U4": "Subjek Data Pribadi berhak menunda atau membatasi pemrosesan Data Pribadi secara proporsional "
               "sesuai dengan tujuan pemrosesan Data Pribadi.",
@@ -42,18 +45,26 @@ POKOK = {"U1": "data dan informasi kesehatan", "U2": "menghapus", "U3": "menarik
          "U7": "menjamin hak Subjek Data Pribadi", "U8": "pengaksesan yang tidak sah",
          "U9": "dapat dibuktikan secara jelas", "U10": "perekaman terhadap seluruh kegiatan pemrosesan",
          "U11": "langkah teknis operasional", "U12": "diakses secara tidak sah",
-         "U13": "sistem keamanan", "U14": "menghentikan pemrosesan", "U15": "3 x 24"}
+         "U13": "sistem keamanan", "U14": "menghentikan pemrosesan", "U15": "3 x 24",
+         "U16": "transfer, penyebarluasan, atau pengungkapan", "U18": "terbatas dan spesifik, sah secara hukum, dan transparan",
+         "U20": "penarikan kembali persetujuan pemrosesan Data Pribadi", "U21": "Penghapusan Data Pribadi"}
+# Frasa yang dikutip K42 keputusan kedua (Catatan Keputusan versi 63).
+K42 = {"U19": "baik sebagian maupun seluruhnya", "U17": "kecuali ditentukan lain oleh peraturan perundang-undangan"}
 # Pemetaan yang disahkan (Rancangan AN8; K41 keputusan ketiga), dengan ketentuan Pasal 16 ayat (2) dipecah.
 PETA = {"P4": ("Pasal 4 ayat (2) huruf a", "U1", "justifikasi"), "P8": ("Pasal 8", "U2", "keterbatasan"),
         "P9": ("Pasal 9", "U3", "kemampuan"), "P11": ("Pasal 11", "U4", "keterbatasan"),
         "P16a": ("Pasal 16 ayat (2) huruf a", "U5 U6", "keterbatasan"),
         "P16c": ("Pasal 16 ayat (2) huruf c", "U5 U7", "kemampuan"),
         "P16e": ("Pasal 16 ayat (2) huruf e", "U5 U8", "kemampuan"),
+        "P16g": ("Pasal 16 ayat (2) huruf g", "U5 U17", "keterbatasan"),  # K42 keputusan kedua
         "P16h": ("Pasal 16 ayat (2) huruf h", "U5 U9", "kemampuan"),
+        "P27": ("Pasal 27", "U18 U16", "keterbatasan"),  # K42 keputusan kedua
         "P31": ("Pasal 31", "U10", "kemampuan"), "P35": ("Pasal 35 huruf a", "U11", "kemampuan"),
-        "P39": ("Pasal 39 ayat (1)–(2)", "U12 U13", "kemampuan"), "P40": ("Pasal 40 ayat (1)–(2)", "U14 U15", "kemampuan")}
+        "P39": ("Pasal 39 ayat (1)–(2)", "U12 U13", "kemampuan"), "P40": ("Pasal 40 ayat (1)–(2)", "U14 U15", "kemampuan"),
+        "P41": ("Pasal 41 ayat (1)", "U19", "keterbatasan"), "P43": ("Pasal 43 ayat (1)", "U20 U21", "keterbatasan")}
 PENCABUTAN = ("P9", "P16c", "P16e", "P35", "P39", "P40")
-TETAP = {"P8": "tidak", "P11": "sebagian", "P16a": "sebagian", "P16h": "sebagian", "P31": "sebagian", "P4": "—"}
+TETAP = {"P8": "tidak", "P11": "sebagian", "P16a": "sebagian", "P16h": "sebagian", "P31": "sebagian", "P4": "—",
+         "P16g": "tidak", "P27": "sebagian", "P41": "sebagian", "P43": "tidak"}  # empat terakhir: K42 keputusan kedua
 V = ("1", "2", "3")
 
 hasil = []
@@ -89,13 +100,15 @@ def main():
 
     # 1. kutipan
     kode = [r["kode"] for r in ku]
-    cocok("kutipan: 15 baris U1-U15 dengan halaman menurut Rancangan AN8 dan versi 61",
+    cocok("kutipan: 21 baris U1-U21 dengan halaman menurut Rancangan AN8, versi 61, dan K42 keputusan kedua",
           kode == list(HALAMAN) and all(r["halaman"] == HALAMAN[r["kode"]] for r in ku))
     b = {r["kode"]: r["bunyi"] for r in ku}
     cocok("kutipan: Pasal 11 dan Pasal 16 ayat (2) huruf a sama dengan Catatan Keputusan versi 61",
           all(b[k] == v for k, v in CK61.items()))
     cocok("kutipan: kata kunci isi pokok Rancangan AN8 ada pada kutipannya",
           all(v in b[k] for k, v in POKOK.items()), str([k for k, v in POKOK.items() if v not in b[k]]))
+    cocok("kutipan: frasa yang dikutip K42 keputusan kedua ada pada U17 dan U19",
+          all(v in b[k] for k, v in K42.items()))
     cocok("kutipan: tanpa spasi ganda; '3 x 24' memakai huruf x seperti gambar halaman",
           all("  " not in t and t == t.strip() for t in b.values()) and "×" not in md)
     cocok("kutipan: setiap baris tabel bagian 1 = an8_kutipan.csv",
@@ -103,7 +116,7 @@ def main():
 
     # 2. pemetaan dan label
     pk = {r["kode"]: r for r in ps}
-    cocok("pemetaan: 12 baris untuk 10 ketentuan yang disahkan, dengan kutipan dan kedudukannya",
+    cocok("pemetaan: 16 baris untuk 14 ketentuan yang disahkan (K41 ketiga; K42 kedua), dengan kutipan dan kedudukannya",
           list(pk) == list(PETA) and all((pk[k]["ketentuan"], pk[k]["kutipan"], pk[k]["kedudukan"]) == PETA[k]
                                          for k in PETA))
     sk = {(r["varian"], r["skenario"]): r for r in baca("results/analisis/an6_skenario.csv")}
@@ -113,7 +126,8 @@ def main():
     lab = {k: {v: pk[k][f"label_v{v}"] for v in V} for k in pk}
     cocok("label pencabutan dihitung ulang dari an6_skenario (V1 sebagian; V2, V3 ya)",
           all(lab[k] == harap for k in PENCABUTAN) and [harap[v] for v in V] == ["sebagian", "ya", "ya"])
-    cocok("label tetap: Pasal 8 tidak; Pasal 11, 16 ayat (2) huruf a dan h, 31 sebagian; Pasal 4 tidak dinilai",
+    cocok("label tetap: Pasal 8, 16 ayat (2) huruf g, 43 ayat (1) tidak; Pasal 11, 16 ayat (2) huruf a dan h, 27, "
+          "31, 41 ayat (1) sebagian; Pasal 4 tidak dinilai",
           all(lab[k][v] == t for k, t in TETAP.items() for v in V))
     cocok("label hanya dari empat label yang disetujui, kecuali baris justifikasi",
           all(x in ("ya", "sebagian", "tidak", "di luar lingkup") for k in pk if k != "P4" for x in lab[k].values()))
@@ -175,6 +189,16 @@ def main():
           all(f"bahan kunci {d3[v]} bita pada *r* = 0" in pk["P8"][f"bukti_v{v}"] for v in V)
           and f"D3 pada *r* = 0: {d3['1']}, {d3['2']}, dan {d3['3']} bita" in md
           and all(int(x) > 0 for x in d3.values()))
+    cocok("K42 kedua: bukti Pasal 27 = Pasal 16 ayat (2) huruf a; Pasal 41 ayat (1): pembatasan sebagian, versi baru "
+          "V1 (S2), 3 x 24 jam; Pasal 16 ayat (2) huruf g dan 43 ayat (1): catatan di rantai dengan D3; kfrag hanya V3",
+          all(pk["P27"][f"bukti_v{v}"] == pk["P16a"][f"bukti_v{v}"] for v in V)
+          and all("pembatasan sebagian tidak tersedia karena izin berlaku per pasien" in pk["P41"][f"bukti_v{v}"]
+                  and "3 x 24 jam" in pk["P41"][f"bukti_v{v}"] for v in V)
+          and f"versi baru ({teks('1', ['S2'])})" in pk["P41"]["bukti_v1"]
+          and not any("versi baru" in pk["P41"][f"bukti_v{v}"] for v in ("2", "3"))
+          and all(f"bahan kunci {d3[v]} bita pada *r* = 0" in pk[k][f"bukti_v{v}"] for k in ("P16g", "P43") for v in V)
+          and all("kecuali ditentukan lain oleh peraturan perundang-undangan" in pk["P16g"][f"bukti_v{v}"] for v in V)
+          and "*kfrag*" in pk["P43"]["bukti_v3"] and not any("*kfrag*" in pk["P43"][f"bukti_v{v}"] for v in ("1", "2")))
     r3 = {v: sk[(v, "S3")]["rincian"] for v in V}
     cocok("catatan S3: berhasil pada ketiga varian, tambahVersi mendahului cabutIzin (an6_skenario)",
           all(h[(v, "S3")] == "berhasil" and r3[v].startswith("`tambahVersi` indeks 0, `cabutIzin` indeks 1")
@@ -188,14 +212,20 @@ def main():
              "Label menyatakan dukungan teknis, bukan kepatuhan hukum.",
              "Label tidak dijumlahkan menjadi skor",
              "1. Izin berlaku per pasien", "2. Bahan yang sudah diperoleh sebelum pencabutan tidak dapat ditarik kembali",
-             "3. *Proxy* Varian 3 terpusat dan dipercaya sebagian", "4. Catatan di rantai bersifat permanen (Pasal 8).",
+             "3. *Proxy* Varian 3 terpusat dan dipercaya sebagian",
+             "dipetakan ke Pasal 11, Pasal 16 ayat (2) huruf a, Pasal 27, dan Pasal 41 ayat (1) (K41 keputusan ketiga; "
+             "K42 keputusan kedua).",
+             "4. Catatan di rantai bersifat permanen; dipetakan ke Pasal 8, Pasal 16 ayat (2) huruf g, dan Pasal 43 "
+             "ayat (1) (K42 keputusan kedua).",
              "5. Peran pengendali dan prosesor Data Pribadi tidak dipetakan secara hukum.",
              "6. Penilaian ini bukan kajian hukum formal (proposal hal. 12, batasan masalah 7).",
              "Menurut gambar halaman UU, hak itu berada di Pasal 5 (hal. 5), Pasal 6 (hal. 5), Pasal 9 (hal. 6), dan "
              "Pasal 8 (hal. 6).",
              "Rentang “Pasal 6–13” tidak mencakup Pasal 5.",
+             "Pasal 16 ayat (1) huruf e (U16) memasukkan transfer dan pengungkapan sebagai bentuk pemrosesan.",
+             "ayat (2) (U21) menyerahkan pelaksanaannya pada ketentuan peraturan perundang-undangan.",
              "Proposal hal. 46 menyatakan bahwa rantai hanya menyimpan penunjuk berkas dan nilai *hash* verifikasi."]
-    cocok("teks wajib: batasan masalah 7, arti label, enam keterbatasan, catatan rujukan proposal",
+    cocok("teks wajib: batasan masalah 7, arti label, enam keterbatasan, catatan K42 kedua, catatan rujukan proposal",
           all(w in md for w in wajib), str([w[:40] for w in wajib if w not in md]))
     cocok("ejaan: tidak ada “perlindungan”; “Pelindungan” hanya di dalam kutipan UU",
           not re.search("perlindungan", md, re.I)

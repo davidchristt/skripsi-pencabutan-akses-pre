@@ -25,8 +25,9 @@ hal. 62, 72, 74, 79):
    identik di luar waktu dan nomor_pengulangan. S6: tidak berlaku, tanpa baris M8 (K26).
    Hasil CSV dicocokkan dengan baris bukti di log; ekspektasi dan kriteria ditulis tetap di
    skrip beserta sumbernya.
-5. Matriks cakupan STRIDE (T8): enam baris Tabel 3.1 apa adanya, skenario atau perangkat yang
-   mengujinya, dan hasil per varian. Pemetaannya usulan Sistem D untuk ditinjau chat utama.
+5. Matriks cakupan STRIDE (T8): enam baris Tabel 3.1 apa adanya ditambah dua baris Tampering
+   revisi Tabel 3.1 (R34) untuk S3 dan S6, skenario atau perangkat yang mengujinya, dan hasil
+   per varian. Pemetaannya disahkan K42 keputusan pertama.
 6. Jejak rencana dan pelaksanaan (teks tetap dari proposal dan Catatan Keputusan).
 Keluaran: an6_masukan.csv, an6_m7.csv, an6_mythril.csv, an6_echidna.csv, an6_keterulangan.csv,
 an6_skenario.csv, an6_stride.csv, an6_pemeriksaan.csv, an6_tabel.md.
@@ -164,7 +165,7 @@ TABEL_31 = (
      "Smart contract", "Keabsahan pemberi izin"),
 )
 DI_LUAR = "Di luar lingkup"
-PETA_STRIDE = {  # usulan Sistem D (K41 T8): (pengujinya, status cakupan, catatan)
+PETA_STRIDE = {  # pemetaan Sistem D, disahkan K42 keputusan pertama: (pengujinya, status cakupan, catatan)
     "Spoofing": (("S4", "S5", "I1"), "Diuji pada *smart contract*; aplikasi klien di luar lingkup",
                  "S4 memuat percobaan pihak luar; S5 mengirim ulang transaksi pemberian izin milik pasien"),
     "Tampering": ((), DI_LUAR,
@@ -184,9 +185,21 @@ PETA_STRIDE = {  # usulan Sistem D (K41 T8): (pengujinya, status cakupan, catata
                                "`daftarBerkas` pada Varian 1; `daftarBerkas` dan `tambahVersi` pada Varian 2; "
                                "pada Varian 3 berganti bentuk menjadi asumsi penulis (K6)"),
 }
-KELAS_LAIN = (("*Front-running* terhadap transaksi pencabutan izin", "S3"),
-              ("*Reentrancy* pada fungsi dengan pemanggilan eksternal", "S6"))
-STATUS_KELAS_LAIN = "Kategori STRIDE belum ditetapkan; pertanyaan untuk chat utama"
+TANDA_R34 = "[revisi Tabel 3.1 (R34)]"
+REVISI_R34 = (  # K42 keputusan pertama: dua baris Tampering baru di Tabel 3.1 naskah (R34), bukan kutipan proposal
+    # (kategori, deskripsi ancaman, komponen, properti, pengujinya, status cakupan, catatan); disisipkan
+    # sesudah baris Tampering Tabel 3.1
+    ("Tampering", "Penyalipan urutan transaksi sehingga transaksi pihak yang izinnya sedang dicabut tereksekusi "
+     "sebelum transaksi pencabutan", "Smart contract", "Integritas data (catatan izin dan riwayat versi)", ("S3",),
+     "Diuji; tidak ditangani di kode (K34 keputusan ketiga)",
+     "Pemegang hak tulis yang sedang dicabut, Hardhat lokal, tiga jalan (K26). *Front-running* terhadap transaksi "
+     "pemberian izin tidak diuji dan masuk daftar penyimpangan nomor 6 (K42 keputusan pertama dan ketujuh)"),
+    ("Tampering", "Pemanggilan ulang fungsi sebelum pemanggilan sebelumnya selesai sehingga keadaan kontrak menjadi "
+     "tidak konsisten", "Smart contract", "Integritas data (catatan izin dan riwayat versi)", ("S6",),
+     "Tidak berlaku, dengan tiga bukti (K26; K28 keputusan kedua)",
+     "Tiga bukti: pemindaian kode terpasang tanpa *opcode* pemanggilan eksternal (bagian 3), detektor *reentrancy* "
+     "Slither dan Mythril tanpa temuan (bagian 1), dan tanpa pemanggilan eksternal tidak ada titik masuk ulang"),
+)
 
 JEJAK = (  # (rencana dan sumbernya, pelaksanaan, kedudukan)
     ("S1 dan S2 di *testnet* (Tabel 3.2, hal. 71)",
@@ -196,7 +209,8 @@ JEJAK = (  # (rencana dan sumbernya, pelaksanaan, kedudukan)
      "ketiga)", "Tambahan; Tabel 3.2 diperluas lewat R18"),
     ("S3 *front-running* terhadap transaksi pencabutan izin (Tabel 3.2); hal. 62 dan 71 juga menyebut "
      "transaksi pemberian izin", "Pemegang hak tulis yang sedang dicabut, Hardhat lokal, tiga jalan (K26)",
-     "Sesuai Tabel 3.2; *front-running* atas transaksi pemberian izin tidak diuji"),
+     "Sesuai Tabel 3.2; *front-running* atas transaksi pemberian izin tidak diuji: hal. 62 dan 71 diselaraskan "
+     "dengan Tabel 3.2 (R34), dan hal ini masuk daftar penyimpangan nomor 6 (K42 keputusan pertama dan ketujuh)"),
     ("S4 *access control bypass* (Tabel 3.2)", "Enam percobaan; Varian 3 tiga percobaan (K26; K38 keputusan "
      "kedua)", "Sesuai"),
     ("S5 *replay* (Tabel 3.2; batasan masalah nomor 5)", "Pengiriman ulang transaksi mentah, ditolak di lapisan "
@@ -214,7 +228,7 @@ JEJAK = (  # (rencana dan sumbernya, pelaksanaan, kedudukan)
     ("Matriks temuan: jenis kerentanan, tingkat keparahan, komponen (hal. 79); pemetaan ke kategori umum "
      "(hal. 73)", "0 temuan, matriks tanpa baris; cakupan Mythril dilaporkan (K29)", "Sesuai, dalam batas cakupan"),
     ("Matriks pemodelan ancaman untuk menunjukkan cakupan (hal. 79)", "Bagian 4",
-     "Sesuai; tempat S3 dan S6 menunggu chat utama"),
+     "Sesuai, dengan revisi Tabel 3.1 (R34)"),
     ("Status skenario sebelum dan sesudah penguatan (hal. 79–80)", "Bagian 2", "Sesuai"),
 )
 
@@ -596,10 +610,11 @@ def stride(sk, e1):
         uji, status, catatan = PETA_STRIDE[kat]
         baris.append([kat, ancaman, komponen, properti, ", ".join(uji) or "—"] +
                      [hasil_singkat(sk, e1, v, uji) for v in VARIAN] + [status, catatan])
-    for kelas, s in KELAS_LAIN:
-        baris.append([kelas, "", "", "", s] + [hasil_singkat(sk, e1, v, (s,)) for v in VARIAN] +
-                     [STATUS_KELAS_LAIN, "Tabel 3.1 tidak memuat baris padanannya; hal. 62 menyebut kelas serangan "
-                      "ditetapkan berdasarkan matriks"])
+        if kat == "Tampering":
+            for kat2, ancaman2, komponen2, properti2, uji2, status2, catatan2 in REVISI_R34:
+                baris.append([f"{x} {TANDA_R34}" for x in (kat2, ancaman2, komponen2, properti2)] +
+                             [", ".join(uji2)] + [hasil_singkat(sk, e1, v, uji2) for v in VARIAN] +
+                             [status2, catatan2])
     return baris
 
 
@@ -736,19 +751,17 @@ def tabel_md(a):
           "masuk ulang. Ini sifat rancangan, bukan hasil mitigasi.", ""]
     # 4. STRIDE
     L += ["## 4. Matriks cakupan STRIDE (K41 T8)", "",
-          "[FAKTA] Kolom kategori, deskripsi ancaman, komponen, dan properti: Tabel 3.1 (hal. 61–62) apa adanya. "
-          "[USULAN] Kolom pengujian dan status cakupan: pemetaan Sistem D, ditinjau chat utama. [HASIL] Kolom hasil "
-          "per varian diambil dari bagian 1–2.", "",
+          "[FAKTA] Kolom kategori, deskripsi ancaman, komponen, dan properti: Tabel 3.1 (hal. 61–62) apa adanya, "
+          f"kecuali dua baris bertanda “{TANDA_R34}”, yang bunyinya ditetapkan K42 keputusan pertama dan bukan "
+          "kutipan proposal. [FAKTA, K42 keputusan pertama] Kolom pengujian dan status cakupan: pemetaan Sistem D "
+          "yang disahkan chat utama, dengan S3 dan S6 pada kedua baris *Tampering* itu. [HASIL] Kolom hasil per "
+          "varian diambil dari bagian 1–3.", "",
           "| Kategori | Deskripsi ancaman | Komponen terdampak | Properti keamanan | Diuji dengan | Varian 1 | "
           "Varian 2 | Varian 3 | Status cakupan | Catatan |", "|---|---|---|---|---|---|---|---|---|---|"]
-    for r in a["stride"][:len(TABEL_31)]:
-        L.append(f"| *{r[0]}* | {r[1]} | {r[2].replace('Smart contract', '*Smart contract*')} | " +
+    for r in a["stride"]:
+        kat = f"*{r[0][:-len(TANDA_R34) - 1]}* {TANDA_R34}" if r[0].endswith(TANDA_R34) else f"*{r[0]}*"
+        L.append(f"| {kat} | {r[1]} | {r[2].replace('Smart contract', '*Smart contract*')} | " +
                  " | ".join(r[3:]) + " |")
-    L += ["", "Kelas serangan yang ditetapkan proposal hal. 62 tetapi tidak memiliki baris padanan di Tabel 3.1:", "",
-          "| Kelas serangan | Skenario | Varian 1 | Varian 2 | Varian 3 | Status | Catatan |",
-          "|---|---|---|---|---|---|---|"]
-    for r in a["stride"][len(TABEL_31):]:
-        L.append(f"| {r[0]} | {r[4]} | {r[5]} | {r[6]} | {r[7]} | {r[8]} | {r[9]} |")
     L += ["", "[FAKTA] Proposal hal. 62: kategori selain *information disclosure* dan *elevation of privilege* tetap "
           "dipetakan untuk menunjukkan cakupan, meskipun tidak seluruhnya diuji. T8: kategori yang tidak diuji "
           "ditandai di luar lingkup.", ""]

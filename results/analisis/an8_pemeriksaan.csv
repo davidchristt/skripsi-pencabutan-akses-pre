@@ -22,9 +22,10 @@ bukti:Varian 3: permintaan transformasi tampil di log layanan proxy,Varian 3: pe
 bukti:lima event di RekamMedisBase.sol,lima event di RekamMedisBase.sol,ya,ya,sesuai
 bukti:satu event tambahan di VarianPRE.sol,satu event tambahan di VarianPRE.sol,ya,ya,sesuai
 bukti:kontrak ketiga varian mewarisi RekamMedisBase; Varian 1 dan 2 tanpa event sendiri,kontrak ketiga varian mewarisi RekamMedisBase; Varian 1 dan 2 tanpa event sendiri,ya,ya,sesuai
-kutipan:jumlah,"15 kutipan, kode U1-U15 berurutan","U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15","U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15",sesuai
+kutipan:jumlah,"21 kutipan, kode U1-U21 berurutan","U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20,U21","U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20,U21",sesuai
 kutipan:dipakai,setiap kutipan dipakai oleh baris pemetaan,ya,ya,sesuai
-baris:jumlah,12 baris untuk 10 ketentuan,12,12,sesuai
+baris:jumlah,16 baris untuk 14 ketentuan,16,16,sesuai
+baris:k42,K42 kedua: Pasal 16 ayat (2) huruf g dan 43 ayat (1) tidak; Pasal 27 dan 41 ayat (1) sebagian; Pasal 27 berbukti sama dengan Pasal 16 ayat (2) huruf a,ya,ya,sesuai
 baris:label,setiap label termasuk empat label yang disetujui (kecuali baris justifikasi),ya,ya,sesuai
 baris:cabut,"label penegakan pencabutan: Varian 1 sebagian, Varian 2 dan 3 ya (dari S2)",sebagian|ya|ya,sebagian|ya|ya,sesuai
 md:pelindungan,tidak ada kata “perlindungan” (instruksi Project),0,0,sesuai

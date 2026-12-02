@@ -4,7 +4,9 @@ r"""AN9 Tahap 7 (K41): perbandingan dengan penelitian terdahulu.
 Baca saja: results/analisis/an2_gas.csv, an4_garis.csv (commit 4270d9e), an6_skenario.csv, an6_m7.csv
 (commit 3a06888); data pengukuran lewat an1.muat() (osaka sebagai data pendukung, sepolia untuk D1 dan
 median M2); results/tahap6/pasca-pengukuran/perkiraan_batas.csv (commit 6180b30); serta ukur6.js (commit
-9415395) dan rencana6.js (commit 0920c75) untuk arti kolom jumlah_berkas_pasien pada D1. Sidik isi (CRLF
+9415395) dan rencana6.js (commit 0920c75) untuk arti kolom jumlah_berkas_pasien pada D1; persiapan.csv osaka
+(commit e9d5a69) dan Sepolia (commit be91204) untuk pola berkas pertama-berikutnya (K42 keputusan ketiga).
+Sidik isi (CRLF
 dinormalkan ke LF) dicocokkan lebih dahulu. Klaim proposal dan bukti halamannya dibaca dari
 analisis/an9_data.py; berkas makalah tidak dibaca skrip ini. Jalankan dari folder sistem:
 
@@ -18,9 +20,10 @@ Isi (Rancangan AN9; K41; K40 keputusan kedua dan ketiga; K24 alasan 4; K32; prop
 3. Pembanding Romel dengan data osaka: pencabutan, pemberian izin sebagai pola, Sepolia terhadap osaka.
 4. Pola M6 terhadap ukuran berkas terhadap klaim Rodrigues, tanpa angka Rodrigues (K41 T10).
 5. Batas berkas per transaksi menurut perkiraan (K40 keputusan kedua).
-6. Lampiran: pemanasan D1 terhadap addRecord pertama dan berikutnya pada Romel (K24 alasan 4).
+6. Pola berkas pertama-berikutnya terhadap addRecord Romel dari data persiapan osaka, data persiapan
+   Sepolia sebagai temuan, dan lampiran pemanasan D1 sebagai bukti protokol K24 (K42 keputusan ketiga).
 Keluaran: an9_klaim.csv, an9_bukti.csv, an9_kualitatif.csv, an9_kuantitatif.csv, an9_pemanasan.csv,
-an9_pemeriksaan.csv, an9_tabel.md.
+an9_persiapan.csv, an9_pemeriksaan.csv, an9_tabel.md.
 """
 import csv
 import hashlib
@@ -53,6 +56,8 @@ SIDIK = {  # SHA-256 isi LF; semuanya berkas ter-commit
     BATAS: "9b34a5b1dfd67aa692ef857c1de831e4648e3a8be32a0965c32fbcc5bf19501a",
     UKUR6: "ad9864f18e703691517814d426b3cd28c41e57d4ddafacfcdd1bc72e78e5e6dc",
     RENCANA6: "38f937dc004cf822f8f4622987047669a8dbe164e5effbbdf2d0d1c5947e56bf",
+    f"{U}/osaka/persiapan.csv": "17a326eedc8363c0e0f5d5f03918262b1ee3aff4dd600958f9b421c5c4a8d3d7",  # e9d5a69
+    f"{U}/sepolia/persiapan.csv": "b7cd957a6ab3ba4061f4428aaea88d3c404bae6fc6972bf5f9abea8eb930005b",  # be91204
 }
 SIDIK_DATA = {  # dibaca lewat an1.muat()
     f"{U}/osaka/varian1.csv": "18f8d7b5d83c07d5f485db0fa94f72bf8b01e4a27bd8df16fbc1aa0430c04fbc",
@@ -72,11 +77,14 @@ ROMEL = {"addRecord (first)": 183742, "addRecord (subsequent)": 166542, "grantPe
 K40 = {"M3": ("28.771", "28.793", "28.793"), "M2V3": "48.730", "miring_osaka_V1": "138.899",
        "miring_sepolia_V1": "666.032", "rasio_V1": ("4,23", "4,72", "4,78", "4,79"), "rasio_V3": "2,68",
        "M3_persen": "+4,2", "per_berkas": "4,8", "batas": (211, 210), "gas_batas": ("140,8", "140,2")}
-GESER = {"xia": -1, "dub": 649, "romel": 0, "rod": 0}  # halaman cetak = halaman PDF + geser
-RENTANG = {"xia": (1, 16), "dub": (650, 659), "romel": (1, 14), "rod": (1, 16)}
+GESER = {"xia": -1, "dub": 649, "romel": 0, "rod": 0, "ettp": 0}  # halaman cetak = halaman PDF + geser
+RENTANG = {"xia": (1, 16), "dub": (650, 659), "romel": (1, 14), "rod": (1, 16), "ettp": (1, 24)}
 WEB = ("eren", "ett", "ettw", "springer")
 NAMA = {"xia": "Xia", "dub": "Dubovitskaya", "romel": "Romel", "rod": "Rodrigues", "eren": "Eren (web)",
-        "ett": "Ettaloui (DOAJ)", "ettw": "Ettaloui (cuplikan Wiley)", "springer": "Springer (web)"}
+        "ett": "Ettaloui (DOAJ)", "ettw": "Ettaloui (cuplikan Wiley)", "ettp": "Ettaloui", "springer": "Springer (web)"}
+# Data persiapan (K42 keputusan ketiga): pasien yang memiliki berkas berikutnya pada 10 KB dan r = 0
+PERSIAPAN = {"osaka": f"{U}/osaka/persiapan.csv", "sepolia": f"{U}/sepolia/persiapan.csv"}
+PASIEN_P = ("account1", "pasien-m2-n10", "pasien-m2-n50")
 STUDI = ("Xia et al. (2017)", "Dubovitskaya et al. (2017)", "Romel et al. (2025)", "Rodrigues et al. (2023)")
 INI = "Penelitian ini"
 ASPEK = (("mekanisme", "Mekanisme pencabutan akses"), ("keamanan", "Cakupan evaluasi keamanan"),
@@ -331,6 +339,61 @@ def pemanasan(m, t, p):
     return rows
 
 
+def persiapan(t, p):
+    """Berkas pertama terhadap berkas berikutnya pada data persiapan (K42 keputusan ketiga).
+
+    Per pasien (PASIEN_P): berkas pertama (jumlah_berkas_pasien 0) terhadap median berkas berikutnya pasien yang
+    sama, 10 KB, r = 0, tanpa ulangan nol. Berkas pertama kontrak: transaksi D1 paling awal pada kontrak varian
+    itu, terhadap median berkas 10 KB berikutnya dengan r yang sama, dari pasien yang sama bila ada, bila tidak
+    dari ketiga pasien PASIEN_P. Pengamatan satu transaksi per pasien, bukan ulangan.
+    """
+    rows = []
+    for data, rel in PERSIAPAN.items():
+        R = baris(t[rel])
+        cat = [dict(x.split("=", 1) for x in r["catatan"].split(";") if "=" in x) for r in R]
+        p.wajib(f"persiapan:{data}:baris", "semua baris D1 dengan catatan persiapan=ya", "ya",
+                "ya" if all(r["kode_metrik"] == "D1" and c.get("persiapan") == "ya" for r, c in zip(R, cat))
+                else "tidak")
+        for v in VARIAN:
+            Rv = sorted(((r, c) for r, c in zip(R, cat) if r["varian"] == v), key=lambda rc: rc[0]["waktu"])
+
+            def pilih(pasien, r_, pertama):
+                return [F(r["nilai"]) for r, c in Rv if c["pasien"] == pasien and r["ukuran_berkas"] == "10240"
+                        and r["jumlah_penerima"] == r_ and (r["jumlah_berkas_pasien"] == "0") == pertama
+                        and (pertama or c.get("nol") != "1")]
+            pertama_pasien, berikut_gabung = [], []
+            for pasien in PASIEN_P:
+                a, b = pilih(pasien, "0", True), pilih(pasien, "0", False)
+                p.wajib(f"persiapan:{data}:{v}:{pasien}", "satu berkas pertama dan berkas berikutnya yang semuanya "
+                        "lebih murah", "ya", "ya" if len(a) == 1 and b and a[0] > max(b) else "tidak")
+                pertama_pasien.append(a[0])
+                berikut_gabung += b
+                med = F(statistics.median(b))
+                rows.append({"data": data, "varian": v, "kelompok": "pasien", "pasien": pasien, "r": "0",
+                             "pertama": a[0], "n": len(b), "min": min(b), "maks": max(b), "median": med,
+                             "selisih": a[0] - med, "persen": (a[0] - med) / med * 100,
+                             "thd_pertama": None, "pembanding": "berkas berikutnya pasien yang sama"})
+            r0, c0 = Rv[0]
+            p.wajib(f"persiapan:{data}:{v}:kontrak", "transaksi paling awal adalah berkas pertama pasiennya, 10 KB",
+                    "ya", "ya" if r0["jumlah_berkas_pasien"] == "0" and r0["ukuran_berkas"] == "10240" else "tidak")
+            sama = pilih(c0["pasien"], r0["jumlah_penerima"], False)
+            if sama:
+                pemb, dasar = sama, "berkas 10 KB berikutnya pasien yang sama"
+            elif r0["jumlah_penerima"] == "0":
+                pemb, dasar = berikut_gabung, "berkas berikutnya ketiga pasien"
+            else:
+                raise an1.Berhenti(f"persiapan {data} V{v}: tidak ada pembanding untuk berkas pertama kontrak")
+            nilai, med = F(r0["nilai"]), F(statistics.median(pemb))
+            rows.append({"data": data, "varian": v, "kelompok": "kontrak", "pasien": c0["pasien"],
+                         "r": r0["jumlah_penerima"], "pertama": nilai, "n": len(pemb), "min": min(pemb),
+                         "maks": max(pemb), "median": med, "selisih": nilai - med, "persen": (nilai - med) / med * 100,
+                         "thd_pertama": (nilai - F(statistics.median(pertama_pasien)))
+                         if r0["jumlah_penerima"] == "0" else None, "pembanding": dasar})
+    p.wajib("persiapan:rencana6", "rencana6.js memuat SLOT_BARU = 97_920n (cadangan gas per slot baru)", "ya",
+            "ya" if "const SLOT_BARU = 97_920n;" in t[RENCANA6] else "tidak")
+    return rows
+
+
 # ---------------------------------------------------------------- keluaran
 def kuantitatif(g, rr, bt, x6):
     R, lin, rasio = rr["R"], rr["lin"], rr["rasio"]
@@ -382,7 +445,7 @@ def sel_md(t):
     return str(t).replace("|", "\\|").replace("\n", " ")
 
 
-def tabel_md(rows_k, q, ini, g, rr, bt, x6, pem):
+def tabel_md(rows_k, q, ini, g, rr, bt, x6, pem, per):
     R, lin, rasio, o_m3 = rr["R"], rr["lin"], rr["rasio"], rr["o_m3"]
     B = lambda v, d=1: an3.bertanda(v, d)  # noqa: E731
     sd = lambda x: A0(x["sd"])  # noqa: E731
@@ -399,7 +462,8 @@ def tabel_md(rows_k, q, ini, g, rr, bt, x6, pem):
                  f"{('`' + s[4] + '`') if s[4] else '—'} | {s[5]} |")
     L.append(f"| proposal | — | {sel_md(A.PROPOSAL[0])} | {A0(A.PROPOSAL[1])} | `{A.PROPOSAL[2]}` | {A.PROPOSAL[3]} |")
     L += ["", "Kutipan bukti diketik dari lapisan teks halaman yang disebut dan dicocokkan dengan gambar halamannya di "
-          "lembar periksa AN9 (dokumentasi); kutipan dari halaman web tidak bergambar. Status, catatan, dan isi sel "
+          "lembar periksa AN9 (dokumentasi); kutipan Ettaloui (`ettp`) pada lembar periksa revisi K42, 2 Desember "
+          "2026. Kutipan dari halaman web tidak bergambar. Status, catatan, dan isi sel "
           "kualitatif adalah [KESIMPULAN] Sistem D; [USULAN] belum disahkan.", "",
           "## 1. Verifikasi klaim proposal tentang penelitian terdahulu", "",
           "Status: **sesuai** = sumber menyatakannya; **sebagian** = sebagian unsur klaim ada, unsur lain tidak ada "
@@ -465,7 +529,9 @@ def tabel_md(rows_k, q, ini, g, rr, bt, x6, pem):
           "pemberian izin Romel tidak sejalan dengan kodenya sendiri: bungkusan kunci menempati sedikitnya enam *slot*, "
           "sehingga penyimpanannya saja ≥ 120.000 gas di bawah Cancun (alasan kelima keterbatasan K15).",
           f"[HASIL] K40 menulis {K40['miring_osaka_V1']} gas per berkas untuk “Varian 1–2”. Dari rerata, nilainya "
-          f"{A0(lin[('osaka', '1')][1])} pada Varian 1 dan {A0(lin[('osaka', '2')][1])} pada Varian 2.", "",
+          f"{A0(lin[('osaka', '1')][1])} pada Varian 1 dan {A0(lin[('osaka', '2')][1])} pada Varian 2. "
+          "[FAKTA, K42 keputusan keempat] Di naskah ditulis per varian, dan K40 keputusan ketiga diberi catatan "
+          "koreksi.", "",
           "### 3.3 Sepolia terhadap `osaka` (temuan, K32)", "",
           "| Sel | Sepolia: rerata (ulangan `nol` > 0) | `osaka`: rerata (ulangan `nol` > 0) | Sepolia / `osaka` |",
           "|---|---|---|---|"]
@@ -522,28 +588,75 @@ def tabel_md(rows_k, q, ini, g, rr, bt, x6, pem):
           f"{an2.angka_id(bt['2']['model_rerata'] / 10 ** 6, 1)} juta. Bukan ukuran langsung.",
           "[FAKTA, K40 keputusan kedua] Pembandingnya 120 berkas pada aturan `osaka` (Tahap 2; K32). Angka simulasi "
           "lama tidak dipakai.", ""]
-    # 6. Pemanasan
+    # 6. Pola berkas pertama-berikutnya (K42 keputusan ketiga)
     romel_beda = ROMEL["addRecord (first)"] - ROMEL["addRecord (subsequent)"]
-    L += ["## 6. Lampiran: pemanasan D1 dan `addRecord` Romel (K24 alasan 4)", "",
+    ps = lambda d, k: [r for r in per if r["data"] == d and r["kelompok"] == k]  # noqa: E731
+    rentang = lambda xs: f"{B(min(xs), 0)} sampai {B(max(xs), 0)}"  # noqa: E731
+    L += ["## 6. Pola berkas pertama–berikutnya dan `addRecord` Romel (K42 keputusan ketiga; K24 alasan 4)", "",
           f"[FAKTA] Tabel 3 Romel (hal. 10): `addRecord` pertama {A0(ROMEL['addRecord (first)'])} gas dan berikutnya "
           f"{A0(ROMEL['addRecord (subsequent)'])} gas ({B(romel_beda, 0)} gas; "
           f"{B(F(romel_beda) / ROMEL['addRecord (subsequent)'] * 100)}%) (L01); §5.3 menyebut rekaman pertama "
           "memakai *cold storage* (hal. 6; L03). Kontrak Romel satu per pasien (hal. 3; L02), sehingga “pertama” "
-          "berarti rekaman pertama pada kontrak pasien itu.", "",
+          "berarti rekaman pertama pada kontrak pasien itu.",
+          "[FAKTA] Kolom `jumlah_berkas_pasien` pada D1 adalah jumlah berkas pasien sebelum transaksi (`ukur6.js`, "
+          "commit 9415395). Berkas pertama setiap pasien dan berkas pertama kontrak didaftarkan pada persiapan "
+          "(`rencana6.js`, commit 0920c75: “dua slot tambahan untuk berkas pertama kontrak (jumlahBerkas) dan berkas "
+          "pertama pasien”) dan tercatat di `persiapan.csv` (`osaka`: commit e9d5a69; Sepolia: commit be91204).", "",
+          "### 6.1 Data persiapan `osaka` (pembanding Romel)", "",
+          "[FAKTA, K42 keputusan ketiga] Pengamatan satu transaksi per pasien dari data persiapan, bukan ulangan; data "
+          "pendukung `osaka` (K32). Yang dibandingkan pola dan orde besaran.",
+          "[HASIL] Per pasien: berkas pertama terhadap median berkas berikutnya pasien yang sama (10 KB, *r* = 0, tanpa "
+          "ulangan `nol`). Berkas pertama kontrak: transaksi D1 paling awal pada kontrak, yaitu satu-satunya berkas "
+          "`pasien-m2-n1`, terhadap berkas pertama ketiga pasien dan terhadap berkas berikutnya ketiga pasien.", ""]
+
+    def tabel_pasien(d):
+        out = ["| Varian | Pasien | Berkas pertama | Berkas berikutnya: n, rentang | Median | Selisih | Selisih (%) |",
+               "|---|---|---|---|---|---|---|"]
+        for r in ps(d, "pasien"):
+            out.append(f"| {r['varian']} | `{r['pasien']}` | {A0(r['pertama'])} | {r['n']}, {A0(r['min'])}–"
+                       f"{A0(r['maks'])} | {A0(r['median'])} | {B(r['selisih'], 0)} | {B(r['persen'])} |")
+        return out
+
+    def tabel_kontrak(d):
+        out = ["| Varian | Berkas pertama kontrak | *r* | Nilai | Terhadap median berkas pertama ketiga pasien | "
+               "Terhadap median pembanding | Pembanding (n) |", "|---|---|---|---|---|---|---|"]
+        for r in ps(d, "kontrak"):
+            out.append(f"| {r['varian']} | `{r['pasien']}` | {r['r']} | {A0(r['pertama'])} | "
+                       f"{'—' if r['thd_pertama'] is None else B(r['thd_pertama'], 0)} | {B(r['selisih'], 0)} "
+                       f"({B(r['persen'])}%) | {r['pembanding']} ({r['n']}) |")
+        return out
+    po, ko = ps("osaka", "pasien"), ps("osaka", "kontrak")
+    pse, kse = ps("sepolia", "pasien"), ps("sepolia", "kontrak")
+    L += tabel_pasien("osaka") + [""] + tabel_kontrak("osaka")
+    L += ["", f"[KESIMPULAN] Polanya sama dengan Romel: berkas pertama setiap pasien lebih mahal "
+          f"{rentang([r['selisih'] for r in po])} gas daripada berkas berikutnya, setara orde besaran dengan Romel "
+          f"({B(romel_beda, 0)} gas), dan berkas pertama kontrak menambah {rentang([r['thd_pertama'] for r in ko])} "
+          "gas lagi. Persentasenya berbeda karena biaya dasar transaksinya berbeda. Selisih itu sejalan dengan beda "
+          "biaya menulis *slot* penyimpanan yang semula kosong dan *slot* yang sudah berisi; penyebab pada Romel tidak "
+          "dapat diperiksa karena kodenya tidak lengkap (K42 keputusan ketiga).", "",
+          "### 6.2 Data persiapan Sepolia (temuan)", "",
+          "[FAKTA, K42 keputusan ketiga] Disajikan sebagai temuan, seperti perbandingan Sepolia–`osaka` pada K40 "
+          "keputusan ketiga, bukan sebagai pembanding Romel.",
+          "[HASIL] Cara hitung sama dengan 6.1. Berkas pertama kontrak di Sepolia adalah berkas pertama "
+          "`pasien-d1-r1` pada *r* = 1, sehingga pembandingnya berkas 10 KB berikutnya pasien yang sama.", ""]
+    L += tabel_pasien("sepolia") + [""] + tabel_kontrak("sepolia")
+    L += ["", "[FAKTA] `rencana6.js` (commit 0920c75) memakai `SLOT_BARU = 97_920n` sebagai cadangan gas per *slot* "
+          "baru, dari simulasi aturan Amsterdam, hanya untuk batas gas transaksi dan bukan data.",
+          f"[KESIMPULAN] Di Sepolia, berkas pertama pasien lebih mahal {rentang([r['selisih'] for r in pse])} gas dan "
+          f"berkas pertama kontrak {rentang([r['selisih'] for r in kse])} gas, setara satu dan dua *slot* baru menurut "
+          "cadangan itu. Polanya sama dengan `osaka`, tetapi besarnya mengikuti aturan gas Sepolia (K32).", "",
+          "### 6.3 Lampiran: pemanasan D1 (protokol K24)", "",
+          "[FAKTA, K42 keputusan ketiga] Tabel ini bukti bahwa ulangan pertama setiap sel tidak membawa biaya awal "
+          "(protokol K24), bukan pembanding Romel. K24 alasan 4 tidak dipenuhi oleh pemanasan, karena pada pemanasan "
+          f"pasien sudah memiliki {min(r['sebelum'] for r in pem)}–{max(r['sebelum'] for r in pem)} berkas; alasan itu "
+          "dipenuhi lewat data persiapan (6.1). Protokol K24 tidak berubah.", "",
           "| Varian | Sel | Pemanasan | Berkas pasien sebelumnya | Rentang 30 ulangan (ulangan `nol` > 0) | Median | "
           "Pemanasan − median |", "|---|---|---|---|---|---|---|"]
     for r in pem:
         nol = "" if r["nol"] is None else f" ({r['nol']})"
         L.append(f"| {r['varian']} | `{r['sel']}` | {A0(r['pemanasan'])} | {r['sebelum']} | {A0(r['min'])}–"
                  f"{A0(r['maks'])}{nol} | {A0(r['median'])} | {B(r['selisih'], 0)} |")
-    L += ["", "[FAKTA] Kolom `jumlah_berkas_pasien` pada D1 adalah jumlah berkas pasien sebelum transaksi (`ukur6.js`, "
-          "commit 9415395). Pada pemanasan nilainya " + f"{min(r['sebelum'] for r in pem)}–"
-          f"{max(r['sebelum'] for r in pem)}, karena berkas pertama setiap pasien dan berkas pertama kontrak sudah "
-          "didaftarkan pada persiapan (`rencana6.js`, commit 0920c75: “dua slot tambahan untuk berkas pertama kontrak "
-          "(jumlahBerkas) "
-          "dan berkas pertama pasien”).",
-          "[KESIMPULAN] Pemanasan D1 bukan kondisi “pertama” menurut Romel, sehingga tidak dapat menguji pola "
-          "pertama–berikutnya. Nilainya berada di dalam rentang ulangan pada 24 sel; selisih terhadap median hanya "
+    L += ["", "[KESIMPULAN] Nilai pemanasan berada di dalam rentang ulangan pada 24 sel; selisih terhadap median hanya "
           "puluhan gas, setara keragaman antarulangan. Jadi ulangan pertama setiap sel tidak membawa biaya awal, sesuai "
           "protokol K24.", ""]
     # 7. Temuan dan keterbatasan
@@ -562,14 +675,18 @@ def tabel_md(rows_k, q, ini, g, rr, bt, x6, pem):
           "mekanisme sekaligus (bagian 2).",
           "- [KESIMPULAN] Terhadap Romel, biaya pencabutan berada pada urutan besaran yang sama, sedangkan pemberian "
           "izin berbeda bentuknya: lurus per berkas pada Varian 1–2 dan tetap pada Varian 3 (bagian 3).",
-          "- [KESIMPULAN] Pemanasan D1 tidak dapat dipakai untuk pola pertama–berikutnya Romel (bagian 6).", "",
+          f"- [HASIL] Pada data persiapan `osaka`, berkas pertama setiap pasien lebih mahal "
+          f"{rentang([r['selisih'] for r in po])} gas daripada berkas berikutnya, dan berkas pertama kontrak menambah "
+          f"{rentang([r['thd_pertama'] for r in ko])} gas lagi; Romel {B(romel_beda, 0)} gas (bagian 6.1). "
+          "[KESIMPULAN] Pola pertama–berikutnya sama dan orde besarannya setara; pemanasan D1 tidak dipakai untuk "
+          "perbandingan ini (bagian 6.3).", "",
           "## 8. Keterbatasan", "",
           "1. Perbandingan dengan Romel hanya pola dan orde besaran, memakai data `osaka` (K32; K40 keputusan ketiga).",
           "2. Perbandingan dengan Rodrigues hanya pola M6, tanpa angka, dan definisi ukurnya berbeda (K41 T10).",
-          "3. Teks lengkap Ettaloui et al. (2024) belum dibaca; kutipan halaman web (Eren, DOAJ, Springer, cuplikan "
-          "Wiley) tidak bergambar.",
+          "3. Kutipan halaman web (Eren dan Springer) tidak bergambar.",
           "4. Lingkup verifikasi hanya penelitian yang dibandingkan di proposal; rujukan teknis lain tidak diperiksa.",
-          "5. Pemanasan D1 bukan kondisi “pertama” menurut Romel (bagian 6)."]
+          "5. Pembanding pertama–berikutnya memakai pengamatan satu transaksi per pasien dari data persiapan, bukan "
+          "ulangan (bagian 6.1; K42 keputusan ketiga)."]
     return "\n".join(L) + "\n"
 
 
@@ -601,7 +718,8 @@ def main():
         bt = batas(t, rr, p)
         x6 = m6(rr, p)
         pem = pemanasan(m, t, p)
-        md = tabel_md(rows_k, q, ini, g, rr, bt, x6, pem)
+        per = persiapan(t, p)
+        md = tabel_md(rows_k, q, ini, g, rr, bt, x6, pem, per)
         kode_md = set(re.findall(r"\b([KQL]\d\d)\b", md))
         p.wajib("md:kode", "setiap kode K01-K25, Q01-Q15, dan L01-L03 muncul di tabel", "-",
                 ",".join(sorted(({r[0] for r in rows_k} | {x[0] for x in q + ini} | {x[0] for x in A.LAIN})
@@ -634,6 +752,14 @@ def main():
                     "tidak berlaku" if r["nol"] is None else r["nol"], an2.csv_angka(r["min"]),
                     an2.csv_angka(r["maks"]), an2.csv_angka(r["rerata"]), an2.csv_angka(r["median"]),
                     an2.csv_angka(r["selisih"]), "ya" if r["dalam"] else "tidak"] for r in pem]),
+        tulis_csv(f"{D}/an9_persiapan.csv", ["data", "varian", "kelompok", "pasien", "jumlah_penerima",
+                                             "berkas_pertama", "pembanding", "n_pembanding", "min", "maks",
+                                             "median", "selisih", "persen",
+                                             "selisih_terhadap_berkas_pertama_pasien"],
+                  [[r["data"], r["varian"], r["kelompok"], r["pasien"], r["r"], an2.csv_angka(r["pertama"]),
+                    r["pembanding"], r["n"], an2.csv_angka(r["min"]), an2.csv_angka(r["maks"]),
+                    an2.csv_angka(r["median"]), an2.csv_angka(r["selisih"]), an2.csv_angka(r["persen"]),
+                    an2.csv_angka(r["thd_pertama"])] for r in per]),
         tulis_csv(f"{D}/an9_pemeriksaan.csv", ["butir", "uraian", "harapan", "hasil", "status"],
                   [list(b) + ["sesuai" if b[2] == b[3] else "TIDAK SESUAI"] for b in p.butir]),
     ]

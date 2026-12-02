@@ -43,14 +43,17 @@ K21,1,springer,-,0,Computer Security. ESORICS 2023 International Workshops; LNCS
 K21,2,rod,1,1,arXiv:2307.01175v1 [cs.CR] 3 Jul 2023
 K22,1,eren,§4.4.6,0,this three-layered hybrid model will become the dominant architecture for data storage and security in future IoE environments.
 K22,2,eren,§5,0,This study presents a comprehensive review and systematic analysis of blockchain-based data storage methods.
-K22,3,ett,abstrak,0,"SLR 31 artikel (Januari 2017 - Desember 2022), PRISMA; teks lengkap belum dapat dibaca"
-K22,4,ettw,-,0,"Another approach is to store only the hash of health records on the blockchain, while the actual data is encrypted and stored in off-chain storage, such as IPFS, to maintain blockchain efficiency and scalability."
+K22,3,ettp,1,1,"Adhering to the Preferred Reporting Items for Systematic Reviews and Meta-Analysis guidelines, we scrutinized more than 600 scientific studies, culminating in the selection of 31 articles that met our rigorous inclusion standards."
+K22,4,ettp,13,13,Many articles have proposed combining blockchain technology with distributed-decentralized storage to address this issue
+K22,5,ettp,13,13,"Another approach is to store only the hash of health records on the blockchain, while the actual data is encrypted and stored in off-chain storage, such as IPFS, to maintain blockchain efficiency and scalability [21]."
+K22,6,ettp,21,21,the adoption of hybrid models that combine on-chain and off-chain storage presents an efficient and scalable approach to managing large volumes of data
 K23,1,xia,1,2,"Information 2017, 8, 44; doi:10.3390/info8020044"
 K23,2,dub,650,1,Secure and Trustable Electronic Medical Records Sharing using Blockchain
 K23,3,romel,1,1,arXiv:2511.17464v1 [cs.CR] 21 Nov 2025
 K23,4,eren,-,0,"Appl. Sci. 2025, 15(6), 3225; https://doi.org/10.3390/app15063225"
-K24,1,ett,-,0,Human Behavior and Emerging Technologies (Jan 2024); DOI 10.1155/hbe2/4734288 (DOAJ)
-K24,2,ettw,-,0,"Human Behavior and Emerging Technologies, 2024, 4734288, 24 pages, 2024."
+K24,1,ettp,1,1,"Human Behavior and Emerging Technologies Volume 2024, Article ID 4734288, 24 pages https://doi.org/10.1155/hbe2/4734288"
+K24,2,ettp,1,1,Blockchain-Based Electronic Health Record: Systematic Literature Review
+K24,3,ettp,1,1,"Nehal Ettaloui, Sara Arezki, and Taoufiq Gadi"
 Q01,1,xia,1,2,"Our system is based on a permissioned blockchain which allows access to only invited, and hence verified users."
 Q02,1,xia,11,12,6. Protocols Used to Complete the System
 Q02,2,xia,14,15,"In the proposed system, communication and authentication protocols and algorithms between entities were not fully investigated."

@@ -12,7 +12,8 @@ Membaca ulang berkas mentah di results/audit/ dan results/skenario/, lalu mencoc
    Pengerjaan Tahap 6 bagian 9.8 (jalan resmi laptop);
 5. skenario: hasil M1/M8 dari CSV, tiga jalan lokal, baris bukti di log; ekspektasi bagian 2,
    K26, K34; acuan Laporan Tahap 4 bagian 2 dan Laporan Tahap 5 bagian 3.2;
-6. STRIDE: teks Tabel 3.1 apa adanya (hal. 61-62), status T8, hasil per varian;
+6. STRIDE: teks Tabel 3.1 apa adanya (hal. 61-62), dua baris revisi Tabel 3.1 (R34) menurut K42
+   keputusan pertama sesudah baris Tampering, status T8, hasil per varian;
 7. an6_tabel.md: baris tabel dan butir wajib; an6_pemeriksaan.csv tanpa TIDAK SESUAI; format
    keluaran CRLF dan UTF-8.
 Hanya membaca. Pustaka bawaan; Python 3.10 sampai 3.13.
@@ -67,6 +68,13 @@ T31 = [  # Tabel 3.1, dibaca dari gambar halaman 61-62
      "Ketersediaan data"],
     ["Elevation of privilege", "Penerima izin memperoleh kewenangan meneruskan izin kepada pihak lain",
      "Smart contract", "Keabsahan pemberi izin"]]
+TANDA_R34 = "[revisi Tabel 3.1 (R34)]"
+R34 = [  # K42 keputusan pertama (Catatan Keputusan versi 63): deskripsi disalin dari K42; kategori, komponen, dan
+    # properti menurut K42 dengan huruf awal seperti Tabel 3.1; kolom terakhir skenario pengujinya
+    ["Tampering", "Penyalipan urutan transaksi sehingga transaksi pihak yang izinnya sedang dicabut tereksekusi "
+     "sebelum transaksi pencabutan", "Smart contract", "Integritas data (catatan izin dan riwayat versi)", "S3"],
+    ["Tampering", "Pemanggilan ulang fungsi sebelum pemanggilan sebelumnya selesai sehingga keadaan kontrak menjadi "
+     "tidak konsisten", "Smart contract", "Integritas data (catatan izin dan riwayat versi)", "S6"]]
 KRITERIA_32 = {"S3": "Transaksi penyerang tereksekusi sebelum pencabutan",  # Tabel 3.2 hal. 72
                "S4": "Pihak selain pemilik data berhasil memberikan izin",
                "S5": "Transaksi lama berhasil dieksekusi ulang", "S6": "Fungsi berhasil dipanggil ulang sebelum selesai"}
@@ -313,14 +321,24 @@ def periksa_skenario():
 # ---------------------------------------------------------------- 6. STRIDE
 def periksa_stride(nilai, e):
     st = [list(r.values()) for r in tabel("an6_stride.csv")]
-    cocok("STRIDE: enam baris pertama = Tabel 3.1 apa adanya; dua baris kelas S3 dan S6",
-          len(st) == 8 and [r[:4] for r in st[:6]] == T31 and [r[4] for r in st[6:]] == ["S3", "S6"])
-    status = {r[0]: r[8] for r in st[:6]}
+    asli = [r for r in st if not r[0].endswith(TANDA_R34)]
+    revisi = [r for r in st if r[0].endswith(TANDA_R34)]
+    i_t = [r[0] for r in st].index("Tampering")
+    bersih = [[x[:-len(TANDA_R34) - 1] if x.endswith(" " + TANDA_R34) else None for x in r[:4]] + [r[4]]
+              for r in revisi]
+    cocok("STRIDE: enam baris Tabel 3.1 apa adanya; dua baris R34 (K42 pertama) tepat sesudah Tampering, keempat "
+          "kolomnya bertanda",
+          len(st) == 8 and [r[:4] for r in asli] == T31 and st[i_t + 1:i_t + 3] == revisi and bersih == R34,
+          str(bersih))
+    status = {r[0]: r[8] for r in asli}
     luar = ("Tampering", "Repudiation", "Denial of service")
-    cocok("STRIDE: kategori tanpa pengujian ditandai di luar lingkup (T8); yang lain diuji",
+    cocok("STRIDE: kategori tanpa pengujian ditandai di luar lingkup (T8); yang lain diuji; S3 tidak ditangani di "
+          "kode (K34 ketiga); S6 tidak berlaku dengan tiga bukti",
           all(status[k] == "Di luar lingkup" and st[[r[0] for r in st].index(k)][4] == "—" for k in luar)
           and all(status[k].startswith("Diuji") for k in status if k not in luar)
-          and all("chat utama" in r[8] for r in st[6:]), str(status))
+          and [r[8] for r in revisi] == ["Diuji; tidak ditangani di kode (K34 keputusan ketiga)",
+                                         "Tidak berlaku, dengan tiga bukti (K26; K28 keputusan kedua)"]
+          and "nomor 6" in revisi[0][9] and "tiga bukti" in revisi[1][9].lower(), str(status))
     salah = []
     for r in st:
         for i, v in enumerate(V):
@@ -369,10 +387,16 @@ def periksa_md(m7, baris_mythril, nilai, e):
     kurang = [a for a in awal if not any(b.startswith(a[0]) and a[1] in b for b in baris)]
     cocok("md: matriks M1/M8 sebelum-sesudah dan tabel M8 S3-S6 sesuai hitungan ulang", not kurang, str(kurang[:2]))
     kurang = [r for r in T31 if not any(b.startswith(f"| *{r[0]}* | {r[1]} | ") for b in baris)]
-    cocok("md: enam baris STRIDE dengan teks Tabel 3.1", not kurang, str(kurang[:1]))
+    kurang += [r for r in R34 if not any(b.startswith(
+        f"| *{r[0]}* {TANDA_R34} | {r[1]} {TANDA_R34} | *{r[2]}* {TANDA_R34} | {r[3]} {TANDA_R34} | {r[4]} | ")
+        for b in baris)]
+    cocok("md: enam baris STRIDE dengan teks Tabel 3.1 dan dua baris R34 bertanda; tabel kelas tanpa baris "
+          "padanan tidak ada lagi", not kurang and "baris padanan" not in md and "| Kelas serangan |" not in md,
+          str(kurang[:1]))
     wajib = ["bukan cacat kode semata", "bukan keberhasilan S4", "bukan bukti kontrak bertahan atas usahanya sendiri",
              "EIP-155 tidak diuji", "bukan hasil mitigasi", "berlaku dalam batas cakupan", "ditandai di luar lingkup",
-             "[USULAN]", "pertanyaan untuk chat utama", "--filter-paths \"contracts/uji\"", "K29 tambahan versi 52",
+             "[USULAN]", "[FAKTA, K42 keputusan pertama]", "Sesuai, dengan revisi Tabel 3.1 (R34)",
+             "daftar penyimpangan nomor 6", "--filter-paths \"contracts/uji\"", "K29 tambahan versi 52",
              "disampaikan ke pembimbing bersama sistem jadi", "penyesuaian rancangan fungsi yang rentan terhadap "
              "penyalipan urutan transaksi", "*front-running* atas transaksi pemberian izin tidak diuji",
              "Tabel 3.1 tidak memuat *proxy* sebagai komponen (K6)"]

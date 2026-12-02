@@ -11,12 +11,13 @@ Dihasilkan `analisis/an9.py` (Tahap 7, K41 AN9). Perbandingan diarahkan pada tig
 | romel | Romel et al. (2025) | Romel et al. (2025) - A Patient-Centric Blockchain Framework for Secure Electronic Health Record Management Decoupling Data Storage from Access Control.pdf (sama dengan berkas Project) | 1.077.802 | `0883bfadf6130097e1f01e378b224afbfe5c1023eaaeee99ad9b8c1f623637dd` | 14 halaman PDF; halaman cetak = PDF |
 | rod | Rodrigues et al. (2023) | Rodrigues et al. (2023) — Patient-Centric Health Data Sovereignty An Approach Using Proxy Re-Encryption.pdf (arXiv:2307.01175v1) | 626.403 | `4f927a055349c320c47b2828de70be30dbf77cd5ceca10f16ac6be1d3f8687b0` | 16 halaman PDF; halaman cetak = PDF |
 | eren | Eren et al. (2025) | https://mdpi.com/2076-3417/15/6/3225 | — | — | halaman web; dirujuk per bagian |
-| ett | Ettaloui et al. (2024) | https://doaj.org/article/63a74e8f02fc4475924ea0d8c10c4854 | — | — | halaman web DOAJ; teks lengkap gagal dibuka |
-| ettw | Ettaloui et al. (2024) | https://onlinelibrary.wiley.com/doi/full/10.1155/hbe2/4734288 | — | — | cuplikan mesin pencari atas halaman Wiley; halaman itu gagal dibuka |
+| ett | Ettaloui et al. (2024) | https://doaj.org/article/63a74e8f02fc4475924ea0d8c10c4854 | — | — | halaman web DOAJ; teks lengkap gagal dibuka; sejak 2 Desember 2026 digantikan teks lengkap (ettp) |
+| ettw | Ettaloui et al. (2024) | https://onlinelibrary.wiley.com/doi/full/10.1155/hbe2/4734288 | — | — | cuplikan mesin pencari atas halaman Wiley; halaman itu gagal dibuka; sejak 2 Desember 2026 digantikan teks lengkap (ettp) |
+| ettp | Ettaloui et al. (2024) | Human Behavior and Emerging Technologies - 2024 - Ettaloui - Blockchain‐Based Electronic Health Record  Systematic.pdf | 1.463.693 | `214be2b87794684a6d0de4aff79ff9410704a6771c6826737cc7935adbfac965` | 24 halaman PDF; halaman cetak = PDF; diunduh peneliti 2 Desember 2026 (K42 keputusan keenam) |
 | springer | Rodrigues et al. (2023) | https://link.springer.com/chapter/10.1007/978-3-031-54204-6_11 | — | — | halaman web Springer |
 | proposal | — | PROPOSAL SKRIPSI - 140810230027 - David Christian Nathaniel.pdf (berkas Project) | 2.634.773 | `8b5bf2f9c912b06bf35813922fe2e52e07d57bb10c8269807709bb0c640dcf5e` | 93 halaman; halaman cetak = PDF |
 
-Kutipan bukti diketik dari lapisan teks halaman yang disebut dan dicocokkan dengan gambar halamannya di lembar periksa AN9 (dokumentasi); kutipan dari halaman web tidak bergambar. Status, catatan, dan isi sel kualitatif adalah [KESIMPULAN] Sistem D; [USULAN] belum disahkan.
+Kutipan bukti diketik dari lapisan teks halaman yang disebut dan dicocokkan dengan gambar halamannya di lembar periksa AN9 (dokumentasi); kutipan Ettaloui (`ettp`) pada lembar periksa revisi K42, 2 Desember 2026. Kutipan dari halaman web tidak bergambar. Status, catatan, dan isi sel kualitatif adalah [KESIMPULAN] Sistem D; [USULAN] belum disahkan.
 
 ## 1. Verifikasi klaim proposal tentang penelitian terdahulu
 
@@ -45,9 +46,9 @@ Status: **sesuai** = sumber menyatakannya; **sebagian** = sebagian unsur klaim a
 | K19 | Rodrigues et al. (2023) | hal. 49 (2.10) | Keterbatasan yang diakui Rodrigues: perantara terpusat, integrasi dengan blockchain belum dilakukan, dan tidak ada evaluasi keamanan adversarial terhadap *smart contract*. | **sebagian** | Rodrigues hal. 15 | Dua butir pertama diakui penulis sebagai kerja lanjutan (hal. 15). Butir ketiga bukan pengakuan penulis: Rodrigues tidak memakai *smart contract*. [USULAN] butir ketiga ditulis sebagai pengamatan peneliti, bukan keterbatasan yang diakui. |
 | K20 | Rodrigues et al. (2023) | hal. 58 (3.2.1) | Pencabutan berbasis penanda tidak mampu menghentikan pemegang kunci untuk terus mendekripsi, sehingga pencabutan perlu ditegakkan secara kriptografis (dirujuk ke Rodrigues et al., 2023). | **tidak ditemukan** | Rodrigues hal. 2; Rodrigues hal. 3 | Rodrigues tidak membahas pencabutan berbasis penanda maupun pemegang kunci yang dicabut; yang ada hanya tantangan pencabutan pada PRE (hal. 2) dan klaim pencabutan berlaku seketika pada platformnya (hal. 3). [USULAN] kalimat dirujuk ke Romel (hal. 2, 5, 8) atau dirumuskan sebagai argumen penulis. |
 | K21 | Rodrigues et al. (2023) | hal. 85 (Daftar Pustaka) | Rodrigues, B., Amorim, I., Silva, I., Mendes, A. (2023) ... Data Privacy Management, Cryptocurrencies and Blockchain Technology (DPM 2023, CBT 2023). Lecture Notes in Computer Science. doi 10.1007/978-3-031-54204-6_11. | **berbeda** | Springer (web); Rodrigues hal. 1 | DOI di proposal menunjuk bab yang sama. Bedanya: Springer mencatat judul buku "Computer Security. ESORICS 2023 International Workshops" (LNCS volume 14398, hlm. 199-215, terbit 2024), sedangkan proposal menulis "Data Privacy Management, Cryptocurrencies and Blockchain Technology (DPM 2023, CBT 2023)", tahun 2023, tanpa volume dan halaman. Halaman Springer tidak menyebut DPM maupun CBT. Versi yang tersedia dan dibaca adalah arXiv v1 (2023). [USULAN] peneliti memilih: merujuk versi arXiv yang dibaca, atau memakai data Springer (LNCS 14398, hlm. 199-215, 2024) dengan versi LNCS yang diperoleh lewat akses kampus. |
-| K22 | Ettaloui et al. (2024); Eren et al. (2025) | hal. 8; 48 (1.1; 2.10) | Tinjauan sistematis 2024-2025 menunjukkan bahwa penggabungan pencatatan indeks di rantai dengan penyimpanan berkas terenkripsi di luar rantai telah menjadi pola yang dominan/mapan. | **sebagian** | Eren (web) hal. §4.4.6; Eren (web) hal. §5; Ettaloui (DOAJ); Ettaloui (cuplikan Wiley) | Eren: tidak ditemukan pernyataan bahwa pola hibrida sudah dominan; satu-satunya kata "dominant" adalah prakiraan untuk lingkungan IoE di masa depan (§4.4.6), dan Eren menyebut dirinya tinjauan komprehensif, bukan tinjauan sistematis bergaya PRISMA (§5; judulnya pun "A Comprehensive Review"). Ettaloui: teks lengkap gagal dibuka, sehingga belum terverifikasi; cuplikan mesin pencari atas halaman Wiley menyebut pola itu sebagai "Another approach" (salah satu pendekatan), bukan pola dominan. [USULAN] PDF Ettaloui (akses terbuka) diunduh peneliti untuk diperiksa; bila tidak mendukung, klaim dirujuk ke sumber yang menyatakannya. |
+| K22 | Ettaloui et al. (2024); Eren et al. (2025) | hal. 8; 48 (1.1; 2.10) | Tinjauan sistematis 2024-2025 menunjukkan bahwa penggabungan pencatatan indeks di rantai dengan penyimpanan berkas terenkripsi di luar rantai telah menjadi pola yang dominan/mapan. | **sebagian** | Eren (web) hal. §4.4.6; Eren (web) hal. §5; Ettaloui hal. 1; Ettaloui hal. 13; Ettaloui hal. 21 | Eren: tidak ditemukan pernyataan bahwa pola hibrida sudah dominan; satu-satunya kata "dominant" adalah prakiraan untuk lingkungan IoE di masa depan (§4.4.6), dan Eren menyebut dirinya tinjauan komprehensif, bukan tinjauan sistematis bergaya PRISMA (§5; judulnya pun "A Comprehensive Review"). Ettaloui (teks lengkap, dibaca 2 Desember 2026; K42 keputusan keenam): tinjauan sistematis PRISMA atas 31 artikel (hal. 1). Penggabungan blockchain dengan penyimpanan terdistribusi disebut diusulkan "many articles", dan pola *hash* di rantai dengan berkas terenkripsi di luar rantai disebut "Another approach" dengan satu rujukan (hal. 13); model hibrida disebut pendekatan yang efisien dan skalabel (hal. 21). Tidak ada pernyataan bahwa pola itu dominan atau mapan. |
 | K23 | Xia; Dubovitskaya; Romel; Eren | hal. 83-86 (Daftar Pustaka) | Entri pustaka Xia (Information 8(2), 44), Dubovitskaya (AMIA Annual Symposium Proceedings, 650-659), Romel (arXiv 2511.17464), dan Eren (Applied Sciences 15(6), 3225). | **sesuai** | Xia hal. 1; Dubovitskaya hal. 650; Romel hal. 1; Eren (web) | Romel dan Rodrigues hanya punya versi 1 di arXiv (dicek 1 Desember 2026). Halaman cetak Dubovitskaya 650-659 sama dengan berkas laptop. |
-| K24 | Ettaloui et al. (2024) | hal. 84 (Daftar Pustaka) | Ettaloui, N., Arezki, S., Gadi, T. (2024) ... Human Behavior and Emerging Technologies. 2024, Article ID 4734288, 24 halaman. | **sesuai** | Ettaloui (DOAJ); Ettaloui (cuplikan Wiley) | Jurnal, tahun, dan DOI sesuai menurut DOAJ. Nomor artikel 4734288 dan 24 halaman sesuai menurut cuplikan mesin pencari atas halaman Wiley (bukti tidak langsung; halaman Wiley sendiri gagal dibuka dari sesi ini). |
+| K24 | Ettaloui et al. (2024) | hal. 84 (Daftar Pustaka) | Ettaloui, N., Arezki, S., Gadi, T. (2024) ... Human Behavior and Emerging Technologies. 2024, Article ID 4734288, 24 halaman. | **sesuai** | Ettaloui hal. 1 | Teks lengkap hal. 1 (dibaca 2 Desember 2026; K42 keputusan keenam): jurnal, volume 2024, nomor artikel 4734288, 24 halaman, DOI, judul, dan ketiga penulis sama dengan entri proposal hal. 84. |
 | K25 | Penelitian ini | hal. 50 (Tabel 2.2) | Baris "Penelitian ini" di Tabel 2.2: "Blockchain, IPFS, dan PRE"; "Perbandingan penanda dengan PRE"; "Adversarial, disertai pengukuran sebelum dan sesudah"; "Perantara terpusat; jaringan uji; data sintetis". | **berbeda** | — | Sistem yang dibangun memiliki tiga varian (penanda, rotasi kunci per versi, PRE). Perubahan ini sudah tercakup R17 (Catatan Keputusan; lokasi hal. 50). |
 
 [HASIL] Rekap status: sesuai 13; sebagian 7; berbeda 2; tidak ditemukan 2; di luar sumber 1.
@@ -90,7 +91,7 @@ M3 `osaka`: rata-rata ± SD 30 ulangan, sama pada *n* = 1, 10, 50, dan 100. [KES
 | Varian 3 (`osaka`) | per pasien (K17) | satu transaksi; tetap | 0 (48.730 gas pada *n* = 1–100) |
 
 Garis turunan dari rerata *n* = 1 dan *n* = 100, bukan ukuran langsung. [FAKTA, K40 keputusan ketiga] Angka pemberian izin Romel tidak sejalan dengan kodenya sendiri: bungkusan kunci menempati sedikitnya enam *slot*, sehingga penyimpanannya saja ≥ 120.000 gas di bawah Cancun (alasan kelima keterbatasan K15).
-[HASIL] K40 menulis 138.899 gas per berkas untuk “Varian 1–2”. Dari rerata, nilainya 138.899 pada Varian 1 dan 139.165 pada Varian 2.
+[HASIL] K40 menulis 138.899 gas per berkas untuk “Varian 1–2”. Dari rerata, nilainya 138.899 pada Varian 1 dan 139.165 pada Varian 2. [FAKTA, K42 keputusan keempat] Di naskah ditulis per varian, dan K40 keputusan ketiga diberi catatan koreksi.
 
 ### 3.3 Sepolia terhadap `osaka` (temuan, K32)
 
@@ -136,9 +137,65 @@ Rasio antarvarian bukan pembanding Romel. Hasil utamanya dari data resmi Sepolia
 [HASIL, turunan model] Garis median *n* = 1 dan *n* = 100 memberi ± 140,8 juta (Varian 1) dan ± 140,2 juta (Varian 2), seperti K40; garis rerata AN4 memberi 140,7 dan 140,1 juta. Bukan ukuran langsung.
 [FAKTA, K40 keputusan kedua] Pembandingnya 120 berkas pada aturan `osaka` (Tahap 2; K32). Angka simulasi lama tidak dipakai.
 
-## 6. Lampiran: pemanasan D1 dan `addRecord` Romel (K24 alasan 4)
+## 6. Pola berkas pertama–berikutnya dan `addRecord` Romel (K42 keputusan ketiga; K24 alasan 4)
 
 [FAKTA] Tabel 3 Romel (hal. 10): `addRecord` pertama 183.742 gas dan berikutnya 166.542 gas (+17.200 gas; +10,3%) (L01); §5.3 menyebut rekaman pertama memakai *cold storage* (hal. 6; L03). Kontrak Romel satu per pasien (hal. 3; L02), sehingga “pertama” berarti rekaman pertama pada kontrak pasien itu.
+[FAKTA] Kolom `jumlah_berkas_pasien` pada D1 adalah jumlah berkas pasien sebelum transaksi (`ukur6.js`, commit 9415395). Berkas pertama setiap pasien dan berkas pertama kontrak didaftarkan pada persiapan (`rencana6.js`, commit 0920c75: “dua slot tambahan untuk berkas pertama kontrak (jumlahBerkas) dan berkas pertama pasien”) dan tercatat di `persiapan.csv` (`osaka`: commit e9d5a69; Sepolia: commit be91204).
+
+### 6.1 Data persiapan `osaka` (pembanding Romel)
+
+[FAKTA, K42 keputusan ketiga] Pengamatan satu transaksi per pasien dari data persiapan, bukan ulangan; data pendukung `osaka` (K32). Yang dibandingkan pola dan orde besaran.
+[HASIL] Per pasien: berkas pertama terhadap median berkas berikutnya pasien yang sama (10 KB, *r* = 0, tanpa ulangan `nol`). Berkas pertama kontrak: transaksi D1 paling awal pada kontrak, yaitu satu-satunya berkas `pasien-m2-n1`, terhadap berkas pertama ketiga pasien dan terhadap berkas berikutnya ketiga pasien.
+
+| Varian | Pasien | Berkas pertama | Berkas berikutnya: n, rentang | Median | Selisih | Selisih (%) |
+|---|---|---|---|---|---|---|
+| 1 | `account1` | 372.039 | 97, 354.903–354.939 | 354.939 | +17.100 | +4,8 |
+| 1 | `pasien-m2-n10` | 372.015 | 9, 354.915–354.939 | 354.939 | +17.076 | +4,8 |
+| 1 | `pasien-m2-n50` | 372.039 | 49, 354.903–354.939 | 354.939 | +17.100 | +4,8 |
+| 2 | `account1` | 372.093 | 99, 354.957–354.993 | 354.993 | +17.100 | +4,8 |
+| 2 | `pasien-m2-n10` | 372.093 | 9, 354.957–354.993 | 354.981 | +17.112 | +4,8 |
+| 2 | `pasien-m2-n50` | 372.093 | 49, 354.957–354.993 | 354.981 | +17.112 | +4,8 |
+| 3 | `account1` | 393.551 | 99, 376.427–376.463 | 376.463 | +17.088 | +4,5 |
+| 3 | `pasien-m2-n10` | 393.563 | 9, 376.451–376.463 | 376.463 | +17.100 | +4,5 |
+| 3 | `pasien-m2-n50` | 393.551 | 49, 376.427–376.463 | 376.451 | +17.100 | +4,5 |
+
+| Varian | Berkas pertama kontrak | *r* | Nilai | Terhadap median berkas pertama ketiga pasien | Terhadap median pembanding | Pembanding (n) |
+|---|---|---|---|---|---|---|
+| 1 | `pasien-m2-n1` | 0 | 389.115 | +17.076 | +34.176 (+9,6%) | berkas berikutnya ketiga pasien (155) |
+| 2 | `pasien-m2-n1` | 0 | 389.181 | +17.088 | +34.188 (+9,6%) | berkas berikutnya ketiga pasien (157) |
+| 3 | `pasien-m2-n1` | 0 | 410.651 | +17.100 | +34.188 (+9,1%) | berkas berikutnya ketiga pasien (157) |
+
+[KESIMPULAN] Polanya sama dengan Romel: berkas pertama setiap pasien lebih mahal +17.076 sampai +17.112 gas daripada berkas berikutnya, setara orde besaran dengan Romel (+17.200 gas), dan berkas pertama kontrak menambah +17.076 sampai +17.100 gas lagi. Persentasenya berbeda karena biaya dasar transaksinya berbeda. Selisih itu sejalan dengan beda biaya menulis *slot* penyimpanan yang semula kosong dan *slot* yang sudah berisi; penyebab pada Romel tidak dapat diperiksa karena kodenya tidak lengkap (K42 keputusan ketiga).
+
+### 6.2 Data persiapan Sepolia (temuan)
+
+[FAKTA, K42 keputusan ketiga] Disajikan sebagai temuan, seperti perbandingan Sepolia–`osaka` pada K40 keputusan ketiga, bukan sebagai pembanding Romel.
+[HASIL] Cara hitung sama dengan 6.1. Berkas pertama kontrak di Sepolia adalah berkas pertama `pasien-d1-r1` pada *r* = 1, sehingga pembandingnya berkas 10 KB berikutnya pasien yang sama.
+
+| Varian | Pasien | Berkas pertama | Berkas berikutnya: n, rentang | Median | Selisih | Selisih (%) |
+|---|---|---|---|---|---|---|
+| 1 | `account1` | 1.692.639 | 98, 1.594.683–1.594.719 | 1.594.719 | +97.920 | +6,1 |
+| 1 | `pasien-m2-n10` | 1.692.603 | 9, 1.594.707–1.594.719 | 1.594.719 | +97.884 | +6,1 |
+| 1 | `pasien-m2-n50` | 1.692.627 | 49, 1.594.671–1.594.719 | 1.594.719 | +97.908 | +6,1 |
+| 2 | `account1` | 1.692.693 | 98, 1.594.737–1.594.773 | 1.594.761 | +97.932 | +6,1 |
+| 2 | `pasien-m2-n10` | 1.692.693 | 9, 1.594.749–1.594.773 | 1.594.773 | +97.920 | +6,1 |
+| 2 | `pasien-m2-n50` | 1.692.693 | 48, 1.594.737–1.594.773 | 1.594.761 | +97.932 | +6,1 |
+| 3 | `account1` | 1.802.071 | 99, 1.704.115–1.704.163 | 1.704.151 | +97.920 | +5,7 |
+| 3 | `pasien-m2-n10` | 1.802.083 | 9, 1.704.151–1.704.163 | 1.704.151 | +97.932 | +5,7 |
+| 3 | `pasien-m2-n50` | 1.802.059 | 49, 1.704.127–1.704.163 | 1.704.151 | +97.908 | +5,7 |
+
+| Varian | Berkas pertama kontrak | *r* | Nilai | Terhadap median berkas pertama ketiga pasien | Terhadap median pembanding | Pembanding (n) |
+|---|---|---|---|---|---|---|
+| 1 | `pasien-d1-r1` | 1 | 2.455.152 | — | +195.840 (+8,7%) | berkas 10 KB berikutnya pasien yang sama (1) |
+| 2 | `pasien-d1-r1` | 1 | 2.455.242 | — | +195.840 (+8,7%) | berkas 10 KB berikutnya pasien yang sama (1) |
+| 3 | `pasien-d1-r1` | 1 | 1.899.991 | — | +195.828 (+11,5%) | berkas 10 KB berikutnya pasien yang sama (1) |
+
+[FAKTA] `rencana6.js` (commit 0920c75) memakai `SLOT_BARU = 97_920n` sebagai cadangan gas per *slot* baru, dari simulasi aturan Amsterdam, hanya untuk batas gas transaksi dan bukan data.
+[KESIMPULAN] Di Sepolia, berkas pertama pasien lebih mahal +97.884 sampai +97.932 gas dan berkas pertama kontrak +195.828 sampai +195.840 gas, setara satu dan dua *slot* baru menurut cadangan itu. Polanya sama dengan `osaka`, tetapi besarnya mengikuti aturan gas Sepolia (K32).
+
+### 6.3 Lampiran: pemanasan D1 (protokol K24)
+
+[FAKTA, K42 keputusan ketiga] Tabel ini bukti bahwa ulangan pertama setiap sel tidak membawa biaya awal (protokol K24), bukan pembanding Romel. K24 alasan 4 tidak dipenuhi oleh pemanasan, karena pada pemanasan pasien sudah memiliki 1–125 berkas; alasan itu dipenuhi lewat data persiapan (6.1). Protokol K24 tidak berubah.
 
 | Varian | Sel | Pemanasan | Berkas pasien sebelumnya | Rentang 30 ulangan (ulangan `nol` > 0) | Median | Pemanasan − median |
 |---|---|---|---|---|---|---|
@@ -167,8 +224,7 @@ Rasio antarvarian bukan pembanding Romel. Hasil utamanya dari data resmi Sepolia
 | 3 | `d1:10KB:r5` | 1.704.151 | 1 | 1.704.127–1.704.151 | 1.704.151 | 0 |
 | 3 | `d1:10KB:r10` | 1.704.163 | 1 | 1.704.115–1.704.163 | 1.704.163 | 0 |
 
-[FAKTA] Kolom `jumlah_berkas_pasien` pada D1 adalah jumlah berkas pasien sebelum transaksi (`ukur6.js`, commit 9415395). Pada pemanasan nilainya 1–125, karena berkas pertama setiap pasien dan berkas pertama kontrak sudah didaftarkan pada persiapan (`rencana6.js`, commit 0920c75: “dua slot tambahan untuk berkas pertama kontrak (jumlahBerkas) dan berkas pertama pasien”).
-[KESIMPULAN] Pemanasan D1 bukan kondisi “pertama” menurut Romel, sehingga tidak dapat menguji pola pertama–berikutnya. Nilainya berada di dalam rentang ulangan pada 24 sel; selisih terhadap median hanya puluhan gas, setara keragaman antarulangan. Jadi ulangan pertama setiap sel tidak membawa biaya awal, sesuai protokol K24.
+[KESIMPULAN] Nilai pemanasan berada di dalam rentang ulangan pada 24 sel; selisih terhadap median hanya puluhan gas, setara keragaman antarulangan. Jadi ulangan pertama setiap sel tidak membawa biaya awal, sesuai protokol K24.
 
 ## 7. Temuan
 
@@ -178,12 +234,12 @@ Rasio antarvarian bukan pembanding Romel. Hasil utamanya dari data resmi Sepolia
 - [KESIMPULAN] Generalisasi yang tidak didukung sumbernya: K05 (“acuan utama”), K14 (“umumnya”), dan K22 (pola hibrida “dominan” atau “mapan”); K06 hanya sesuai untuk Dubovitskaya. K19 butir ketiga bukan pengakuan penulis, dan K21 entri pustakanya berbeda dari Springer.
 - [KESIMPULAN] Dibandingkan keempat penelitian di Tabel 2.2, yang membedakan penelitian ini adalah evaluasi keamanan lewat skenario serangan dan audit perangkat, serta pengukuran di blockchain untuk ketiga mekanisme sekaligus (bagian 2).
 - [KESIMPULAN] Terhadap Romel, biaya pencabutan berada pada urutan besaran yang sama, sedangkan pemberian izin berbeda bentuknya: lurus per berkas pada Varian 1–2 dan tetap pada Varian 3 (bagian 3).
-- [KESIMPULAN] Pemanasan D1 tidak dapat dipakai untuk pola pertama–berikutnya Romel (bagian 6).
+- [HASIL] Pada data persiapan `osaka`, berkas pertama setiap pasien lebih mahal +17.076 sampai +17.112 gas daripada berkas berikutnya, dan berkas pertama kontrak menambah +17.076 sampai +17.100 gas lagi; Romel +17.200 gas (bagian 6.1). [KESIMPULAN] Pola pertama–berikutnya sama dan orde besarannya setara; pemanasan D1 tidak dipakai untuk perbandingan ini (bagian 6.3).
 
 ## 8. Keterbatasan
 
 1. Perbandingan dengan Romel hanya pola dan orde besaran, memakai data `osaka` (K32; K40 keputusan ketiga).
 2. Perbandingan dengan Rodrigues hanya pola M6, tanpa angka, dan definisi ukurnya berbeda (K41 T10).
-3. Teks lengkap Ettaloui et al. (2024) belum dibaca; kutipan halaman web (Eren, DOAJ, Springer, cuplikan Wiley) tidak bergambar.
+3. Kutipan halaman web (Eren dan Springer) tidak bergambar.
 4. Lingkup verifikasi hanya penelitian yang dibandingkan di proposal; rujukan teknis lain tidak diperiksa.
-5. Pemanasan D1 bukan kondisi “pertama” menurut Romel (bagian 6).
+5. Pembanding pertama–berikutnya memakai pengamatan satu transaksi per pasien dari data persiapan, bukan ulangan (bagian 6.1; K42 keputusan ketiga).

@@ -33,11 +33,16 @@ SUMBER = (
     ('ett', 'Ettaloui et al. (2024)',
      'https://doaj.org/article/63a74e8f02fc4475924ea0d8c10c4854',
      0, '',
-     'halaman web DOAJ; teks lengkap gagal dibuka'),
+     'halaman web DOAJ; teks lengkap gagal dibuka; sejak 2 Desember 2026 digantikan teks lengkap (ettp)'),
     ('ettw', 'Ettaloui et al. (2024)',
      'https://onlinelibrary.wiley.com/doi/full/10.1155/hbe2/4734288',
      0, '',
-     'cuplikan mesin pencari atas halaman Wiley; halaman itu gagal dibuka'),
+     'cuplikan mesin pencari atas halaman Wiley; halaman itu gagal dibuka; sejak 2 Desember 2026 digantikan teks '
+     'lengkap (ettp)'),
+    ('ettp', 'Ettaloui et al. (2024)',
+     'Human Behavior and Emerging Technologies - 2024 - Ettaloui - Blockchain‐Based Electronic Health Record  Systematic.pdf',
+     1463693, '214be2b87794684a6d0de4aff79ff9410704a6771c6826737cc7935adbfac965',
+     '24 halaman PDF; halaman cetak = PDF; diunduh peneliti 2 Desember 2026 (K42 keputusan keenam)'),
     ('springer', 'Rodrigues et al. (2023)',
      'https://link.springer.com/chapter/10.1007/978-3-031-54204-6_11',
      0, '',
@@ -345,11 +350,12 @@ KLAIM = (
      'sebagian',
      'Eren: tidak ditemukan pernyataan bahwa pola hibrida sudah dominan; satu-satunya kata "dominant" adalah '
      'prakiraan untuk lingkungan IoE di masa depan (§4.4.6), dan Eren menyebut dirinya tinjauan komprehensif, '
-     'bukan tinjauan sistematis bergaya PRISMA (§5; judulnya pun "A Comprehensive Review"). Ettaloui: teks '
-     'lengkap gagal dibuka, sehingga belum terverifikasi; cuplikan mesin pencari atas halaman Wiley menyebut '
-     'pola itu sebagai "Another approach" (salah satu pendekatan), bukan pola dominan. [USULAN] PDF Ettaloui '
-     '(akses terbuka) diunduh peneliti untuk diperiksa; bila tidak mendukung, klaim dirujuk ke sumber yang '
-     'menyatakannya.',
+     'bukan tinjauan sistematis bergaya PRISMA (§5; judulnya pun "A Comprehensive Review"). Ettaloui (teks '
+     'lengkap, dibaca 2 Desember 2026; K42 keputusan keenam): tinjauan sistematis PRISMA atas 31 artikel (hal. 1). '
+     'Penggabungan blockchain dengan penyimpanan terdistribusi disebut diusulkan "many articles", dan pola '
+     '*hash* di rantai dengan berkas terenkripsi di luar rantai disebut "Another approach" dengan satu rujukan '
+     '(hal. 13); model hibrida disebut pendekatan yang efisien dan skalabel (hal. 21). Tidak ada pernyataan '
+     'bahwa pola itu dominan atau mapan.',
      (
       ('eren', '§4.4.6', 0,
        'this three-layered hybrid model will become the dominant architecture for data storage and security in'
@@ -357,12 +363,20 @@ KLAIM = (
       ('eren', '§5', 0,
        'This study presents a comprehensive review and systematic analysis of blockchain-based data storage '
        'methods.'),
-      ('ett', 'abstrak', 0,
-       'SLR 31 artikel (Januari 2017 - Desember 2022), PRISMA; teks lengkap belum dapat dibaca'),
-      ('ettw', '-', 0,
+      ('ettp', '1', 1,
+       'Adhering to the Preferred Reporting Items for Systematic Reviews and Meta-Analysis guidelines, we '
+       'scrutinized more than 600 scientific studies, culminating in the selection of 31 articles that met our '
+       'rigorous inclusion standards.'),
+      ('ettp', '13', 13,
+       'Many articles have proposed combining blockchain technology with distributed-decentralized storage to '
+       'address this issue'),
+      ('ettp', '13', 13,
        'Another approach is to store only the hash of health records on the blockchain, while the actual data '
        'is encrypted and stored in off-chain storage, such as IPFS, to maintain blockchain efficiency and '
-       'scalability.'),
+       'scalability [21].'),
+      ('ettp', '21', 21,
+       'the adoption of hybrid models that combine on-chain and off-chain storage presents an efficient and '
+       'scalable approach to managing large volumes of data'),
      )),
     ('K23', 'Xia; Dubovitskaya; Romel; Eren', '83-86', 'Daftar Pustaka',
      'Entri pustaka Xia (Information 8(2), 44), Dubovitskaya (AMIA Annual Symposium Proceedings, 650-659), '
@@ -384,14 +398,16 @@ KLAIM = (
      'Ettaloui, N., Arezki, S., Gadi, T. (2024) ... Human Behavior and Emerging Technologies. 2024, Article ID'
      ' 4734288, 24 halaman.',
      'sesuai',
-     'Jurnal, tahun, dan DOI sesuai menurut DOAJ. Nomor artikel 4734288 dan 24 halaman sesuai menurut cuplikan'
-     ' mesin pencari atas halaman Wiley (bukti tidak langsung; halaman Wiley sendiri gagal dibuka dari sesi '
-     'ini).',
+     'Teks lengkap hal. 1 (dibaca 2 Desember 2026; K42 keputusan keenam): jurnal, volume 2024, nomor artikel '
+     '4734288, 24 halaman, DOI, judul, dan ketiga penulis sama dengan entri proposal hal. 84.',
      (
-      ('ett', '-', 0,
-       'Human Behavior and Emerging Technologies (Jan 2024); DOI 10.1155/hbe2/4734288 (DOAJ)'),
-      ('ettw', '-', 0,
-       'Human Behavior and Emerging Technologies, 2024, 4734288, 24 pages, 2024.'),
+      ('ettp', '1', 1,
+       'Human Behavior and Emerging Technologies Volume 2024, Article ID 4734288, 24 pages '
+       'https://doi.org/10.1155/hbe2/4734288'),
+      ('ettp', '1', 1,
+       'Blockchain-Based Electronic Health Record: Systematic Literature Review'),
+      ('ettp', '1', 1,
+       'Nehal Ettaloui, Sara Arezki, and Taoufiq Gadi'),
      )),
     ('K25', 'Penelitian ini', '50', 'Tabel 2.2',
      'Baris "Penelitian ini" di Tabel 2.2: "Blockchain, IPFS, dan PRE"; "Perbandingan penanda dengan PRE"; '

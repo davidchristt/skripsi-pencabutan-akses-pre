@@ -3,22 +3,22 @@
 import { useState } from 'react'
 import { kontrakBaca, kontrakTulis } from './kontrak.js'
 import { ALAMAT_PERAN } from './peran.js'
-import { bukaKunciBerkas, bacaVersi, pesanGalat } from './rekam.js'
+import { bukaKunciBerkas, bacaVersi } from './rekam.js'
 import { simpanBahan } from './bahanPenerima.js'
+import { useAksi } from './aksi.js'
+import { Status, Tombol } from './tampilan.jsx'
 
 export default function PanelTenagaMedis({ ambil }) {
   const pasien = ALAMAT_PERAN.pasien
   const [daftar, setDaftar] = useState([])
-  const [pesan, setPesan] = useState('')
+  const { status, lakukan } = useAksi()
 
-  async function jalankan(tindakan) {
-    setPesan('memproses…')
-    try {
+  // Keadaan aksi diatur useAksi (aksi.js)
+  function jalankan(tindakan) {
+    return lakukan(async () => {
       const { signer, alamat, kunci } = await ambil()
-      setPesan(await tindakan(signer, alamat, kunci))
-    } catch (e) {
-      setPesan('GAGAL: ' + pesanGalat(e))
-    }
+      return await tindakan(signer, alamat, kunci)
+    })
   }
 
   const muat = () => jalankan(async (signer, alamat) => {
@@ -46,20 +46,30 @@ export default function PanelTenagaMedis({ ambil }) {
   })
 
   return (
-    <div>
-      <p>Pasien: {pasien}</p>
-      <button id="tm-muat" onClick={muat}>Muat berkas pasien</button>
-      <ul>{daftar.map((b) => (
-        <li key={b.id}>berkas {b.id}:{' '}
-          {Array.from({ length: b.versi }, (_, i) => i + 1).map((v) => (
-            <span key={v}> versi {v}{' '}
-              <button onClick={() => ambilDekripsi(b.id, v)}>Ambil dan dekripsi</button>
-              <button onClick={() => simpanTanpaBuka(b.id, v)}>Simpan bahan tanpa dibuka</button>
-            </span>
-          ))}
-        </li>
-      ))}</ul>
-      <pre id="pesan-panel">{pesan}</pre>
+    <div className="isi-panel">
+      <p className="pengantar">Membaca berkas Pasien <code className="nilai">{pasien}</code></p>
+
+      <section className="bagian">
+        <div className="bagian-baris">
+          <h3>Berkas pasien</h3>
+          <Tombol id="tm-muat" asal="tm-muat" onClick={muat}>Muat berkas pasien</Tombol>
+        </div>
+        {daftar.length > 0 && (
+          <table className="tabel">
+            <thead><tr><th>Berkas</th><th>Versi</th><th>Tindakan</th></tr></thead>
+            <tbody>{daftar.flatMap((b) => Array.from({ length: b.versi }, (_, i) => i + 1).map((v) => (
+              <tr key={`${b.id}-${v}`} data-berkas={b.id} data-versi={v}>
+                <td>berkas {b.id}</td><td>versi {v}</td>
+                <td className="sel-aksi">
+                  <Tombol className="ambil" asal={`ambil:${b.id}:${v}`} onClick={() => ambilDekripsi(b.id, v)}>Ambil dan dekripsi</Tombol>
+                  <Tombol className="simpan" asal={`simpan:${b.id}:${v}`} onClick={() => simpanTanpaBuka(b.id, v)}>Simpan bahan tanpa dibuka</Tombol>
+                </td>
+              </tr>
+            )))}</tbody>
+          </table>
+        )}
+        <Status status={status} asal={['tm-muat', 'ambil', 'simpan']} />
+      </section>
     </div>
   )
 }

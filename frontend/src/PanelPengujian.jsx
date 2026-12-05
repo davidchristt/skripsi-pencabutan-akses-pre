@@ -2,7 +2,6 @@
 // Penyerang hanya memakai: kunci privatnya sendiri, bahan yang diterima selama berizin, isi IPFS,
 // dan akses baca ke kontrak. Kriteria: plaintext identik dengan isi asli versi itu, dinilai lewat SHA-256 yang
 // dicatat penulis (catatanAsli.js, K37).
-import { useState } from 'react'
 import { getBytes } from 'ethers'
 import { kontrakBaca, kontrakTulis } from './kontrak.js'
 import { ALAMAT_PERAN } from './peran.js'
@@ -12,6 +11,8 @@ import { identikDenganAsli } from './catatanAsli.js'
 import { dekripsi } from '../../shared/enkripsi.js'
 import { unduh } from '../../shared/ipfs.js'
 import { buka } from '../../shared/ecies.js'
+import { useAksi } from './aksi.js'
+import { HasilPengujian, Status, Tombol } from './tampilan.jsx'
 
 const pasien = ALAMAT_PERAN.pasien
 
@@ -35,18 +36,16 @@ const hasil = (s, berhasil, rinci) =>
   `${s}: serangan ${berhasil === null ? 'TIDAK DAPAT DINILAI (isi asli versi ini tidak tercatat di peramban ini)' : berhasil ? 'BERHASIL' : 'GAGAL'} — ${rinci}`
 
 export default function PanelPengujian({ ambil }) {
-  const [pesan, setPesan] = useState('')
+  const { status, lakukan, tetapkan } = useAksi()
 
-  async function jalankan(tindakan) {
-    setPesan('memproses…')
-    try {
+  // Keadaan memuat, selesai, dan galat serta penahan tombol diatur useAksi (aksi.js); isi pemeriksaannya tetap
+  function jalankan(tindakan) {
+    return lakukan(async () => {
       const { signer, alamat, kunci } = await ambil()
       const blok = await blokPencabutan(alamat)
       if (blok === null) throw new Error('izin Dokter masih AKTIF; cabut lebih dahulu lewat panel Pasien')
-      setPesan(`izin Dokter dicabut pada blok ${blok}\n` + (await tindakan({ signer, alamat, kunci, blok })))
-    } catch (e) {
-      setPesan('GAGAL: ' + pesanGalat(e))
-    }
+      return `izin Dokter dicabut pada blok ${blok}\n` + (await tindakan({ signer, alamat, kunci, blok }))
+    })
   }
 
   // S1a: isi yang sudah didekripsi sebelum pencabutan tetap di tangan penerima
@@ -103,17 +102,31 @@ export default function PanelPengujian({ ambil }) {
   // Dijalankan setelah simpul Hardhat dinyalakan ulang, sebelum bahan baru dikumpulkan
   function hapus() {
     const b = hapusBahan(ALAMAT_PERAN.dokter)
-    setPesan(`bahan Dokter dihapus: ${b.s1a.length} bahan S1a, ${b.s1b.length} bahan S1b`)
+    tetapkan('hapus', `bahan Dokter dihapus: ${b.s1a.length} bahan S1a, ${b.s1b.length} bahan S1b`)
   }
 
   return (
-    <div>
-      <p>Memerankan Dokter yang izinnya telah dicabut. Varian 1 (ECIES kunci statis): versi baru memakai kunci lama.</p>
-      <button id="uji-s1a" onClick={s1a}>S1a — berkas sudah didekripsi sebelum pencabutan</button>
-      <button id="uji-s1b" onClick={s1b}>S1b — bahan disimpan, dibuka sesudah pencabutan</button>
-      <button id="uji-s2" onClick={s2}>S2 — versi baru dari berkas lama</button>
-      <br /><button id="hapus-bahan" onClick={hapus}>Hapus bahan tersimpan (setelah simpul dinyalakan ulang)</button>
-      <pre id="pesan-panel">{pesan}</pre>
+    <div className="isi-panel">
+      <p className="pengantar">Memerankan Dokter yang izinnya telah dicabut. Varian 1 (ECIES kunci statis): versi baru memakai kunci lama.</p>
+      <section className="bagian">
+        <h3>Skenario</h3>
+        <div className="daftar-skenario">
+          <Tombol id="uji-s1a" asal="uji:s1a" onClick={s1a}><span className="kode">S1a</span>Berkas sudah didekripsi sebelum pencabutan</Tombol>
+          <Tombol id="uji-s1b" asal="uji:s1b" onClick={s1b}><span className="kode">S1b</span>Bahan disimpan, dibuka sesudah pencabutan</Tombol>
+          <Tombol id="uji-s2" asal="uji:s2" onClick={s2}><span className="kode">S2</span>Versi baru dari berkas lama</Tombol>
+        </div>
+        <Status status={status} asal="uji" isi={(t) => <HasilPengujian teks={t} />} />
+      </section>
+      <section className="bagian bagian-rawat">
+        <div className="bagian-baris">
+          <div>
+            <h3>Bahan tersimpan</h3>
+            <p className="ket">Dihapus sesudah simpul Hardhat dinyalakan ulang, sebelum bahan baru dikumpulkan (Setup langkah A6).</p>
+          </div>
+          <Tombol id="hapus-bahan" asal="hapus" onClick={hapus}>Hapus bahan tersimpan</Tombol>
+        </div>
+        <Status status={status} asal="hapus" />
+      </section>
     </div>
   )
 }

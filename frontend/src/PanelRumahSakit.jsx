@@ -3,25 +3,31 @@
 import { useState } from 'react'
 import { kontrakBaca } from './kontrak.js'
 import { ALAMAT_PERAN } from './peran.js'
-import { daftarkanBerkasBaru, bukaKunciBerkas, tambahVersiBerkas, pesanGalat } from './rekam.js'
+import { daftarkanBerkasBaru, bukaKunciBerkas, tambahVersiBerkas } from './rekam.js'
+import { useAksi } from './aksi.js'
+import { isiContoh } from './isiContoh.js'
+import { PemilihIsi, Status, Tombol } from './tampilan.jsx'
 
 export default function PanelRumahSakit({ ambil }) {
   const pasien = ALAMAT_PERAN.pasien
-  const [teksBaru, setTeksBaru] = useState('Rekam medis sintetis dari Rumah Sakit. Pasien: A. Rawat jalan, kontrol 2 minggu.')
+  const [contohBaru, setContohBaru] = useState('berkas2_versi1.json')
+  const [teksBaru, setTeksBaru] = useState(isiContoh('berkas2_versi1.json'))
   const [daftar, setDaftar] = useState([])
   const [idPilih, setIdPilih] = useState('')
-  const [teksVersi, setTeksVersi] = useState('PEMBARUAN dari Rumah Sakit. Pasien: A. Diagnosis diperbarui: hipertensi derajat 2. TD 162/101.')
-  const [pesan, setPesan] = useState('')
+  const [contohVersi, setContohVersi] = useState('berkas1_versi2.json')
+  const [teksVersi, setTeksVersi] = useState(isiContoh('berkas1_versi2.json'))
+  const { status, lakukan } = useAksi()
 
-  async function jalankan(tindakan) {
-    setPesan('memproses…')
-    try {
+  // Keadaan aksi diatur useAksi (aksi.js)
+  function jalankan(tindakan) {
+    return lakukan(async () => {
       const { signer, alamat, kunci } = await ambil()
-      setPesan(await tindakan(signer, alamat, kunci))
-    } catch (e) {
-      setPesan('GAGAL: ' + pesanGalat(e))
-    }
+      return await tindakan(signer, alamat, kunci)
+    })
   }
+
+  const pilihBaru = (nama) => { setContohBaru(nama); setTeksBaru(isiContoh(nama)) }
+  const pilihVersi = (nama) => { setContohVersi(nama); setTeksVersi(isiContoh(nama)) }
 
   const unggah = () => jalankan(async (signer) => {
     const r = await daftarkanBerkasBaru(signer, pasien, new TextEncoder().encode(teksBaru))
@@ -46,22 +52,36 @@ export default function PanelRumahSakit({ ambil }) {
   })
 
   return (
-    <div>
-      <p>Pasien: {pasien}</p>
+    <div className="isi-panel">
+      <p className="pengantar">Menulis untuk Pasien <code className="nilai">{pasien}</code></p>
 
-      <h3>Unggah rekam medis baru untuk pasien</h3>
-      <textarea rows={3} cols={70} value={teksBaru} onChange={(e) => setTeksBaru(e.target.value)} />
-      <br /><button id="rs-unggah" onClick={unggah}>Enkripsi, unggah ke IPFS, daftarkan</button>
+      <section className="bagian">
+        <h3>Unggah rekam medis baru untuk pasien</h3>
+        <PemilihIsi id="rs-isi-baru" nama={contohBaru} pilih={pilihBaru} />
+        <textarea rows={6} value={teksBaru} onChange={(e) => setTeksBaru(e.target.value)} aria-label="Isi rekam medis baru" spellCheck={false} />
+        <div className="aksi">
+          <Tombol id="rs-unggah" asal="rs-unggah" utama onClick={unggah}>Enkripsi, unggah ke IPFS, daftarkan</Tombol>
+        </div>
+        <Status status={status} asal="rs-unggah" />
+      </section>
 
-      <h3>Perbarui berkas yang sudah ada</h3>
-      <button id="rs-muat" onClick={muatDaftar}>Muat daftar berkas pasien</button>
-      <select id="rs-pilih" value={idPilih} onChange={(e) => setIdPilih(e.target.value)}>
-        {daftar.map((b) => <option key={b.id} value={b.id}>berkas {b.id} ({b.versi} versi)</option>)}
-      </select>
-      <br /><textarea rows={3} cols={70} value={teksVersi} onChange={(e) => setTeksVersi(e.target.value)} />
-      <br /><button id="rs-perbarui" onClick={perbarui}>Enkripsi dengan kunci berkas, unggah, catat versi baru</button>
-
-      <pre id="pesan-panel">{pesan}</pre>
+      <section className="bagian">
+        <h3>Perbarui berkas yang sudah ada</h3>
+        <div className="baris-isian">
+          <Tombol id="rs-muat" asal="rs-muat" onClick={muatDaftar}>Muat daftar berkas pasien</Tombol>
+          <label>Berkas
+            <select id="rs-pilih" value={idPilih} onChange={(e) => setIdPilih(e.target.value)}>
+              {daftar.map((b) => <option key={b.id} value={b.id}>berkas {b.id} ({b.versi} versi)</option>)}
+            </select>
+          </label>
+        </div>
+        <PemilihIsi id="rs-isi-versi" nama={contohVersi} pilih={pilihVersi} />
+        <textarea rows={6} value={teksVersi} onChange={(e) => setTeksVersi(e.target.value)} aria-label="Isi versi baru" spellCheck={false} />
+        <div className="aksi">
+          <Tombol id="rs-perbarui" asal="rs-perbarui" utama onClick={perbarui}>Enkripsi dengan kunci berkas, unggah, catat versi baru</Tombol>
+        </div>
+        <Status status={status} asal={['rs-muat', 'rs-perbarui']} />
+      </section>
     </div>
   )
 }

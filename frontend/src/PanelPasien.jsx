@@ -2,27 +2,30 @@
 import { useState } from 'react'
 import { kontrakBaca, kontrakTulis } from './kontrak.js'
 import { ALAMAT_PERAN, namaDariAlamat } from './peran.js'
-import { daftarkanBerkasBaru, bukaKunciBerkas, bacaVersi, pesanGalat } from './rekam.js'
+import { daftarkanBerkasBaru, bukaKunciBerkas, bacaVersi } from './rekam.js'
 import { bungkus } from '../../shared/ecies.js'
+import { useAksi } from './aksi.js'
+import { isiContoh } from './isiContoh.js'
+import { JejakAudit, PemilihIsi, Status, Tombol } from './tampilan.jsx'
 
 export default function PanelPasien({ ambil }) {
-  const [teks, setTeks] = useState('Rekam medis sintetis. Pasien: A. Diagnosis: hipertensi derajat 1. TD 145/92.')
+  const [contoh, setContoh] = useState('berkas1_versi1.json')
+  const [teks, setTeks] = useState(isiContoh('berkas1_versi1.json'))
   const [penerima, setPenerima] = useState(ALAMAT_PERAN.dokter)
   const [hakTulis, setHakTulis] = useState(false)
   const [daftar, setDaftar] = useState([])
   const [audit, setAudit] = useState([])
-  const [pesan, setPesan] = useState('')
+  const { status, lakukan } = useAksi()
 
-  // Jalankan satu tindakan dengan penanda tangan dan kunci enkripsi Pasien
-  async function jalankan(tindakan) {
-    setPesan('memproses…')
-    try {
+  // Jalankan satu tindakan dengan penanda tangan dan kunci enkripsi Pasien; keadaan aksi diatur useAksi (aksi.js)
+  function jalankan(tindakan) {
+    return lakukan(async () => {
       const { signer, alamat, kunci } = await ambil()
-      setPesan(await tindakan(signer, alamat, kunci))
-    } catch (e) {
-      setPesan('GAGAL: ' + pesanGalat(e))
-    }
+      return await tindakan(signer, alamat, kunci)
+    })
   }
+
+  const pilihContoh = (nama) => { setContoh(nama); setTeks(isiContoh(nama)) }
 
   const unggah = () => jalankan(async (signer, alamat) => {
     const r = await daftarkanBerkasBaru(signer, alamat, new TextEncoder().encode(teks))
@@ -68,31 +71,63 @@ export default function PanelPasien({ ambil }) {
   })
 
   return (
-    <div>
-      <h3>Unggah rekam medis</h3>
-      <textarea rows={3} cols={70} value={teks} onChange={(e) => setTeks(e.target.value)} />
-      <br /><button id="unggah" onClick={unggah}>Enkripsi, unggah ke IPFS, daftarkan</button>
+    <div className="isi-panel">
+      <section className="bagian">
+        <h3>Unggah rekam medis</h3>
+        <PemilihIsi id="isi-contoh" nama={contoh} pilih={pilihContoh} />
+        <textarea rows={8} value={teks} onChange={(e) => setTeks(e.target.value)} aria-label="Isi rekam medis" spellCheck={false} />
+        <div className="aksi">
+          <Tombol id="unggah" asal="unggah" utama onClick={unggah}>Enkripsi, unggah ke IPFS, daftarkan</Tombol>
+        </div>
+        <Status status={status} asal="unggah" />
+      </section>
 
-      <h3>Berkas saya</h3>
-      <button id="muat-daftar" onClick={muatDaftar}>Muat daftar berkas</button>
-      <ul>{daftar.map((b) => (
-        <li key={String(b.id)}>berkas {String(b.id)}, {String(b.versi)} versi <button onClick={() => bukaTerbaru(b)}>Buka versi terbaru</button></li>
-      ))}</ul>
+      <section className="bagian">
+        <div className="bagian-baris">
+          <h3>Berkas saya</h3>
+          <Tombol id="muat-daftar" asal="muat-daftar" onClick={muatDaftar}>Muat daftar berkas</Tombol>
+        </div>
+        {daftar.length > 0 && (
+          <table className="tabel">
+            <thead><tr><th>Berkas</th><th>Jumlah versi</th><th>Tindakan</th></tr></thead>
+            <tbody>{daftar.map((b) => (
+              <tr key={String(b.id)} data-berkas={String(b.id)}>
+                <td>berkas {String(b.id)}</td><td>{String(b.versi)} versi</td>
+                <td><Tombol asal={`buka:${b.id}`} onClick={() => bukaTerbaru(b)}>Buka versi terbaru</Tombol></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        )}
+        <Status status={status} asal={['muat-daftar', 'buka']} />
+      </section>
 
-      <h3>Izin</h3>
-      <select id="penerima" value={penerima} onChange={(e) => setPenerima(e.target.value)}>
-        <option value={ALAMAT_PERAN.dokter}>Dokter</option>
-        <option value={ALAMAT_PERAN.rumahSakit}>Rumah Sakit</option>
-      </select>
-      <label><input type="checkbox" checked={hakTulis} onChange={(e) => setHakTulis(e.target.checked)} /> hak tulis</label>
-      <button id="beri-izin" onClick={beriIzin}>Beri izin atas seluruh berkas</button>
-      <button id="cabut-izin" onClick={cabutIzin}>Cabut izin</button>
+      <section className="bagian">
+        <h3>Pemberian dan pencabutan izin</h3>
+        <p className="ket">Berlaku per penerima, atas seluruh berkas dan seluruh versi milik pasien.</p>
+        <div className="baris-isian">
+          <label>Penerima
+            <select id="penerima" value={penerima} onChange={(e) => setPenerima(e.target.value)}>
+              <option value={ALAMAT_PERAN.dokter}>Dokter</option>
+              <option value={ALAMAT_PERAN.rumahSakit}>Rumah Sakit</option>
+            </select>
+          </label>
+          <label className="centang"><input type="checkbox" checked={hakTulis} onChange={(e) => setHakTulis(e.target.checked)} /> hak tulis</label>
+        </div>
+        <div className="aksi">
+          <Tombol id="beri-izin" asal="beri-izin" utama onClick={beriIzin}>Beri izin atas seluruh berkas</Tombol>
+          <Tombol id="cabut-izin" asal="cabut-izin" onClick={cabutIzin}>Cabut izin</Tombol>
+        </div>
+        <Status status={status} asal={['beri-izin', 'cabut-izin']} />
+      </section>
 
-      <h3>Jejak audit</h3>
-      <button id="muat-audit" onClick={muatAudit}>Muat jejak audit</button>
-      <pre id="audit">{audit.join('\n')}</pre>
-
-      <pre id="pesan-panel">{pesan}</pre>
+      <section className="bagian">
+        <div className="bagian-baris">
+          <h3>Jejak audit</h3>
+          <Tombol id="muat-audit" asal="muat-audit" onClick={muatAudit}>Muat jejak audit</Tombol>
+        </div>
+        <Status status={status} asal="muat-audit" />
+        {audit.length > 0 && <JejakAudit baris={audit} />}
+      </section>
     </div>
   )
 }

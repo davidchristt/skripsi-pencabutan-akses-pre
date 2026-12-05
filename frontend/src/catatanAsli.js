@@ -1,5 +1,6 @@
-// Pembanding kriteria S1–S2 di antarmuka (K37; pilihan N1, D4b-3). Isi berkas di antarmuka diketik, bukan diambil dari
-// testdata/, sehingga SHA-256 isi asli dicatat penulis sesudah versi berhasil ditulis, dengan kunci CID objek
+// Pembanding kriteria S1–S2 di antarmuka (K37; pilihan N1, D4b-3). Isi berkas di antarmuka terisi dari contoh
+// testdata/skenario/ tetapi dapat disunting, sehingga tidak dapat diandaikan sama dengan berkas testdata/; karena itu
+// SHA-256 isi asli tetap dicatat penulis sesudah versi berhasil ditulis, dengan kunci CID objek
 // terenkripsinya. CID unik per enkripsi (IV baru, K21) dan tidak berulang setelah simpul Hardhat dinyalakan ulang,
 // berbeda dengan nomor berkas (bahanPenerima.js), sehingga catatan lama tidak pernah tertukar. Catatan ini dipakai
 // penguji untuk menilai hasil serangan, bukan bahan penyerang (K4).

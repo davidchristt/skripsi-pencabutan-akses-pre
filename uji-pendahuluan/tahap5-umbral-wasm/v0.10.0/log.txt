@@ -1,0 +1,26 @@
+=== buat.cjs ===
+waktu        : 2026-11-09T03:33:58.292Z
+node         : v22.18.0
+paket        : @nucypher/umbral-pre 0.10.0
+sha256 skrip : ffa693cf44fcafd88efd1aa9073872fa902ea7206ebb7af35c94b579ecdd5b17
+sha256 wasm  : 2a819911e8e59da437d339a458cd8eafdabdcd19bf6935f8a5817abe2ca41f45  (pkg-node)
+Kendali A    : LULUS (transformasi dan dekripsi seluruhnya di WebAssembly)
+metode       : publik=toCompressedBytes, capsule=toBytesSimple, kfrag=VerifiedKeyFrag.toBytes
+ukuran pk_pasien        : 33 bita
+ukuran pk_ttd           : 33 bita
+ukuran pk_dokter        : 33 bita
+ukuran capsule          : 98 bita
+ukuran capsule_asli     : 105 bita
+ukuran ciphertext_kunci : 72 bita
+ukuran kfrag            : 310 bita
+sha256 kunci : 440cf93f19fe95bb8e8f12797a7cc490d76d19cd1b59c5e0d8a70668e1c7a5de
+bahan.json ditulis. Lanjut: proses.py
+=== proses.py ===
+waktu        : 2026-11-09T03:36:11.724951+00:00
+python       : 3.12.4
+umbral       : 0.3.0, cryptography 3.4.8
+sha256 skrip : b5607a61838bea76847758ed9db407a08c153129de024d665f5bc28d2ba1a7dc
+bahan dari   : @nucypher/umbral-pre 0.10.0
+Kendali B    : LULUS (satu putaran pyUmbral murni)
+T1           : LULUS (ketiga kunci publik diterima)
+GALAT pada titik "T2 Capsule.from_bytes": ValueError: Capsule self-verification failed. Serialized data may be damaged.
